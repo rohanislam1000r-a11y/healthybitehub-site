@@ -125,6 +125,9 @@ def page(path, title, desc, body, extra_head=""):
 <title>{html.escape(title)} | HealthyBiteHub</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="p:domain_verify" content="1d8aa158fc91bae6f0dda218a36611f9"/>
+<meta name="google-site-verification" content="7f_o4Ci0hw1gh9tDPbGRPa3aGHLdk3hFtviq-uJJCII"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script>
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article"><meta property="og:url" content="{BASE}{path}">
 <link rel="stylesheet" href="/assets/css/style.css">{extra_head}</head>
