@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""HealthyBiteHub final static site generator (Netlify-ready)."""
+import os, re, shutil, json, html
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(ROOT, "site")
+IMG_SRC = os.path.expanduser("~/workspace/imagine_media")
+BASE = "https://healthybitehub.netlify.app"  # change when a custom domain is connected
+AMAZON_TAG = "healthybitehu-20"  # user's Amazon Associate Store ID, provided by user 2026-12-04
+
+def amz(q):
+    link = "https://www.amazon.com/s?k=" + q.replace(" ", "+")
+    if AMAZON_TAG:
+        link += "&tag=" + AMAZON_TAG
+    return link
+
+RECIPES = [
+ dict(slug="15-minute-high-protein-chicken-bowl", title="15 Minute High Protein Chicken Bowl for Gym Guys",
+      cat="15 Min", board="15 Minute Easy Protein Recipes", img="HealthyBiteHub-pin-15min-chicken-bowl.jpg",
+      prep=5, cook=10, servings=1, protein=52, cal=540, carbs=38, fat=18,
+      desc="Quick 15-minute high protein chicken bowl with grilled chicken, quinoa, egg and avocado. Perfect post-workout meal for muscle gain.",
+      hero="grilled chicken, fluffy quinoa, a jammy egg and creamy avocado",
+      main="chicken breast", base="quinoa",
+      ingredients=["200g chicken breast, sliced","1 cup cooked quinoa","1 boiled egg, halved","1/2 avocado, sliced","1 cup baby spinach","1/2 cup cherry tomatoes, halved","1 tsp olive oil","1/2 tsp smoked paprika","1/2 tsp garlic powder","Salt and black pepper to taste","1 tsp lemon juice","1 tsp sesame seeds"],
+      steps=["Pat the chicken dry and season it with paprika, garlic powder, salt and pepper. Dry chicken browns better and tastes far better than wet chicken.","Heat the olive oil in a non-stick pan over medium-high heat. Cook the chicken for 4 to 5 minutes per side until golden and cooked through, then rest it for 2 minutes.","While the chicken cooks, warm the quinoa and season it lightly with salt and a squeeze of lemon juice.","Slice the rested chicken against the grain so every bite stays tender.","Build the bowl: spinach first, then quinoa, then arrange the chicken, egg, avocado and tomatoes in sections.","Finish with sesame seeds, another squeeze of lemon and a pinch of salt on the avocado. Serve right away."],
+      products=[("Glass Meal Prep Containers","glass meal prep containers with lids"),("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale")]),
+ dict(slug="30-minute-salmon-protein-bowl", title="30 Minute Salmon Protein Bowl for Muscle Gain",
+      cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-30min-salmon-bowl.jpg",
+      prep=10, cook=20, servings=1, protein=46, cal=610, carbs=42, fat=26,
+      desc="Healthy salmon protein bowl with sweet potato, kale and pumpkin seeds in 30 minutes. High protein, easy and filling.",
+      hero="crispy salmon, roasted sweet potato, massaged kale and crunchy pumpkin seeds",
+      main="salmon fillet", base="sweet potato",
+      ingredients=["180g salmon fillet, skin on","1 medium sweet potato, cubed","2 cups kale, stems removed","1 tbsp pumpkin seeds","1 tsp olive oil, plus 1 tsp for the kale","1/2 tsp smoked paprika","1/2 tsp garlic powder","Salt and black pepper","1 tsp lemon juice","1 tsp honey (optional glaze)","1/2 tsp chilli flakes"],
+      steps=["Heat the oven to 200°C (400°F). Toss the sweet potato cubes with half the oil, salt and paprika, then roast for 18 to 20 minutes until crisp at the edges.","Pat the salmon very dry and season the flesh side. Place it skin-side down in a cold non-stick pan, turn the heat to medium and press gently for 10 seconds.","Cook the salmon mostly on the skin side for 6 to 7 minutes until the skin is crisp, then flip for 30 seconds only. Rest it skin-side up.","Massage the kale with the remaining oil, lemon juice and a pinch of salt for 30 seconds until it turns dark and soft.","Build the bowl with kale and sweet potato, lay the salmon on top and finish with pumpkin seeds, chilli flakes and the honey if you use it."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Baking Sheet Tray","oven baking sheet tray"),("Fish Spatula","fish turner spatula")]),
+ dict(slug="45-minute-meal-prep-for-muscle-gain", title="45 Minute Meal Prep for Muscle Gain",
+      cat="45 Min", board="45 Minute Meal Prep Recipes", img="HealthyBiteHub-pin-45min-meal-prep.jpg",
+      prep=10, cook=35, servings=4, protein=48, cal=580, carbs=45, fat=16,
+      desc="Make 4 high protein meal prep boxes in 45 minutes - chicken, rice, broccoli and eggs. Easy weekly gym meal prep for busy guys.",
+      hero="four identical boxes of sliced chicken, rice, broccoli and eggs, ready for the week",
+      main="chicken breast", base="rice",
+      ingredients=["800g chicken breast","2 cups uncooked rice (about 4 cups cooked)","600g broccoli florets","4 eggs","2 tbsp olive oil","2 tsp smoked paprika","2 tsp garlic powder","1 tsp onion powder","Salt and black pepper","1 lemon, cut into wedges","Chilli flakes to serve"],
+      steps=["Start the rice first, because it cooks while you do everything else. Rinse it, cook it, then leave it covered off the heat to steam.","Boil the eggs for 9 minutes, cool them in cold water and peel. Firm yolks keep best over four days.","Season all the chicken with paprika, garlic powder, onion powder, salt and pepper. Sear in a hot pan with olive oil, 6 to 7 minutes per side, and rest before slicing.","In the same pan, char the broccoli with a splash of water and a lid for 3 to 4 minutes so it stays green and slightly crisp.","Slice the chicken. Divide rice, chicken, broccoli and one egg between four containers.","Add a lemon wedge to each box. Cool fully before sealing, then refrigerate for up to 4 days."],
+      products=[("Glass Meal Prep Containers","glass meal prep containers with lids"),("Rice Cooker","electric rice cooker"),("Large Non-Stick Pan","large non stick frying pan")]),
+ dict(slug="15-minute-egg-breakfast", title="15 Minute Egg Breakfast - High Protein 32g",
+      cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-egg-breakfast.jpg",
+      prep=5, cook=10, servings=1, protein=32, cal=430, carbs=12, fat=28,
+      desc="Start your day with this 15-minute high protein egg breakfast bowl - eggs, chicken, avocado and greens with 32g protein.",
+      hero="grilled eggs with golden yolks, sliced chicken, avocado, spinach and cherry tomatoes",
+      main="eggs and chicken", base="leafy greens and oats",
+      ingredients=["2 eggs","100g cooked chicken breast, sliced","1/2 avocado, sliced","2 cups baby spinach","1/2 cup cherry tomatoes, halved","2 tbsp rolled oats or cooked grains","1 tsp olive oil or butter","Salt, black pepper and chilli flakes","1 tsp sesame and pumpkin seeds mixed"],
+      steps=["Boil the eggs for 6 and a half minutes for jammy yolks, or 9 minutes if you prefer them firm. Cool in cold water and peel carefully.","Warm the sliced chicken in a small pan with the oil until the edges turn golden. Push it to one side of the pan.","Wilt the spinach in the same pan for 30 seconds with a pinch of salt. It looks like a lot and cooks down to almost nothing.","Halve the eggs and season the yolks with salt, pepper and chilli flakes.","Build the bowl on the spinach: chicken, eggs, avocado, tomatoes and the oats or grains.","Scatter the seeds over the top and eat it warm, ideally within a few minutes of building it."],
+      products=[("Egg Cooker","electric egg cooker"),("Non-Stick Frying Pan","non stick frying pan 28cm"),("Meal Prep Bowls","ceramic meal prep bowls")]),
+ dict(slug="post-workout-protein-meal", title="Post-Workout Protein Meal - 30 Min, 45g Protein",
+      cat="Post-Workout", board="Post Workout Meals", img="HealthyBiteHub-pin-postworkout-meal.jpg",
+      prep=8, cook=22, servings=1, protein=45, cal=620, carbs=55, fat=18,
+      desc="The perfect post-workout protein meal in 30 minutes - grilled chicken, rice, broccoli, sweet potato and egg with 45g protein.",
+      hero="a chicken and rice bowl with broccoli, sweet potato, a boiled egg and a chocolate protein shake",
+      main="chicken breast", base="rice",
+      ingredients=["200g chicken breast","1 cup cooked rice","1 cup broccoli florets","1/2 medium sweet potato, roasted or microwaved","1 boiled egg","1 tsp olive oil","1 tsp soy sauce or coconut aminos","1/2 tsp garlic powder","Salt and black pepper","For the shake: 1 scoop chocolate protein powder, 250ml milk, ice"],
+      steps=["Cook the sweet potato first: microwave it whole for 6 to 8 minutes, turning once, until soft. This saves 20 minutes versus the oven.","Season and sear the chicken in olive oil, 5 to 6 minutes per side. Add the soy sauce in the last minute so it glazes instead of burning.","Steam or pan-char the broccoli for 3 to 4 minutes. Keep it bright green; grey broccoli has lost the texture battle.","Slice the chicken and build the bowl over warm rice with broccoli, sweet potato and the halved egg.","Blend the shake while the bowl rests: protein powder, cold milk and a handful of ice, 30 seconds.","Eat within an hour or so of training, and drink the shake alongside rather than instead of the meal."],
+      products=[("Blender for Shakes","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
+ dict(slug="protein-smoothie-and-snacks", title="Protein Smoothie & Snacks - 10 Minute High Protein",
+      cat="Smoothies & Snacks", board="Protein Snacks & Smoothies", img="HealthyBiteHub-pin-protein-smoothie-snacks.jpg",
+      prep=10, cook=0, servings=1, protein=35, cal=480, carbs=42, fat=20,
+      desc="10-minute banana protein smoothie with oats, peanut butter and almonds. Easy high protein snack for gym guys.",
+      hero="a thick banana and oat smoothie with peanut butter, almonds and a scoop of protein powder",
+      main="protein powder and banana", base="oats and milk",
+      ingredients=["1 ripe banana","1 scoop vanilla or unflavoured protein powder (about 30g)","250ml milk or Greek yogurt drink","3 tbsp rolled oats","1 tbsp peanut butter","6 to 8 almonds","1/2 tsp cinnamon","A handful of ice","1 tsp honey (optional)"],
+      steps=["Add the milk to the blender first, then the protein powder. Liquid first stops the powder sticking to the bottom.","Add the banana in chunks, the oats, peanut butter, cinnamon and honey if you use it.","Blend for 45 to 60 seconds, longer than feels necessary. Oats need the extra time to go completely smooth.","Add the ice and blend for 15 more seconds for a thick, cold finish.","Pour, top with the chopped almonds and drink it fresh. Smoothies with oats thicken as they sit."],
+      products=[("Personal Blender","personal blender for protein shakes"),("Whey Protein Powder","whey protein powder"),("Glass Straws Set","reusable glass straws set")]),
+ dict(slug="chicken-bowl-variation-sweet-potato-avocado", title="30 Minute Chicken Protein Bowl with Sweet Potato & Avocado",
+      cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-chicken-bowl-variation.jpg",
+      prep=10, cook=20, servings=1, protein=50, cal=590, carbs=40, fat=22,
+      desc="A new take on the classic chicken bowl - grilled chicken, sweet potato, avocado and greens in 30 minutes. High protein and easy.",
+      hero="grilled chicken over greens with roasted sweet potato wedges and sliced avocado",
+      main="chicken breast", base="sweet potato",
+      ingredients=["200g chicken breast","1 medium sweet potato, cut into wedges","1/2 avocado, sliced","2 cups mixed greens","1 tsp olive oil","1 tsp smoked paprika","1/2 tsp cumin","Salt and black pepper","1 tbsp Greek yogurt","1 tsp lime juice","1 tsp hot sauce (optional)"],
+      steps=["Roast the sweet potato wedges at 200°C (400°F) with half the oil, salt and cumin for 18 to 20 minutes.","Season the chicken with paprika, salt and pepper and sear it 5 to 6 minutes per side. Rest, then slice.","Stir the yogurt with lime juice, a pinch of salt and hot sauce for a quick sauce that takes 20 seconds.","Build the bowl on the greens: wedges first, then chicken and avocado.","Spoon the sauce over the chicken rather than the whole bowl, so the greens stay crisp."],
+      products=[("Air Fryer","air fryer large"),("Non-Stick Frying Pan","non stick frying pan 28cm"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+ dict(slug="vegetarian-protein-bowl", title="30 Minute Vegetarian Protein Bowl for Muscle Gain",
+      cat="30 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-vegetarian-protein.jpg",
+      prep=10, cook=20, servings=1, protein=38, cal=560, carbs=52, fat=20,
+      desc="No meat, no problem - tofu, chickpeas, quinoa and broccoli in one high protein vegetarian bowl, ready in 30 minutes.",
+      hero="crispy tofu, roasted chickpeas, quinoa and charred broccoli in one deep bowl",
+      main="tofu and chickpeas", base="quinoa",
+      ingredients=["150g firm tofu, pressed and cubed","1 cup cooked chickpeas, drained","3/4 cup cooked quinoa","1 cup broccoli florets","1 tbsp olive oil","1 tsp smoked paprika","1/2 tsp turmeric","1 tbsp soy sauce","1 tbsp tahini","1 tsp lemon juice","Salt and black pepper"],
+      steps=["Press the tofu between paper towels for 5 minutes. This one step is the difference between soggy and crispy tofu.","Toss tofu and chickpeas with oil, paprika, turmeric, salt and half the soy sauce. Roast or air-fry at 200°C (400°F) for 15 to 18 minutes.","Char the broccoli in a dry hot pan for 4 minutes, then add a splash of water and the rest of the soy sauce.","Whisk tahini, lemon juice and 2 tablespoons of warm water into a pourable sauce.","Build the bowl on quinoa, top with tofu, chickpeas and broccoli, and pour the sauce over everything."],
+      products=[("Air Fryer","air fryer large"),("Tofu Press","tofu press"),("Cast Iron Skillet","cast iron skillet")]),
+ dict(slug="budget-gym-food", title="Budget Gym Food - 20 Minute High Protein, Low Cost",
+      cat="15 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-budget-gym-food.jpg",
+      prep=5, cook=15, servings=2, protein=42, cal=520, carbs=48, fat=15,
+      desc="High protein does not have to be expensive - eggs, beans, rice and chicken in 20 minutes. The best budget gym meal for students and busy guys.",
+      hero="a big pan of rice, beans, shredded chicken and eggs that costs very little per portion",
+      main="chicken, eggs and beans", base="rice",
+      ingredients=["300g chicken breast or thigh","1 cup uncooked rice (about 2 cups cooked)","1 can (400g) beans, drained (kidney or black beans)","3 eggs","1 onion, chopped","2 cloves garlic, minced","1 tbsp oil","1 tsp paprika","1 tsp cumin","Salt and black pepper","Frozen peas, a handful (optional)"],
+      steps=["Cook the rice and keep it warm. Day-old rice works even better here if you have it.","Sear the chicken with oil, salt, paprika and cumin, 6 to 7 minutes per side. Rest it, then shred or slice it.","In the same pan, soften the onion and garlic for 2 minutes. Add the beans and peas and warm them through.","Push everything to one side, scramble the eggs in the empty space, then fold them through the rice and beans.","Return the chicken on top, taste for salt, and serve straight from the pan. Two generous portions, done."],
+      products=[("Rice Cooker","electric rice cooker"),("Large Non-Stick Pan","large non stick frying pan"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+]
+
+def total(r): return r["prep"] + r["cook"]
+
+ARTICLE_EXTRA = """<h2>How to serve and make it your own</h2>
+<p>The bowl format is forgiving, and that is exactly why it works for busy people. Keep the protein and the base the same, then rotate the vegetables and the sauce with whatever is in the fridge. A spoon of Greek yogurt with lime, a drizzle of hot sauce, or a tahini and lemon dressing can make the same {main} taste like a completely different meal on Thursday than it did on Monday. If your goal is weight loss rather than muscle gain, keep the protein portion and halve the {base}; if you are bulking, add an extra egg, a bigger scoop of the base, or a handful of nuts on top. Small changes like these are how a single recipe survives in a real weekly routine instead of being cooked once and forgotten.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Can I make this ahead?</strong> Yes. Cook the components, cool them quickly and store them in separate containers in the fridge. Most of these bowls keep well for three to four days, and avocado and leafy greens are best added fresh on the day you eat.</p>
+<p><strong>How do I hit a higher protein target?</strong> Add one simple extra rather than redesigning the recipe: an extra egg, 100 grams of Greek yogurt on the side, or a slightly larger portion of the main protein will usually add 10 to 20 grams of protein without changing the method at all.</p>
+<p><strong>What if I do not have one of the ingredients?</strong> Swap like for like. Any firm white fish, turkey or tofu can stand in for chicken in most bowls, frozen vegetables work wherever fresh ones are listed, and rice, quinoa and couscous are interchangeable as a base in almost every recipe on this page.</p>"""
+
+def header(active=""):
+    return f"""<header class="site-header"><div class="wrap nav">
+<a class="brand" href="/"><img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="logo-img"><span>HealthyBiteHub</span></a>
+<nav><a href="/">Home</a><a href="/recipes/">Recipes</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>"""
+
+FOOTER = """<footer class="site-footer"><div class="wrap foot">
+<img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="footer-logo">
+<p><strong>HealthyBiteHub</strong> — High protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys.</p>
+<nav><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></nav>
+<p class="fine">As an Amazon Associate, HealthyBiteHub earns from qualifying purchases. Nutrition values are estimates.</p>
+</div></footer>"""
+
+def page(path, title, desc, body, extra_head=""):
+    full = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{html.escape(title)} | HealthyBiteHub</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="p:domain_verify" content="1d8aa158fc91bae6f0dda218a36611f9"/>
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="article"><meta property="og:url" content="{BASE}{path}">
+<link rel="stylesheet" href="/assets/css/style.css">{extra_head}</head>
+<body>{header()}<main>{body}</main>{FOOTER}</body></html>"""
+    out = os.path.join(SITE, path.strip("/"), "index.html") if path != "/" else os.path.join(SITE, "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w").write(full)
+
+def recipe_body(r):
+    url = f"{BASE}/recipes/{r['slug']}/"
+    schema = {"@context":"https://schema.org","@type":"Recipe","name":r["title"],
+      "image":[f"{BASE}/assets/images/{r['img']}"],"description":r["desc"],
+      "prepTime":f"PT{r['prep']}M","cookTime":f"PT{r['cook']}M","totalTime":f"PT{total(r)}M",
+      "recipeYield":f"{r['servings']} serving(s)","recipeCategory":r["cat"],
+      "recipeIngredient":r["ingredients"],
+      "recipeInstructions":[{"@type":"HowToStep","text":s} for s in r["steps"]],
+      "nutrition":{"@type":"NutritionInformation","calories":f"{r['cal']} calories","proteinContent":f"{r['protein']} g","carbohydrateContent":f"{r['carbs']} g","fatContent":f"{r['fat']} g"}}
+    ing = "".join(f"<li>{html.escape(i)}</li>" for i in r["ingredients"])
+    steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
+    prods = "".join(f"""<div class="product"><h4>{html.escape(n)}</h4><p>A tool this recipe genuinely uses, picked to make the job easier.</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
+    related = [x for x in RECIPES if x["slug"] != r["slug"] and x["cat"] == r["cat"]] or [x for x in RECIPES if x["slug"] != r["slug"]]
+    rel = "".join(f'<a class="rel" href="/recipes/{x["slug"]}/">{html.escape(x["title"])}</a>' for x in related[:3])
+    body = f"""<article class="wrap recipe">
+<p class="crumb"><a href="/recipes/">Recipes</a> / {html.escape(r['cat'])}</p>
+<h1>{html.escape(r['title'])}</h1>
+<p class="disclosure">This post may contain affiliate links. As an Amazon Associate, HealthyBiteHub earns from qualifying purchases — at no extra cost to you.</p>
+<img class="hero-img" src="/assets/images/{r['img']}" alt="{html.escape(r['title'])} - high protein recipe by HealthyBiteHub">
+<div class="facts"><div><strong>{r['prep']} min</strong><span>Prep</span></div><div><strong>{r['cook']} min</strong><span>Cook</span></div><div><strong>{total(r)} min</strong><span>Total</span></div><div><strong>{r['servings']}</strong><span>Servings</span></div><div><strong>{r['protein']}g</strong><span>Protein</span></div><div><strong>{r['cal']}</strong><span>Calories</span></div></div>
+<p><a class="btn" href="https://www.pinterest.com/pin/create/button/?url={url}&media={BASE}/assets/images/{r['img']}&description={html.escape(r['desc'])}" target="_blank" rel="noopener">📌 Save on Pinterest</a></p>
+<h2>Why this recipe works for gym guys</h2>
+<p>If you train hard and still cook like an afterthought, this is the kind of meal that quietly fixes the problem. This bowl brings together {r['hero']}, and it does it in {total(r)} minutes from fridge to plate. There is nothing fancy here and nothing hard to find in a normal supermarket, which is the whole point. Gym food fails when it is complicated, not when it is simple, and a recipe you can cook on a tired weekday evening will always beat a perfect recipe you only make once.</p>
+<p>The numbers are the reason it earns its place in a weekly routine. Each serving gives you about {r['protein']} grams of protein with {r['cal']} calories, {r['carbs']} grams of carbohydrates and {r['fat']} grams of fat. That is a serious protein target hit in a single bowl, with enough carbohydrates to actually fuel training instead of leaving you flat in the gym the next day. The {r['main']} does the heavy lifting, the {r['base']} keeps you full, and the vegetables are not decoration — they bring the volume that makes a high protein meal feel like a proper plate of food rather than a diet plate.</p>
+<h2>Ingredients</h2>
+<ul class="ingredients">{ing}</ul>
+<p>A quick note on the ingredients before you start. Fresh {r['main']} makes a noticeable difference here, so buy the best you can afford and bring it to room temperature for fifteen minutes before cooking if you remember. Everything else is flexible. Frozen vegetables work fine, dried herbs can replace fresh ones at a third of the amount, and if your {r['base']} is already cooked from a previous meal prep session, you are even closer to the plate than the times above suggest. Seasoning is where most home gym meals go wrong — they are under-salted and under-spiced, then blamed on the recipe. Taste as you go and adjust at the end.</p>
+<h2>Step-by-step instructions</h2>
+<ol class="steps">{steps}</ol>
+<h2>Tools that make this easier</h2>
+<div class="products">{prods}</div>
+<h2>Tips for the best result</h2>
+<p>First, do not skip the resting time for cooked protein. Two or three minutes off the heat keeps the juices in the meat instead of on the board, and it is the easiest upgrade in all of home cooking. Second, build the bowl in sections rather than mixing everything together; it looks better in photos, which matters if you are sharing it, and more importantly you get a different bite each time instead of one flat flavour. Third, if you are cooking this after an evening workout, get the base on first and let it cook while you shower — the whole meal is then ten minutes of assembly. Finally, double the protein portion when you cook, not the whole recipe. Leftover cooked {r['main']} in the fridge is tomorrow's lunch already half made.</p>
+<h2>Storage and meal prep</h2>
+<p>Store the components separately in airtight containers and they will keep for three to four days in the fridge. Keep sauces, avocado and leafy greens apart and add them fresh when you serve, because those are the parts that suffer in storage. To reheat, use a pan or a microwave at medium power and add a spoon of water to the base so it steams instead of drying out. This recipe also freezes well without the fresh toppings: freeze portions for up to two months, thaw overnight in the fridge, and rebuild the bowl with fresh greens and sauce the next day.</p>
+<h2>Nutrition summary</h2>
+<p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
+{ARTICLE_EXTRA.format(main=r['main'], base=r['base'])}
+<h2>More recipes like this</h2><div class="related">{rel}</div>
+<script type="application/ld+json">{json.dumps(schema)}</script>
+</article>"""
+    return body
+
+def main():
+    if os.path.exists(SITE): shutil.rmtree(SITE)
+    os.makedirs(os.path.join(SITE, "assets/images"))
+    os.makedirs(os.path.join(SITE, "assets/css"))
+    # images
+    shutil.copy(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg"), os.path.join(SITE, "assets/images/logo.jpg"))
+    shutil.copy(os.path.join(IMG_SRC, "HealthyBiteHub-banner.jpg"), os.path.join(SITE, "assets/images/banner.jpg"))
+    for r in RECIPES: shutil.copy(os.path.join(IMG_SRC, r["img"]), os.path.join(SITE, "assets/images", r["img"]))
+    # css
+    open(os.path.join(SITE, "assets/css/style.css"), "w").write(CSS)
+    # home
+    cards = "".join(f"""<a class="card" href="/recipes/{r['slug']}/"><img src="/assets/images/{r['img']}" alt="{html.escape(r['title'])}"><div><span class="tag">{r['cat']} · {total(r)} min · {r['protein']}g protein</span><h3>{html.escape(r['title'])}</h3><p>{html.escape(r['desc'])}</p></div></a>""" for r in RECIPES)
+    home = f"""<section class="hero"><div class="wrap hero-in"><img src="/assets/images/logo.jpg" class="brand-logo" alt="HealthyBiteHub logo">
+<h1>High Protein Recipes for Gym Guys</h1><p>Easy 15, 30 and 45 minute protein bowls, breakfasts, post-workout meals and meal prep — every recipe is a full article with tools, tips and nutrition, and every Pinterest pin links straight to its recipe page.</p>
+<a class="btn" href="/recipes/">Browse all recipes</a> <a class="btn ghost" href="https://www.pinterest.com/HealthyBiteHub/" target="_blank" rel="noopener">Follow on Pinterest</a></div></section>
+<section class="wrap"><h2>Latest recipes</h2><div class="grid">{cards}</div></section>"""
+    page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home)
+    # recipes index
+    idx = f"""<section class="wrap"><h1>All Recipes</h1><p>Every recipe below has its own Pinterest pin, and every pin links back here. Filter by time or goal.</p><div class="grid">{cards}</div></section>"""
+    page("/recipes/", "All High Protein Recipes", "Browse all HealthyBiteHub high protein recipes: 15, 30 and 45 minute bowls, breakfasts, post-workout meals and meal prep.", idx)
+    # recipe pages
+    for r in RECIPES:
+        page(f"/recipes/{r['slug']}/", r["title"], r["desc"], recipe_body(r))
+    # info pages
+    page("/about/", "About HealthyBiteHub", "About HealthyBiteHub - high protein recipes and easy gym meals.",
+      """<section class="wrap prose"><img src="/assets/images/logo.jpg" class="about-logo" alt="HealthyBiteHub logo"><h1>About HealthyBiteHub</h1><p>HealthyBiteHub exists for one simple reason: gym guys kept asking what to eat. Training is the easy part to plan. The food is where most people fall off — boring chicken and rice, or meals so complicated they happen once and never again.</p><p>So we publish the middle ground: high protein recipes that take 15, 30 or 45 minutes, use normal supermarket ingredients, and come with honest nutrition numbers, the tools that actually help, and the tips that make them work on a tired weekday. Every recipe lives here as a full article, and every Pinterest pin we publish links to its own recipe page, so what you save is always what you can cook.</p><p>Some links on this site are affiliate links to Amazon, which is how the site pays for itself. It never changes the price you pay, and we only recommend tools a recipe genuinely uses.</p></section>""")
+    page("/contact/", "Contact", "Contact HealthyBiteHub.",
+      """<section class="wrap prose"><h1>Contact</h1><p>Questions about a recipe, a correction, or a business enquiry? Reach us through our Pinterest profile, where we are active every day:</p><p><a class="btn" href="https://www.pinterest.com/HealthyBiteHub/" target="_blank" rel="noopener">Message us on Pinterest</a></p><p>We read everything and reply to recipe questions first. If you spot a nutrition or ingredient error, tell us — accuracy matters more than pride here.</p></section>""")
+    page("/privacy-policy/", "Privacy Policy", "HealthyBiteHub privacy policy.",
+      """<section class="wrap prose"><h1>Privacy Policy</h1><p>Last updated: December 2026. HealthyBiteHub ("we") operates this website. This page explains what information is collected when you visit and how it is used.</p><h2>Information we collect</h2><p>We do not ask you to create an account. Standard server and analytics logs may record your IP address, browser type and pages visited. If advertising is enabled on this site, advertising partners including Google AdSense may use cookies to serve ads based on your visits to this and other websites.</p><h2>Cookies</h2><p>Cookies are small files stored by your browser. You can disable cookies in your browser settings at any time. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits. Users may opt out of personalised advertising via Google's Ads Settings.</p><h2>Third-party links</h2><p>Articles link to retailers such as Amazon. We are not responsible for the privacy practices of other websites, and we encourage you to read their policies.</p><h2>Changes</h2><p>We may update this policy from time to time. The current version will always be published on this page.</p></section>""")
+    page("/terms/", "Terms of Use", "HealthyBiteHub terms of use.",
+      """<section class="wrap prose"><h1>Terms of Use</h1><p>By using HealthyBiteHub you agree to these terms. Content on this site is provided for general information and cooking inspiration. Recipes are written in good faith, but cooking times, temperatures and results vary with equipment and ingredients, and food safety — including cooking meat and eggs to safe temperatures — is your responsibility.</p><p>Nutrition figures are estimates only and are not medical or dietary advice. Consult a qualified professional for advice about your own health, diet or training. You may share links to our pages and one photo with a clear credit and link back; republishing full recipes or articles without permission is not allowed.</p></section>""")
+    page("/disclaimer/", "Disclaimer", "HealthyBiteHub disclaimer.",
+      """<section class="wrap prose"><h1>Disclaimer</h1><p>The information on HealthyBiteHub is for general educational purposes only and is not a substitute for professional medical, nutrition or fitness advice. Always seek the advice of a qualified professional with questions about a medical condition, diet or exercise programme.</p><p>Nutrition values are calculated estimates. Actual values depend on the exact ingredients, brands and portions you use. Always follow safe food handling practices and cook proteins to recommended internal temperatures.</p></section>""")
+    page("/affiliate-disclosure/", "Affiliate Disclosure", "HealthyBiteHub affiliate disclosure - Amazon Associates.",
+      """<section class="wrap prose"><h1>Affiliate Disclosure</h1><p>HealthyBiteHub is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p><p><strong>As an Amazon Associate, HealthyBiteHub earns from qualifying purchases.</strong> When you buy through an affiliate link on this site, we may earn a small commission at no additional cost to you. This is the main way the site is funded.</p><p>We only recommend products that a recipe genuinely uses or that we believe will help you cook it better. Prices and availability shown on Amazon are subject to change and are accurate as of the date and time indicated on Amazon's own pages.</p></section>""")
+    # 404, robots, sitemap, netlify
+    open(os.path.join(SITE, "404.html"), "w").write(page404())
+    urls = ["/", "/recipes/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/", "/affiliate-disclosure/"] + [f"/recipes/{r['slug']}/" for r in RECIPES]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "\n</urlset>"
+    open(os.path.join(SITE, "sitemap.xml"), "w").write(sm)
+    open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    open(os.path.join(SITE, "netlify.toml"), "w").write('[build]\n  publish = "."\n')
+    # word counts
+    for r in RECIPES:
+        txt = re.sub(r"<[^>]+>", " ", recipe_body(r)); txt = re.sub(r"\{.*?\}", " ", txt)
+        print(r["slug"], len(txt.split()))
+
+def page404():
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><link rel="stylesheet" href="/assets/css/style.css"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
+
+CSS = """
+:root{--cream:#f7f2e3;--deep:#1f4224;--green:#2f5d33;--sage:#8aa88d;--sage-l:#d7e2cf;--terra:#c85a1e;--ink:#243020;--card:#fffdf6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--green)}h1,h2,h3,h4{font-family:Verdana,system-ui,sans-serif;line-height:1.2;color:var(--deep)}
+.site-header{background:var(--cream);border-bottom:3px solid var(--sage-l);position:sticky;top:0}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700;font-size:20px;color:var(--deep)}
+.logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-size:15px}
+.hero{background:linear-gradient(160deg,var(--sage-l),var(--cream));padding:48px 0;text-align:center}
+.brand-logo{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 8px 30px rgba(31,66,36,.25)}
+.hero h1{font-size:38px;margin:16px 0 8px}.hero p{max-width:680px;margin:0 auto 20px;font-size:18px}
+.btn{display:inline-block;background:var(--terra);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700}
+.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--green)}
+.btn.small{padding:8px 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 18px rgba(31,66,36,.12);display:block}
+.card img{width:100%;height:340px;object-fit:cover;display:block}
+.card div{padding:16px}.card h3{margin:6px 0}.tag{color:var(--terra);font-family:Verdana,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase}
+.recipe{max-width:820px;padding-bottom:50px}.hero-img{width:100%;max-height:640px;object-fit:cover;border-radius:18px}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0}
+.facts div{background:var(--sage-l);border-radius:12px;text-align:center;padding:10px 4px}
+.facts strong{display:block;font-family:Verdana,sans-serif;color:var(--deep)} .facts span{font-size:12px}
+.disclosure{background:#fff;border-left:4px solid var(--terra);padding:10px 14px;font-size:14px}
+.ingredients li,.steps li{margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.product{background:var(--card);border:1px solid var(--sage-l);border-radius:14px;padding:16px}
+.related{display:flex;flex-direction:column;gap:8px}.rel{background:var(--sage-l);padding:10px 14px;border-radius:10px;text-decoration:none}
+.prose{max-width:760px;padding-bottom:50px}.about-logo{width:130px;height:130px;border-radius:50%;object-fit:cover;margin-top:24px}
+.site-footer{background:var(--deep);color:#e9f0e4;margin-top:20px}.foot{padding:30px 20px;text-align:center}
+.site-footer a{color:#ffd9a8}.footer-logo{width:70px;height:70px;border-radius:50%;object-fit:cover}.fine{font-size:13px;opacity:.85}
+.crumb{font-family:Verdana,sans-serif;font-size:13px}
+@media(max-width:640px){.facts{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:29px}nav a{margin-left:10px;font-size:13px}}
+"""
+
+if __name__ == "__main__":
+    main()
+    print("SITE BUILT:", SITE)
