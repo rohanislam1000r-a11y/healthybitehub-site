@@ -144,7 +144,8 @@ def recipe_body(r):
       "nutrition":{"@type":"NutritionInformation","calories":f"{r['cal']} calories","proteinContent":f"{r['protein']} g","carbohydrateContent":f"{r['carbs']} g","fatContent":f"{r['fat']} g"}}
     ing = "".join(f"<li>{html.escape(i)}</li>" for i in r["ingredients"])
     steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
-    prods = "".join(f"""<div class="product"><h4>{html.escape(n)}</h4><p>A tool this recipe genuinely uses, picked to make the job easier.</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
+    pimg = {"Glass Meal Prep Containers":"meal-prep-containers","Non-Stick Frying Pan":"non-stick-pan","Large Non-Stick Pan":"non-stick-pan","Digital Kitchen Scale":"kitchen-scale","Cast Iron Skillet":"cast-iron-skillet","Baking Sheet Tray":"baking-sheet","Fish Spatula":"fish-spatula","Rice Cooker":"rice-cooker","Egg Cooker":"egg-cooker","Meal Prep Bowls":"meal-prep-bowls","Blender for Shakes":"blender","Personal Blender":"blender","Whey Protein Powder":"whey-protein","Glass Straws Set":"glass-straws","Air Fryer":"air-fryer","Tofu Press":"tofu-press"}
+    prods = "".join(f"""<div class="product"><img src="/assets/products/{pimg[n]}.webp" alt="{html.escape(n)}" loading="lazy"><h4>{html.escape(n)}</h4><p>A tool this recipe genuinely uses, picked to make the job easier.</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
     related = [x for x in RECIPES if x["slug"] != r["slug"] and x["cat"] == r["cat"]] or [x for x in RECIPES if x["slug"] != r["slug"]]
     rel = "".join(f'<a class="rel" href="/recipes/{x["slug"]}/">{html.escape(x["title"])}</a>' for x in related[:3])
     body = f"""<article class="wrap recipe">
@@ -184,6 +185,12 @@ def main():
     shutil.copy(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg"), os.path.join(SITE, "assets/images/logo.jpg"))
     shutil.copy(os.path.join(IMG_SRC, "HealthyBiteHub-banner.jpg"), os.path.join(SITE, "assets/images/banner.jpg"))
     for r in RECIPES: shutil.copy(os.path.join(IMG_SRC, r["img"]), os.path.join(SITE, "assets/images", r["img"]))
+    prod_src = os.path.join(ROOT, "product-img")
+    os.makedirs(os.path.join(SITE, "assets/products"), exist_ok=True)
+    if os.path.isdir(prod_src):
+        for f in os.listdir(prod_src):
+            if f.endswith(".webp"):
+                shutil.copy(os.path.join(prod_src, f), os.path.join(SITE, "assets/products", f))
     # css
     open(os.path.join(SITE, "assets/css/style.css"), "w").write(CSS)
     # home
@@ -255,6 +262,7 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .ingredients li,.steps li{margin-bottom:8px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .product{background:var(--card);border:1px solid var(--sage-l);border-radius:14px;padding:16px}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}
 .related{display:flex;flex-direction:column;gap:8px}.rel{background:var(--sage-l);padding:10px 14px;border-radius:10px;text-decoration:none}
 .prose{max-width:760px;padding-bottom:50px}.about-logo{width:130px;height:130px;border-radius:50%;object-fit:cover;margin-top:24px}
 .site-footer{background:var(--deep);color:#e9f0e4;margin-top:20px}.foot{padding:30px 20px;text-align:center}

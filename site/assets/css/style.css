@@ -26,6 +26,7 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .ingredients li,.steps li{margin-bottom:8px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .product{background:var(--card);border:1px solid var(--sage-l);border-radius:14px;padding:16px}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}
 .related{display:flex;flex-direction:column;gap:8px}.rel{background:var(--sage-l);padding:10px 14px;border-radius:10px;text-decoration:none}
 .prose{max-width:760px;padding-bottom:50px}.about-logo{width:130px;height:130px;border-radius:50%;object-fit:cover;margin-top:24px}
 .site-footer{background:var(--deep);color:#e9f0e4;margin-top:20px}.foot{padding:30px 20px;text-align:center}
