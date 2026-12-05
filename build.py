@@ -185,16 +185,23 @@ def main():
     if os.path.exists(SITE): shutil.rmtree(SITE)
     os.makedirs(os.path.join(SITE, "assets/images"))
     os.makedirs(os.path.join(SITE, "assets/css"))
-    # images
-    shutil.copy(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg"), os.path.join(SITE, "assets/images/logo.jpg"))
-    shutil.copy(os.path.join(IMG_SRC, "HealthyBiteHub-banner.jpg"), os.path.join(SITE, "assets/images/banner.jpg"))
-    for r in RECIPES: shutil.copy(os.path.join(IMG_SRC, r["img"]), os.path.join(SITE, "assets/images", r["img"]))
+    # images (optimized for web to save bandwidth: resize + recompress)
+    from PIL import Image as PILImage
+    def opt_jpg(src, dst, max_w, q=78):
+        im = PILImage.open(src).convert("RGB")
+        if im.size[0] > max_w: im = im.resize((max_w, int(im.size[1]*max_w/im.size[0])), PILImage.LANCZOS)
+        im.save(dst, quality=q, optimize=True)
+    opt_jpg(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg"), os.path.join(SITE, "assets/images/logo.jpg"), 400, 82)
+    opt_jpg(os.path.join(IMG_SRC, "HealthyBiteHub-banner.jpg"), os.path.join(SITE, "assets/images/banner.jpg"), 1600)
+    for r in RECIPES: opt_jpg(os.path.join(IMG_SRC, r["img"]), os.path.join(SITE, "assets/images", r["img"]), 800)
     prod_src = os.path.join(ROOT, "product-img")
     os.makedirs(os.path.join(SITE, "assets/products"), exist_ok=True)
     if os.path.isdir(prod_src):
         for f in os.listdir(prod_src):
             if f.endswith(".webp"):
-                shutil.copy(os.path.join(prod_src, f), os.path.join(SITE, "assets/products", f))
+                im = PILImage.open(os.path.join(prod_src, f)).convert("RGB")
+                if im.size[0] > 600: im = im.resize((600, int(im.size[1]*600/im.size[0])), PILImage.LANCZOS)
+                im.save(os.path.join(SITE, "assets/products", f), "WEBP", quality=72)
     eb_src = os.path.join(ROOT, "ebook-covers")
     os.makedirs(os.path.join(SITE, "assets/ebooks"), exist_ok=True)
     if os.path.isdir(eb_src):
