@@ -277,15 +277,17 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .ebook h2,.ebook h3{color:#f7f2e3;margin-top:0}
 .ebook p{color:#e8e2cd}
 .ebook .price{font-size:28px;font-weight:800;color:#ffb37a}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:26px 0 8px}
-.prod{background:#fff;border:1px solid #e3dcc4;border-radius:16px;overflow:hidden;text-align:left}
-.prod img{width:100%;display:block}
-.prod div{padding:14px 16px 18px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:26px 0 8px;align-items:stretch}
+.prod{background:#fff;border:1px solid #e3dcc4;border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;height:100%}
+.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.prod div{padding:14px 16px 18px;display:flex;flex-direction:column;flex:1}
 .prod h3{margin:0 0 6px;font-size:19px}
 .prod p{margin:0 0 10px;color:#4c554c;font-size:15px}
 .prod .price{font-size:22px;font-weight:800;color:#c85a1e}
+.prod .btn{margin-top:auto;align-self:center}
 .prod.best{border:2px solid #c85a1e}
 .prod .best-tag{display:inline-block;background:#c85a1e;color:#fff;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.ebook .btn{display:table;margin:14px auto 0}
 .btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--green)}
 .btn.small{padding:8px 16px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
