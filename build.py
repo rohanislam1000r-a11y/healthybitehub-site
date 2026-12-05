@@ -175,6 +175,7 @@ def recipe_body(r):
 <h2>Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {ARTICLE_EXTRA.format(main=r['main'], base=r['base'])}
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 9 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> &nbsp;one-time · instant PDF download</p><a class="btn" href="https://rohanislam38.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 <script type="application/ld+json">{json.dumps(schema)}</script>
 </article>"""
@@ -201,6 +202,7 @@ def main():
     home = f"""<section class="hero"><div class="wrap hero-in"><img src="/assets/images/logo.jpg" class="brand-logo" alt="HealthyBiteHub logo">
 <h1>High Protein Recipes for Gym Guys</h1><p>Easy 15, 30 and 45 minute protein bowls, breakfasts, post-workout meals and meal prep — every recipe is a full article with tools, tips and nutrition, and every Pinterest pin links straight to its recipe page.</p>
 <a class="btn" href="/recipes/">Browse all recipes</a> <a class="btn ghost" href="https://www.pinterest.com/HealthyBiteHub/" target="_blank" rel="noopener">Follow on Pinterest</a></div></section>
+<section class="wrap"><div class="ebook"><h2>📕 The 7-Day High-Protein Meal Plan is here</h2><p>All 9 recipes on this site, plus a full 7-day meal plan (115–133g protein a day), every macro counted, and a weekly shopping list — in one easy PDF.</p><p><span class="price">$9</span> &nbsp;one-time · instant download</p><a class="btn" href="https://rohanislam38.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the Ebook on Gumroad</a></div></section>
 <section class="wrap"><h2>Latest recipes</h2><div class="grid">{cards}</div></section>"""
     page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home)
     # recipes index
@@ -251,6 +253,10 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .brand-logo{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 8px 30px rgba(31,66,36,.25)}
 .hero h1{font-size:38px;margin:16px 0 8px}.hero p{max-width:680px;margin:0 auto 20px;font-size:18px}
 .btn{display:inline-block;background:var(--terra);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700}
+.ebook{background:var(--deep);color:#f7f2e3;border-radius:18px;padding:28px 30px;margin:34px 0;text-align:left}
+.ebook h2,.ebook h3{color:#f7f2e3;margin-top:0}
+.ebook p{color:#e8e2cd}
+.ebook .price{font-size:28px;font-weight:800;color:#ffb37a}
 .btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--green)}
 .btn.small{padding:8px 16px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
