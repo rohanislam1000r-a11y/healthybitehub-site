@@ -257,7 +257,7 @@ def main():
         print(r["slug"], len(txt.split()))
 
 def page404():
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><link rel="stylesheet" href="/assets/css/style.css"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><link rel="stylesheet" href="/assets/css/style.css"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
 
 CSS = """
 :root{--cream:#f7f2e3;--deep:#1f4224;--green:#2f5d33;--sage:#8aa88d;--sage-l:#d7e2cf;--terra:#c85a1e;--ink:#243020;--card:#fffdf6}
