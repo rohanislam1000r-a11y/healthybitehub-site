@@ -5,7 +5,7 @@ import os, re, shutil, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
 IMG_SRC = os.path.expanduser("~/workspace/imagine_media")
-BASE = "https://healthybitehub.netlify.app"  # change when a custom domain is connected
+BASE = "https://healthybitehub.pages.dev"  # Cloudflare Pages (migrated 2026-12-06; was netlify.app)
 AMAZON_TAG = "healthybitehu-20"  # user's Amazon Associate Store ID, provided by user 2026-12-04
 
 def amz(q):
@@ -129,6 +129,7 @@ def page(path, title, desc, body, extra_head=""):
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script>
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<link rel="canonical" href="{BASE}{path}">
 <meta property="og:type" content="article"><meta property="og:url" content="{BASE}{path}">
 <link rel="stylesheet" href="/assets/css/style.css">{extra_head}</head>
 <body>{header()}<main>{body}</main>{FOOTER}</body></html>"""
@@ -251,6 +252,8 @@ def main():
     open(os.path.join(SITE, "sitemap.xml"), "w").write(sm)
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(SITE, "netlify.toml"), "w").write('[build]\n  publish = "."\n\n[[headers]]\n  for = "/assets/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n\n[[headers]]\n  for = "/*.html"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n')
+    # Cloudflare Pages cache headers (same rules, _headers format)
+    open(os.path.join(SITE, "_headers"), "w").write('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.html\n  Cache-Control: public, max-age=3600\n')
     # word counts
     for r in RECIPES:
         txt = re.sub(r"<[^>]+>", " ", recipe_body(r)); txt = re.sub(r"\{.*?\}", " ", txt)
