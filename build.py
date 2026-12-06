@@ -250,7 +250,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "\n</urlset>"
     open(os.path.join(SITE, "sitemap.xml"), "w").write(sm)
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    open(os.path.join(SITE, "netlify.toml"), "w").write('[build]\n  publish = "."\n')
+    open(os.path.join(SITE, "netlify.toml"), "w").write('[build]\n  publish = "."\n\n[[headers]]\n  for = "/assets/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n\n[[headers]]\n  for = "/*.html"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n')
     # word counts
     for r in RECIPES:
         txt = re.sub(r"<[^>]+>", " ", recipe_body(r)); txt = re.sub(r"\{.*?\}", " ", txt)
