@@ -2,112 +2,76 @@
 (function(){
 function calc(){
   var w=parseFloat(document.getElementById('calc-weight').value);
-  var unit=document.getElementById('calc-unit').value;
   var goal=document.getElementById('calc-goal').value;
   var out=document.getElementById('calc-result');
-  if(!w||w<=0){out.textContent='Please enter your weight.';return;}
-  var kg=unit==='lb'?w/2.20462:w;
-  var lo=goal==='muscle'?1.6:2.0, hi=goal==='muscle'?2.2:2.4, mid=goal==='muscle'?1.9:2.2;
-  var target=Math.round(kg*mid), rlo=Math.round(kg*lo), rhi=Math.round(kg*hi);
+  if(!w||w<=0){out.innerHTML='<strong>&mdash; g/day</strong>Enter your weight to see your daily target.';return;}
+  var factors={'muscle':1.9,'fit':1.6,'fat':2.0,'health':0.8};
+  var target=Math.round(w*(factors[goal]||1.9));
   var p3=Math.round(target/3), p4=Math.round(target/4);
-  out.innerHTML='<strong>'+target+' g/day</strong> (range '+rlo+'-'+rhi+' g)<br>3 meals: '+p3+' g each &middot; 4 meals: '+p4+' g each';
+  out.innerHTML='<strong>'+target+' g/day</strong>3 meals: '+p3+' g each &middot; 4 meals: '+p4+' g each';
 }
 var btn=document.getElementById('calc-btn');
 if(btn){btn.addEventListener('click',calc);calc();}
-function paginate(list){
+function setupList(list){
   var per=parseInt(list.getAttribute('data-per-page')||'4',10);
   var rows=Array.prototype.slice.call(list.querySelectorAll('.list-row'));
-  var nav=list.parentElement.querySelector('.pagination');
-  if(!nav||rows.length<=per){if(nav)nav.style.display='none';return;}
-  var pages=Math.ceil(rows.length/per), cur=1;
+  var col=list.closest('.list-col');
+  var nav=col?col.querySelector('.pagination'):null;
+  var count=col?col.querySelector('.count'):null;
+  var chips=col?col.querySelectorAll('.chip'):null;
+  if(!nav||rows.length===0)return;
+  var filter='all', pages=1, cur=1;
+  function visibleRows(){
+    return rows.filter(function(r){return filter==='all'||r.getAttribute('data-cat')===filter;});
+  }
   function show(p){
+    var vis=visibleRows();
+    pages=Math.max(1,Math.ceil(vis.length/per));
     cur=Math.max(1,Math.min(pages,p));
-    rows.forEach(function(r,i){r.style.display=(i>=(cur-1)*per&&i<cur*per)?'':'none';});
+    rows.forEach(function(r){r.style.display='none';});
+    vis.forEach(function(r,i){r.style.display=(i>=(cur-1)*per&&i<cur*per)?'':'none';});
+    if(count){
+      var total=vis.length;
+      var from=total===0?0:(cur-1)*per+1;
+      var to=Math.min(cur*per,total);
+      count.textContent='Showing '+from+'–'+to+' of '+total+' recipes';
+    }
     render();
   }
-  function pageBtn(label,p,cls){
-    var b=document.createElement('button');b.type='button';b.textContent=label;
-    if(cls)b.className=cls;
-    if(p)b.addEventListener('click',function(){show(p);window.scrollTo(0,list.getBoundingClientRect().top+window.scrollY-70);});
-    else b.disabled=true;
-    return b;
+  function scrollToList(){
+    window.scrollTo(0,list.getBoundingClientRect().top+window.scrollY-70);
   }
   function render(){
     nav.innerHTML='';
-    nav.appendChild(pageBtn('Newer',cur>1?cur-1:0));
-    var nums=[];
-    if(pages<=7){for(var i=1;i<=pages;i++)nums.push(i);}
+    var prev=document.createElement('button');prev.type='button';prev.className='pg-nav prev';prev.textContent='← Newer Posts';
+    if(cur>1){prev.addEventListener('click',function(){show(cur-1);scrollToList();});}else{prev.style.visibility='hidden';}
+    nav.appendChild(prev);
+    var nums=document.createElement('div');nums.className='pg-nums';
+    var ns=[];
+    if(pages<=7){for(var i=1;i<=pages;i++)ns.push(i);}
     else{
-      nums.push(1);
-      if(cur>3)nums.push('...');
-      for(var j=Math.max(2,cur-1);j<=Math.min(pages-1,cur+1);j++)nums.push(j);
-      if(cur<pages-2)nums.push('...');
-      nums.push(pages);
+      ns.push(1);
+      if(cur>3)ns.push('...');
+      for(var j=Math.max(2,cur-1);j<=Math.min(pages-1,cur+1);j++)ns.push(j);
+      if(cur<pages-2)ns.push('...');
+      ns.push(pages);
     }
-    nums.forEach(function(n){
-      if(n==='...'){var s=document.createElement('span');s.className='pg-ellipsis';s.textContent='...';nav.appendChild(s);}
-      else nav.appendChild(pageBtn(String(n),n,n===cur?'pg-active':''));
+    ns.forEach(function(n){
+      if(n==='...'){var s=document.createElement('span');s.className='pg-ellipsis';s.textContent='...';nums.appendChild(s);}
+      else{var b=document.createElement('button');b.type='button';b.textContent=String(n);if(n===cur)b.className='pg-active';b.addEventListener('click',function(){show(n);scrollToList();});nums.appendChild(b);}
     });
-    nav.appendChild(pageBtn('Older',cur<pages?cur+1:0));
+    nav.appendChild(nums);
+    var next=document.createElement('button');next.type='button';next.className='pg-nav next';next.textContent='Older Posts →';
+    if(cur<pages){next.addEventListener('click',function(){show(cur+1);scrollToList();});}else{next.style.visibility='hidden';}
+    nav.appendChild(next);
   }
+  if(chips){Array.prototype.forEach.call(chips,function(ch){ch.addEventListener('click',function(){
+    Array.prototype.forEach.call(chips,function(c){c.classList.remove('active');});
+    ch.classList.add('active');
+    filter=ch.getAttribute('data-filter');
+    show(1);
+  });});}
   show(1);
 }
-document.querySelectorAll('.recipe-list').forEach(paginate);
-// sticky sidebar boxes for short layouts (homepage / recipes index): CSS sticky on
-// the whole sidebar has no room to move when the list column is about as tall as
-// the sidebar, so pin the calculator (and the shopping-list box below it) to the
-// viewport while the layout is in view (desktop only). Each pinned box gets a
-// same-height placeholder so the other boxes never jump. A pinned box switches
-// to absolute (frozen, so boxes never cover each other) once the layout bottom
-// reaches it, and scrolls away with the page after that.
-function stickySidebars(){
-  document.querySelectorAll('.layout').forEach(function(layout){
-    var sb=layout.querySelector('.sidebar');
-    if(!sb) return;
-    var calc=sb.querySelector('.calc-box');
-    var shop=sb.querySelector('.side-box:not(.calc-box)');
-    if(!calc||!shop) return;
-    function resetEl(el, phClass){
-      el.style.position=''; el.style.top=''; el.style.left=''; el.style.width='';
-      var ph=sb.querySelector('.'+phClass); if(ph) ph.remove();
-      el._pin='';
-    }
-    function reset(){ resetEl(calc,'calc-ph'); resetEl(shop,'shop-ph'); }
-    if(window.innerWidth<=860){ reset(); return; }
-    if(layout.offsetHeight - sb.offsetHeight > 300){
-      reset(); // long page (recipe article): CSS sticky already works
-      return;
-    }
-    var top=78, gap=20;
-    var calcH=calc.offsetHeight, shopH=shop.offsetHeight;
-    var lr=layout.getBoundingClientRect();
-    var left=(lr.left+lr.width-sb.offsetWidth)+'px', w=sb.offsetWidth+'px';
-    function manage(el, phClass, fixedTop, triggerBottom){
-      if(lr.top>=70){ resetEl(el, phClass); return; }
-      var ph=sb.querySelector('.'+phClass);
-      if(!ph){ ph=document.createElement('div'); ph.className=phClass; sb.insertBefore(ph,el); }
-      ph.style.height=el.offsetHeight+'px';
-      if(lr.bottom<=triggerBottom){
-        if(el._pin!=='absolute'){
-          el.style.position='absolute';
-          el.style.top=(fixedTop-lr.top)+'px';
-          el.style.left='0';
-          el.style.width=w;
-          el._pin='absolute';
-        }
-      } else {
-        el.style.position='fixed';
-        el.style.top=fixedTop+'px';
-        el.style.left=left;
-        el.style.width=w;
-        el._pin='fixed';
-      }
-    }
-    manage(calc, 'calc-ph', top, top+calcH);
-    manage(shop, 'shop-ph', top+calcH+gap, top+calcH+gap+shopH);
-  });
-}
-window.addEventListener('scroll',stickySidebars,{passive:true});
-window.addEventListener('resize',function(){document.querySelectorAll('.calc-box,.side-box').forEach(function(el){el._pin='';}); stickySidebars();});
-stickySidebars();
+document.querySelectorAll('.recipe-list').forEach(setupList);
 })();

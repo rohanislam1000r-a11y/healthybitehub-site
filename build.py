@@ -122,114 +122,78 @@ JS_CODE = """
 (function(){
 function calc(){
   var w=parseFloat(document.getElementById('calc-weight').value);
-  var unit=document.getElementById('calc-unit').value;
   var goal=document.getElementById('calc-goal').value;
   var out=document.getElementById('calc-result');
-  if(!w||w<=0){out.textContent='Please enter your weight.';return;}
-  var kg=unit==='lb'?w/2.20462:w;
-  var lo=goal==='muscle'?1.6:2.0, hi=goal==='muscle'?2.2:2.4, mid=goal==='muscle'?1.9:2.2;
-  var target=Math.round(kg*mid), rlo=Math.round(kg*lo), rhi=Math.round(kg*hi);
+  if(!w||w<=0){out.innerHTML='<strong>&mdash; g/day</strong>Enter your weight to see your daily target.';return;}
+  var factors={'muscle':1.9,'fit':1.6,'fat':2.0,'health':0.8};
+  var target=Math.round(w*(factors[goal]||1.9));
   var p3=Math.round(target/3), p4=Math.round(target/4);
-  out.innerHTML='<strong>'+target+' g/day</strong> (range '+rlo+'-'+rhi+' g)<br>3 meals: '+p3+' g each &middot; 4 meals: '+p4+' g each';
+  out.innerHTML='<strong>'+target+' g/day</strong>3 meals: '+p3+' g each &middot; 4 meals: '+p4+' g each';
 }
 var btn=document.getElementById('calc-btn');
 if(btn){btn.addEventListener('click',calc);calc();}
-function paginate(list){
+function setupList(list){
   var per=parseInt(list.getAttribute('data-per-page')||'4',10);
   var rows=Array.prototype.slice.call(list.querySelectorAll('.list-row'));
-  var nav=list.parentElement.querySelector('.pagination');
-  if(!nav||rows.length<=per){if(nav)nav.style.display='none';return;}
-  var pages=Math.ceil(rows.length/per), cur=1;
+  var col=list.closest('.list-col');
+  var nav=col?col.querySelector('.pagination'):null;
+  var count=col?col.querySelector('.count'):null;
+  var chips=col?col.querySelectorAll('.chip'):null;
+  if(!nav||rows.length===0)return;
+  var filter='all', pages=1, cur=1;
+  function visibleRows(){
+    return rows.filter(function(r){return filter==='all'||r.getAttribute('data-cat')===filter;});
+  }
   function show(p){
+    var vis=visibleRows();
+    pages=Math.max(1,Math.ceil(vis.length/per));
     cur=Math.max(1,Math.min(pages,p));
-    rows.forEach(function(r,i){r.style.display=(i>=(cur-1)*per&&i<cur*per)?'':'none';});
+    rows.forEach(function(r){r.style.display='none';});
+    vis.forEach(function(r,i){r.style.display=(i>=(cur-1)*per&&i<cur*per)?'':'none';});
+    if(count){
+      var total=vis.length;
+      var from=total===0?0:(cur-1)*per+1;
+      var to=Math.min(cur*per,total);
+      count.textContent='Showing '+from+'\u2013'+to+' of '+total+' recipes';
+    }
     render();
   }
-  function pageBtn(label,p,cls){
-    var b=document.createElement('button');b.type='button';b.textContent=label;
-    if(cls)b.className=cls;
-    if(p)b.addEventListener('click',function(){show(p);window.scrollTo(0,list.getBoundingClientRect().top+window.scrollY-70);});
-    else b.disabled=true;
-    return b;
+  function scrollToList(){
+    window.scrollTo(0,list.getBoundingClientRect().top+window.scrollY-70);
   }
   function render(){
     nav.innerHTML='';
-    nav.appendChild(pageBtn('Newer',cur>1?cur-1:0));
-    var nums=[];
-    if(pages<=7){for(var i=1;i<=pages;i++)nums.push(i);}
+    var prev=document.createElement('button');prev.type='button';prev.className='pg-nav prev';prev.textContent='\u2190 Newer Posts';
+    if(cur>1){prev.addEventListener('click',function(){show(cur-1);scrollToList();});}else{prev.style.visibility='hidden';}
+    nav.appendChild(prev);
+    var nums=document.createElement('div');nums.className='pg-nums';
+    var ns=[];
+    if(pages<=7){for(var i=1;i<=pages;i++)ns.push(i);}
     else{
-      nums.push(1);
-      if(cur>3)nums.push('...');
-      for(var j=Math.max(2,cur-1);j<=Math.min(pages-1,cur+1);j++)nums.push(j);
-      if(cur<pages-2)nums.push('...');
-      nums.push(pages);
+      ns.push(1);
+      if(cur>3)ns.push('...');
+      for(var j=Math.max(2,cur-1);j<=Math.min(pages-1,cur+1);j++)ns.push(j);
+      if(cur<pages-2)ns.push('...');
+      ns.push(pages);
     }
-    nums.forEach(function(n){
-      if(n==='...'){var s=document.createElement('span');s.className='pg-ellipsis';s.textContent='...';nav.appendChild(s);}
-      else nav.appendChild(pageBtn(String(n),n,n===cur?'pg-active':''));
+    ns.forEach(function(n){
+      if(n==='...'){var s=document.createElement('span');s.className='pg-ellipsis';s.textContent='...';nums.appendChild(s);}
+      else{var b=document.createElement('button');b.type='button';b.textContent=String(n);if(n===cur)b.className='pg-active';b.addEventListener('click',function(){show(n);scrollToList();});nums.appendChild(b);}
     });
-    nav.appendChild(pageBtn('Older',cur<pages?cur+1:0));
+    nav.appendChild(nums);
+    var next=document.createElement('button');next.type='button';next.className='pg-nav next';next.textContent='Older Posts \u2192';
+    if(cur<pages){next.addEventListener('click',function(){show(cur+1);scrollToList();});}else{next.style.visibility='hidden';}
+    nav.appendChild(next);
   }
+  if(chips){Array.prototype.forEach.call(chips,function(ch){ch.addEventListener('click',function(){
+    Array.prototype.forEach.call(chips,function(c){c.classList.remove('active');});
+    ch.classList.add('active');
+    filter=ch.getAttribute('data-filter');
+    show(1);
+  });});}
   show(1);
 }
-document.querySelectorAll('.recipe-list').forEach(paginate);
-// sticky sidebar boxes for short layouts (homepage / recipes index): CSS sticky on
-// the whole sidebar has no room to move when the list column is about as tall as
-// the sidebar, so pin the calculator (and the shopping-list box below it) to the
-// viewport while the layout is in view (desktop only). Each pinned box gets a
-// same-height placeholder so the other boxes never jump. A pinned box switches
-// to absolute (frozen, so boxes never cover each other) once the layout bottom
-// reaches it, and scrolls away with the page after that.
-function stickySidebars(){
-  document.querySelectorAll('.layout').forEach(function(layout){
-    var sb=layout.querySelector('.sidebar');
-    if(!sb) return;
-    var calc=sb.querySelector('.calc-box');
-    var shop=sb.querySelector('.side-box:not(.calc-box)');
-    if(!calc||!shop) return;
-    function resetEl(el, phClass){
-      el.style.position=''; el.style.top=''; el.style.left=''; el.style.width='';
-      var ph=sb.querySelector('.'+phClass); if(ph) ph.remove();
-      el._pin='';
-    }
-    function reset(){ resetEl(calc,'calc-ph'); resetEl(shop,'shop-ph'); }
-    if(window.innerWidth<=860){ reset(); return; }
-    if(layout.offsetHeight - sb.offsetHeight > 300){
-      reset(); // long page (recipe article): CSS sticky already works
-      return;
-    }
-    var top=78, gap=20;
-    var calcH=calc.offsetHeight, shopH=shop.offsetHeight;
-    var lr=layout.getBoundingClientRect();
-    var left=(lr.left+lr.width-sb.offsetWidth)+'px', w=sb.offsetWidth+'px';
-    function manage(el, phClass, fixedTop, triggerBottom){
-      if(lr.top>=70){ resetEl(el, phClass); return; }
-      var ph=sb.querySelector('.'+phClass);
-      if(!ph){ ph=document.createElement('div'); ph.className=phClass; sb.insertBefore(ph,el); }
-      ph.style.height=el.offsetHeight+'px';
-      if(lr.bottom<=triggerBottom){
-        if(el._pin!=='absolute'){
-          el.style.position='absolute';
-          el.style.top=(fixedTop-lr.top)+'px';
-          el.style.left='0';
-          el.style.width=w;
-          el._pin='absolute';
-        }
-      } else {
-        el.style.position='fixed';
-        el.style.top=fixedTop+'px';
-        el.style.left=left;
-        el.style.width=w;
-        el._pin='fixed';
-      }
-    }
-    manage(calc, 'calc-ph', top, top+calcH);
-    manage(shop, 'shop-ph', top+calcH+gap, top+calcH+gap+shopH);
-  });
-}
-window.addEventListener('scroll',stickySidebars,{passive:true});
-window.addEventListener('resize',function(){document.querySelectorAll('.calc-box,.side-box').forEach(function(el){el._pin='';}); stickySidebars();});
-stickySidebars();
+document.querySelectorAll('.recipe-list').forEach(setupList);
 })();
 """
 
@@ -238,27 +202,26 @@ def sidebar():
 <div class="side-box calc-box">
 <h3>Protein Calculator</h3>
 <p>How much protein do you need per day?</p>
-<label>Your weight <input id="calc-weight" type="number" min="30" max="300" value="70"></label>
-<label>Unit <select id="calc-unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
-<label>Your goal <select id="calc-goal"><option value="muscle">Muscle gain</option><option value="fat">Fat loss</option></select></label>
-<button class="btn small" id="calc-btn" type="button">Calculate</button>
+<label>Your weight (kg) <input id="calc-weight" type="number" min="30" max="250" value="70" placeholder="e.g. 70"></label>
+<label>Your goal <select id="calc-goal"><option value="muscle">Build muscle (1.9 g/kg)</option><option value="fit">Stay fit &amp; active (1.6 g/kg)</option><option value="fat">Lose fat, keep muscle (2.0 g/kg)</option><option value="health">General health (0.8 g/kg)</option></select></label>
+<button class="btn full" id="calc-btn" type="button">Calculate protein</button>
 <p class="calc-result" id="calc-result">Enter your weight to see your daily target.</p>
-<p class="calc-note">Muscle gain: 1.6&ndash;2.2 g per kg of body weight. Fat loss: 2.0&ndash;2.4 g per kg.</p>
+<p class="calc-note">Harvard&rsquo;s minimum is 0.8 g/kg per day. These targets are for people who train.</p>
 </div>
 <div class="side-box">
 <h3>Free Shopping List</h3>
 <p><strong>High-Protein Grocery Shopping List</strong> &mdash; 1 page, A4, with tick boxes. Print it and shop once for the whole week.</p>
-<a class="btn small" href="/assets/downloads/high-protein-grocery-shopping-list.pdf" target="_blank" rel="noopener">Download the FREE PDF</a>
+<a class="btn full" href="/assets/downloads/high-protein-grocery-shopping-list.pdf" target="_blank" rel="noopener">Download free PDF</a>
 <p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
 </div>
 <div class="side-box">
 <h3>Useful links</h3>
 <ul class="side-links">
 <li><a href="/recipes/">All recipes</a></li>
-<li><a href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">7-Day Meal Plan Ebook &mdash; $9</a></li>
-<li><a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Complete Bundle &mdash; $29</a></li>
+<li><a href="/#shop">Meal plans &amp; shop</a></li>
 <li><a href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Follow on Pinterest</a></li>
-<li><a href="https://www.instagram.com/healthybitehub.recipes/" target="_blank" rel="noopener">Follow on Instagram</a></li>
+<li><a href="https://www.instagram.com/healthybitehub.recipes/" target="_blank" rel="noopener">Instagram @healthybitehub.recipes</a></li>
+<li><a href="https://medium.com/@healthybitehubrecipes" target="_blank" rel="noopener">Medium @healthybitehubrecipes</a></li>
 </ul>
 </div>
 </aside>"""
@@ -270,7 +233,12 @@ def meta_tag(r):
     return f"{cat} &middot; {total(r)} min &middot; {r['protein']}g protein"
 
 def list_rows():
-    return "".join(f"""<article class="list-row"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="tag">{meta_tag(r)}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p>{html.escape(r['desc'])}</p><a class="btn small" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in RECIPES)
+    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in RECIPES)
+
+CHIP_CATS = ["15 Min", "30 Min", "45 Min", "Breakfast", "Post-Workout", "Smoothies & Snacks", "20 Min", "Dinner"]
+def chips_html():
+    chips = "".join(f"""<button type="button" class="chip{' active' if c == 'all' else ''}" data-filter="{html.escape(c)}">{html.escape('All' if c == 'all' else c)}</button>""" for c in ["all"] + CHIP_CATS)
+    return f"""<div class="chips">{chips}</div><p class="count">Showing 1&ndash;4 of {len(RECIPES)} recipes</p>"""
 
 # clean 16:9 hero photo source per recipe (framed text-free photo when available,
 # else the pin poster — cropped below the baked-in headline when the site is built)
@@ -377,13 +345,13 @@ def article_end(r):
 
 def header(active=""):
     return f"""<header class="site-header"><div class="wrap nav">
-<a class="brand" href="/"><img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="logo-img"><span>HealthyBiteHub</span></a>
-<nav><a href="/">Home</a><a href="/recipes/">Recipes</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>"""
+<a class="brand" href="/"><img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="logo-img"><span>Healthy<span class="bite">Bite</span>Hub</span></a>
+<nav><a href="/recipes/">Recipes</a><a href="/#shop">Shop</a><a href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Pinterest</a></nav></div></header>"""
 
 FOOTER = """<footer class="site-footer"><div class="wrap foot">
 <img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="footer-logo">
 <p><strong>HealthyBiteHub</strong> — High protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys.</p>
-<nav><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></nav>
+<nav><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></nav>
 <p class="fine">As an Amazon Associate, HealthyBiteHub earns from qualifying purchases. Nutrition values are estimates.</p>
 </div></footer>"""
 
@@ -399,7 +367,8 @@ def page(path, title, desc, body, extra_head=""):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:type" content="article"><meta property="og:url" content="{BASE}{path}">
-<link rel="stylesheet" href="/assets/css/style.css?v=3"><script src="/assets/js/site.js?v=3" defer></script>{extra_head}</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=4"><script src="/assets/js/site.js?v=4" defer></script>{extra_head}</head>
 <body>{header()}<main>{body}</main>{FOOTER}</body></html>"""
     out = os.path.join(SITE, path.strip("/"), "index.html") if path != "/" else os.path.join(SITE, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -464,10 +433,6 @@ def main():
         if im.size[0] > max_w: im = im.resize((max_w, int(im.size[1]*max_w/im.size[0])), PILImage.LANCZOS)
         im.save(dst, quality=q, optimize=True)
     opt_jpg(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg"), os.path.join(SITE, "assets/images/logo.jpg"), 400, 82)
-    # homepage hero background: right food part of the banner (avoids the baked-in text on the left;
-    # start at x=1160 so no sliver of the "HealthyBiteHub" lettering leaks in at the left edge)
-    _b = PILImage.open(os.path.join(IMG_SRC, "HealthyBiteHub-banner.jpg")).convert("RGB")
-    _b.crop((1160, 0, 2736, 912)).save(os.path.join(SITE, "assets/images/hero-banner.jpg"), quality=82)
     # recipe hero images: 16:9, whole dish always visible. A plain 16:9 crop of a tall
     # portrait food photo cuts the top and bottom of the bowl, so instead: take the food
     # region (below any baked-in headline, above any brand line), put the whole region
@@ -520,26 +485,37 @@ def main():
         shutil.copy(pdf_src, os.path.join(SITE, "assets/downloads", "high-protein-grocery-shopping-list.pdf"))
     # home
     rows = list_rows()
-    home = f"""<section class="hero"><div class="wrap hero-in">
-<h1>High Protein Recipes for Gym Guys</h1><p>Easy 15, 30 and 45 minute protein bowls, breakfasts, post-workout meals and meal prep — every recipe is a full article with tools, tips and nutrition, and every Pinterest pin links straight to its recipe page.</p>
-<a class="btn" href="/recipes/">Browse all recipes</a> <a class="btn ghost" href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Follow on Pinterest</a></div></section>
-<section class="wrap"><div class="ebook"><h2>🛒 The HealthyBiteHub Shop</h2><p>Free recipes are great. A full plan is faster. Ebooks, templates, trackers and printables — instant download, real protein numbers, nothing boring.</p></div>
+    home = f"""<section class="hero"><div class="wrap">
+<img class="hero-logo" src="/assets/images/logo.jpg" alt="HealthyBiteHub logo">
+<p class="eyebrow">High protein &middot; 15 &middot; 30 &middot; 45 minutes</p>
+<h1>High Protein Recipes for Gym Guys</h1>
+<p class="lede">Easy 15, 30 and 45 minute protein bowls, breakfasts, post-workout meals and meal prep — every recipe is a full article with tools, tips and nutrition, and every Pinterest pin links straight to its recipe page.</p>
+<p class="credit">By HealthyBiteHub &middot; Easy gym food for muscle gain</p>
+<div class="btn-row"><a class="btn" href="#recipes">Browse recipes</a> <a class="btn ghost" href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Follow on Pinterest</a></div></div></section>
+<section class="recipes-section" id="recipes"><div class="wrap">
+<div class="section-head"><h2>Latest recipes</h2><p>Fresh from the kitchen — every recipe is a full article with tools, tips and honest nutrition numbers.</p></div>
+<div class="layout"><div class="list-col">{chips_html()}<div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></div></section>
+<section class="wrap section" id="shop">
+<div class="section-head"><h2>The HealthyBiteHub Shop</h2><p>Free recipes are great. A full plan is faster. Ebooks, templates, trackers and printables — instant download, real protein numbers, nothing boring.</p></div>
+<div class="shop-pair">
+<div class="prod best"><img src="/assets/ebooks/bundle.jpg" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">Best value</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p class="price-row"><span class="price">$29</span><span class="was">$55</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/30day.jpg" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+</div>
 <div class="shop-grid">
-<div class="prod best"><img src="/assets/ebooks/bundle.jpg" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">BEST VALUE — SAVE $26</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p><span class="price">$29</span> <s>$55</s> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get the Bundle</a></div></div>
-<div class="prod"><img src="/assets/ebooks/30day.jpg" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p><span class="price">$19</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get 30-Day Plan</a></div></div>
-<div class="prod"><img src="/assets/ebooks/prep.jpg" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p><span class="price">$15</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get Prep System</a></div></div>
-<div class="prod"><img src="/assets/ebooks/vol2.jpg" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p><span class="price">$12</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get Vol. 2</a></div></div>
-<div class="prod"><img src="/assets/ebooks/7day.jpg" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>All 9 recipes on this site plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p><span class="price">$9</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get 7-Day Plan</a></div></div>
-<div class="prod"><img src="/assets/ebooks/notion.jpg" alt="Notion Meal Planner Template cover"><div><h3>Notion Meal Planner Template</h3><p>Plan your week in Notion: 11-recipe library, weekly meal plan, grocery list and macro log. CSV import + setup guide.</p><p><span class="price">$19</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/sjcha" target="_blank" rel="noopener">Get Template</a></div></div>
-<div class="prod"><img src="/assets/ebooks/challenge.jpg" alt="30-Day High-Protein Challenge cover"><div><h3>30-Day High-Protein Challenge</h3><p>30 days, 30 meals — never the same recipe twice in a row. 34 pages with grocery tips and a progress tracker.</p><p><span class="price">$12</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/cxuob" target="_blank" rel="noopener">Take the Challenge</a></div></div>
-<div class="prod"><img src="/assets/ebooks/spreadsheet.jpg" alt="Macro Tracker Spreadsheet cover"><div><h3>Macro Tracker Spreadsheet</h3><p>Daily log with auto sums, macro calculator, weekly planner and grocery list. Works in Google Sheets and Excel.</p><p><span class="price">$9</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/nixnzv" target="_blank" rel="noopener">Get Spreadsheet</a></div></div>
-<div class="prod"><img src="/assets/ebooks/planner.jpg" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p><span class="price">$7</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get Planner Pack</a></div></div>
-<div class="prod"><img src="/assets/ebooks/cards.jpg" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p><span class="price">$6</span> · instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get Recipe Cards</a></div></div>
-</div></section>
-<section class="wrap"><div class="layout"><div class="list-col"><h2>Latest recipes</h2><div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></section>"""
+<div class="prod"><img src="/assets/ebooks/prep.jpg" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p class="price-row"><span class="price">$15</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/vol2.jpg" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/7day.jpg" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>All 9 recipes on this site plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/notion.jpg" alt="Notion Meal Planner Template cover"><div><h3>Notion Meal Planner Template</h3><p>Plan your week in Notion: 11-recipe library, weekly meal plan, grocery list and macro log. CSV import + setup guide.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/sjcha" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/challenge.jpg" alt="30-Day High-Protein Challenge cover"><div><h3>30-Day High-Protein Challenge</h3><p>30 days, 30 meals — never the same recipe twice in a row. 34 pages with grocery tips and a progress tracker.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cxuob" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/spreadsheet.jpg" alt="Macro Tracker Spreadsheet cover"><div><h3>Macro Tracker Spreadsheet</h3><p>Daily log with auto sums, macro calculator, weekly planner and grocery list. Works in Google Sheets and Excel.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/nixnzv" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/planner.jpg" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p class="price-row"><span class="price">$7</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/cards.jpg" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p class="price-row"><span class="price">$6</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+</div></section>"""
     page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home)
     # recipes index
-    idx = f"""<section class="wrap"><div class="layout"><div class="list-col"><h1>All Recipes</h1><p>Every recipe below has its own Pinterest pin, and every pin links back here. Filter by time or goal.</p><div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></section>"""
+    idx = f"""<section class="recipes-section"><div class="wrap">
+<div class="section-head"><h1>All Recipes</h1><p>Every recipe below has its own Pinterest pin, and every pin links back here. Filter by time or goal.</p></div>
+<div class="layout"><div class="list-col">{chips_html()}<div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></div></section>"""
     page("/recipes/", "All High Protein Recipes", "Browse all HealthyBiteHub high protein recipes: 15, 30 and 45 minute bowls, breakfasts, post-workout meals and meal prep.", idx)
     # recipe pages
     for r in RECIPES:
@@ -572,92 +548,126 @@ def main():
         print(r["slug"], len(txt.split()))
 
 def page404():
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><link rel="stylesheet" href="/assets/css/style.css?v=3"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=4"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
 
-CSS = """:root{--cream:#f7f2e3;--deep:#1f4224;--green:#2f5d33;--sage:#8aa88d;--sage-l:#d7e2cf;--terra:#c85a1e;--ink:#243020;--card:#fffdf6}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.65}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-a{color:var(--green)}h1,h2,h3,h4{font-family:Verdana,system-ui,sans-serif;line-height:1.2;color:var(--deep)}
-.site-header{background:var(--cream);border-bottom:3px solid var(--sage-l);position:sticky;top:0;z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700;font-size:20px;color:var(--deep)}
+CSS = """:root{--cream:#f7f2e3;--cream-soft:#fbf7ec;--deep:#1f4224;--green:#2f5d33;--terra:#c85a1e;--terra-dark:#a94a15;--ink:#2c332a;--muted:#5f6a5c;--line:#e6dec8;--tint:#e9efdf;--card:#fffdf7}
+*{box-sizing:border-box}body{margin:0;font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--green)}h1,h2,h3,h4{font-family:Lora,Georgia,'Times New Roman',serif;line-height:1.2;color:var(--deep)}
+.site-header{background:rgba(247,242,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,Georgia,serif;font-weight:700;font-size:1.35rem;color:var(--deep)}
+.brand .bite{color:var(--terra)}
 .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-size:15px}
-.hero{background:linear-gradient(90deg,rgba(31,66,36,.78) 0%,rgba(31,66,36,.55) 46%,rgba(31,66,36,.15) 100%),url(/assets/images/hero-banner.jpg?v=2) right center/cover no-repeat;padding:64px 0;text-align:left}
-.hero h1{font-size:38px;margin:0 0 10px;color:#fff;max-width:620px}.hero p{max-width:600px;margin:0 0 22px;font-size:18px;color:#f2ead8}
-.hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
-.btn{display:inline-block;background:var(--terra);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700}
+nav a{padding:10px 14px;text-decoration:none;font-size:.95rem;font-weight:600;color:var(--deep)}
+nav a:hover{color:var(--terra)}
+.hero{padding:48px 0 76px;text-align:center;background:var(--cream)}
+.hero-logo{width:220px;height:220px;border-radius:50%;object-fit:cover;border:2px solid var(--line);box-shadow:0 14px 34px rgba(31,66,36,.18);margin:0 auto 30px;display:block}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.hero h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(2.5rem,6vw,4.1rem);line-height:1.2;max-width:16ch;margin:20px auto 0;color:var(--deep)}
+.hero p.lede{font-size:1.13rem;max-width:56ch;margin:24px auto 0;color:var(--muted)}
+.hero .credit{font-size:.96rem;font-weight:600;color:var(--green);margin:22px auto 0}
+.hero .btn-row{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.section{padding:76px 0}
+.recipes-section{padding:12px 0 76px;scroll-margin-top:80px}
+.section-head{text-align:center;max-width:640px;margin:0 auto 48px}
+.section-head h1,.section-head h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin:0 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.btn{display:inline-block;background:var(--terra);color:#fff;min-height:50px;padding:13px 34px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.96rem}
+.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+.btn.full{width:100%;text-align:center;padding:13px 16px}
+.btn.small{padding:8px 16px;font-size:14px;min-height:0}
 .ebook{background:var(--deep);color:#f7f2e3;border-radius:18px;padding:28px 30px;margin:34px 0;text-align:left}
 .ebook h2,.ebook h3{color:#f7f2e3;margin-top:0}
 .ebook p{color:#e8e2cd}
 .ebook .price{font-size:28px;font-weight:800;color:#ffb37a;margin-right:6px}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:26px 0 8px;align-items:stretch;grid-auto-rows:1fr}
-.prod{background:#fff;border:1px solid #e3dcc4;border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;height:100%}
-.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
-.prod div{padding:14px 16px 18px;display:flex;flex-direction:column;flex:1}
-.prod h3{margin:0 0 6px;font-size:19px}
-.prod p{margin:0 0 10px;color:#4c554c;font-size:15px}
-.prod .price{font-size:22px;font-weight:800;color:#c85a1e;margin-right:4px}
-.prod .btn{margin-top:auto;align-self:center;width:210px;text-align:center;font-size:14px;padding:10px 12px;white-space:nowrap}
-.prod.best{border:2px solid #c85a1e}
-.prod .best-tag{display:inline-block;align-self:flex-start;background:#c85a1e;color:#fff;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;margin-bottom:8px}
 .ebook .btn{display:table;margin:14px auto 0}
-.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--green)}
-.btn.small{padding:8px 16px;font-size:14px}
+.shop-pair{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:30px}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.prod:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(31,66,36,.16)}
+.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.prod>div{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.prod h3{margin:0;font-size:1.18rem}
+.shop-pair .prod h3{font-size:1.4rem}
+.prod p{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.prod .price-row{margin-top:12px}
+.prod .price{font-family:Lora,Georgia,serif;font-size:1.4rem;font-weight:700;color:var(--deep)}
+.prod .was{font-size:1rem;color:var(--muted);text-decoration:line-through;margin-left:8px;font-weight:400}
+.prod .buy{margin-top:auto;padding-top:20px;width:100%;display:flex;justify-content:center}
+.prod .btn{width:200px;min-height:50px;padding:13px 16px;text-align:center}
+.prod.best{border:2px solid #c85a1e}
+.prod .best-tag{display:inline-block;align-self:flex-start;background:#c85a1e;color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:5px 13px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:10px 0 50px}
 .card{background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 18px rgba(31,66,36,.12);display:block}
 .card img{width:100%;height:340px;object-fit:cover;display:block}
-.card div{padding:16px}.card h3{margin:6px 0}.tag{color:var(--terra);font-family:Verdana,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase}
+.card div{padding:16px}.card h3{margin:6px 0}.tag{color:var(--terra);font-size:12px;font-weight:700;text-transform:uppercase}
 .recipe{max-width:820px;padding-bottom:50px}.hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
 .facts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0}
-.facts div{background:var(--sage-l);border-radius:12px;text-align:center;padding:10px 4px}
-.facts strong{display:block;font-family:Verdana,sans-serif;color:var(--deep)} .facts span{font-size:12px}
-.disclosure{background:#fff;border-left:4px solid var(--terra);padding:10px 14px;font-size:14px}
+.facts div{background:var(--tint);border-radius:12px;text-align:center;padding:10px 4px}
+.facts strong{display:block;font-family:Lora,Georgia,serif;color:var(--deep)} .facts span{font-size:12px}
+.disclosure{background:var(--card);border-left:4px solid var(--terra);padding:10px 14px;font-size:14px}
 .ingredients li,.steps li{margin-bottom:8px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;grid-auto-rows:1fr}
-.product{background:var(--card);border:1px solid var(--sage-l);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.product{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
 .product img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}
 .product p{flex:1}
 .product .btn{margin-top:auto;align-self:flex-start}
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.rel-card{background:var(--card);border:1px solid #e3dcc4;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
+.rel-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
 .rel-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .rel-card div{padding:12px 14px 14px}
-.rel-card .rel-title{display:block;font-family:Verdana,system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1.35;color:var(--deep);margin-top:4px}
+.rel-card .rel-title{display:block;font-weight:700;font-size:15px;line-height:1.35;color:var(--deep);margin-top:4px}
 .rel-card:hover .rel-title{text-decoration:underline}
 .prose{max-width:760px;padding-bottom:50px}.about-logo{width:130px;height:130px;border-radius:50%;object-fit:cover;margin-top:24px}
 .site-footer{background:var(--deep);color:#e9f0e4;margin-top:20px}.foot{padding:30px 20px;text-align:center}
 .site-footer a{color:#ffd9a8}.footer-logo{width:70px;height:70px;border-radius:50%;object-fit:cover}.fine{font-size:13px;opacity:.85}
-.crumb{font-family:Verdana,sans-serif;font-size:13px}
-/* --- clean redesign: two-column layout with right sidebar --- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;position:relative}
+.crumb{font-size:13px}
+/* --- clean redesign: two-column layout with right sidebar (demo spec) --- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start;position:relative}
 .article-col{min-width:0;padding-bottom:50px}
 .list-col{min-width:0}
-.sidebar{position:sticky;top:78px;display:flex;flex-direction:column;gap:20px;padding:8px 0 40px}
-.side-box{background:var(--card);border:1px solid #e3dcc4;border-radius:16px;padding:20px}
-.side-box h3{margin-top:0}
-.side-box label{display:block;font-family:Verdana,sans-serif;font-size:14px;margin:10px 0}
-.side-box input,.side-box select{width:100%;padding:9px;border:1px solid #cfc8a8;border-radius:8px;font-size:15px;margin-top:4px;background:#fff}
-.calc-result{background:var(--sage-l);border-radius:10px;padding:10px 12px;font-size:15px}
-.calc-note{font-size:13px;color:#4c554c}
+.sidebar{position:sticky;top:88px;display:flex;flex-direction:column;gap:22px;padding:8px 0 40px}
+.side-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.side-box h3{margin-top:0;font-size:1.3rem}
+.side-box label{display:block;font-size:.88rem;font-weight:700;color:var(--deep);margin:14px 0 6px}
+.side-box input,.side-box select{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--cream-soft);font-family:inherit}
+.calc-result{background:var(--tint);border-radius:12px;padding:16px 18px;font-size:1rem;margin-top:16px}
+.calc-result strong{display:block;font-family:Lora,Georgia,serif;font-size:1.9rem;font-weight:700;color:var(--deep)}
+.calc-note{font-size:.82rem;color:var(--muted)}
 .side-links{list-style:none;padding:0;margin:0}
-.side-links li{margin-bottom:8px}
-.list-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;background:var(--card);border-radius:16px;overflow:hidden;color:var(--ink);box-shadow:0 4px 18px rgba(31,66,36,.12);margin-bottom:16px}
+.side-links li{border-bottom:1px solid var(--line)}
+.side-links li:last-child{border-bottom:none}
+.side-links a{display:block;min-height:44px;line-height:44px;font-size:.95rem;font-weight:600;color:var(--deep);text-decoration:none}
+.side-links a:hover{color:var(--terra)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.chip{min-height:42px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream-soft);font-size:.92rem;font-weight:600;color:var(--deep);cursor:pointer;font-family:inherit}
+.chip.active{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.count{font-size:.92rem;color:var(--muted);margin:0 0 10px}
+.list-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:36px 0;border-bottom:1px solid var(--line)}
 .list-row .list-thumb{display:block}
-.list-row .list-thumb img{width:100%;height:200px;object-fit:cover;display:block}
-.list-row>div{padding:12px 18px 12px 0}
-.list-row h3{margin:4px 0 6px;font-size:18px}
-.list-row h3 a{color:var(--deep);text-decoration:none}
+.list-row .list-thumb img{width:240px;height:180px;object-fit:cover;object-position:50% 68%;border-radius:12px;display:block}
+.list-row>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cat-pill{background:var(--deep);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:3px;margin-bottom:14px}
+.list-row h3{margin:0;font-size:1.62rem;line-height:1.3;font-weight:500;color:var(--ink)}
+.list-row h3 a{color:var(--ink);text-decoration:none}
 .list-row h3 a:hover{text-decoration:underline}
-.list-row p{margin:0 0 10px;font-family:Verdana,system-ui,sans-serif;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pagination{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:6px 0 40px}
-.pagination button{background:#fff;border:1px solid var(--sage);border-radius:8px;padding:8px 14px;font-family:Verdana,sans-serif;font-size:14px;cursor:pointer;color:var(--deep)}
-.pagination button.pg-active{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:700}
-.pagination button:disabled{opacity:.4;cursor:default}
-.pg-ellipsis{padding:0 4px;color:#4c554c}
-.takeaways{background:#eef3e6;border:1px solid var(--sage-l);border-left:5px solid var(--green);border-radius:12px;padding:18px 22px;margin:24px 0}
+.byline{font-size:.88rem;color:var(--muted);margin-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line);width:100%}
+.byline b{color:var(--ink)}
+.list-row p.desc{font-size:.98rem;line-height:1.65;color:var(--muted);margin:16px 0 20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.readmore{display:inline-block;background:var(--deep);color:#fff;min-height:44px;padding:11px 20px;border-radius:6px;font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+.readmore:hover{background:var(--green)}
+.pagination{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:30px;align-items:center}
+.pg-nav{background:none;border:none;font-size:.98rem;font-weight:700;color:var(--deep);text-decoration:underline;cursor:pointer;min-height:44px;padding:10px 4px;font-family:inherit}
+.pg-nav.prev{justify-self:start}
+.pg-nav.next{justify-self:end}
+.pg-nums{display:flex;gap:8px;justify-content:center}
+.pg-nums button{min-width:44px;min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream-soft);font-size:.95rem;font-weight:700;color:var(--deep);cursor:pointer;font-family:inherit}
+.pg-nums button.pg-active{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.pg-ellipsis{min-width:28px;text-align:center;color:var(--muted);align-self:center}
+.takeaways{background:var(--tint);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:18px 22px;margin:24px 0}
 .takeaways h2{margin-top:0}
-.toc{background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:18px 22px;margin:24px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:24px 0}
 .toc h2{margin-top:0}
 .toc ul{margin:0;padding-left:20px}
 .toc li{margin-bottom:6px}
@@ -665,8 +675,8 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .bottom-line h2{color:#f7f2e3;margin-top:0}
 .bottom-line p{color:#e8e2cd}
 .sources li{margin-bottom:6px}
-@media(max-width:860px){.layout{grid-template-columns:1fr}.sidebar{position:static}.list-row{grid-template-columns:1fr}.list-row .list-thumb img{height:220px}.list-row>div{padding:0 18px 18px}.related{grid-template-columns:1fr}}
-@media(max-width:640px){.facts{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:29px}nav a{margin-left:10px;font-size:13px}.brand span{display:none}.nav{padding:10px 14px}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.sidebar{position:static}.list-row{grid-template-columns:1fr}.list-row .list-thumb img{width:100%;height:auto;aspect-ratio:4/3}.related{grid-template-columns:1fr}.shop-pair{grid-template-columns:1fr}.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.facts{grid-template-columns:repeat(3,1fr)}nav a{padding:10px 8px;font-size:13px}.brand span{display:none}.nav{padding:10px 14px}.shop-grid{grid-template-columns:1fr}.hero-logo{width:160px;height:160px}}
 """
 
 if __name__ == "__main__":
