@@ -118,12 +118,151 @@ RECIPES = [
 
 def total(r): return r["prep"] + r["cook"]
 
-ARTICLE_EXTRA = """<h2>How to serve and make it your own</h2>
-<p>The bowl format is forgiving, and that is exactly why it works for busy people. Keep the protein and the base the same, then rotate the vegetables and the sauce with whatever is in the fridge. A spoon of Greek yogurt with lime, a drizzle of hot sauce, or a tahini and lemon dressing can make the same {main} taste like a completely different meal on Thursday than it did on Monday. If your goal is weight loss rather than muscle gain, keep the protein portion and halve the {base}; if you are bulking, add an extra egg, a bigger scoop of the base, or a handful of nuts on top. Small changes like these are how a single recipe survives in a real weekly routine instead of being cooked once and forgotten.</p>
-<h2>Frequently asked questions</h2>
-<p><strong>Can I make this ahead?</strong> Yes. Cook the components, cool them quickly and store them in separate containers in the fridge. Most of these bowls keep well for three to four days, and avocado and leafy greens are best added fresh on the day you eat.</p>
-<p><strong>How do I hit a higher protein target?</strong> Add one simple extra rather than redesigning the recipe: an extra egg, 100 grams of Greek yogurt on the side, or a slightly larger portion of the main protein will usually add 10 to 20 grams of protein without changing the method at all.</p>
-<p><strong>What if I do not have one of the ingredients?</strong> Swap like for like. Any firm white fish, turkey or tofu can stand in for chicken in most bowls, frozen vegetables work wherever fresh ones are listed, and rice, quinoa and couscous are interchangeable as a base in almost every recipe on this page.</p>"""
+JS_CODE = """
+(function(){
+function calc(){
+  var w=parseFloat(document.getElementById('calc-weight').value);
+  var unit=document.getElementById('calc-unit').value;
+  var goal=document.getElementById('calc-goal').value;
+  var out=document.getElementById('calc-result');
+  if(!w||w<=0){out.textContent='Please enter your weight.';return;}
+  var kg=unit==='lb'?w/2.20462:w;
+  var lo=goal==='muscle'?1.6:2.0, hi=goal==='muscle'?2.2:2.4, mid=goal==='muscle'?1.9:2.2;
+  var target=Math.round(kg*mid), rlo=Math.round(kg*lo), rhi=Math.round(kg*hi);
+  var p3=Math.round(target/3), p4=Math.round(target/4);
+  out.innerHTML='<strong>'+target+' g/day</strong> (range '+rlo+'-'+rhi+' g)<br>3 meals: '+p3+' g each &middot; 4 meals: '+p4+' g each';
+}
+var btn=document.getElementById('calc-btn');
+if(btn){btn.addEventListener('click',calc);calc();}
+function paginate(list){
+  var per=parseInt(list.getAttribute('data-per-page')||'4',10);
+  var rows=Array.prototype.slice.call(list.querySelectorAll('.list-row'));
+  var nav=list.parentElement.querySelector('.pagination');
+  if(!nav||rows.length<=per){if(nav)nav.style.display='none';return;}
+  var pages=Math.ceil(rows.length/per), cur=1;
+  function show(p){
+    cur=Math.max(1,Math.min(pages,p));
+    rows.forEach(function(r,i){r.style.display=(i>=(cur-1)*per&&i<cur*per)?'':'none';});
+    render();
+  }
+  function pageBtn(label,p,cls){
+    var b=document.createElement('button');b.type='button';b.textContent=label;
+    if(cls)b.className=cls;
+    if(p)b.addEventListener('click',function(){show(p);window.scrollTo(0,list.getBoundingClientRect().top+window.scrollY-70);});
+    else b.disabled=true;
+    return b;
+  }
+  function render(){
+    nav.innerHTML='';
+    nav.appendChild(pageBtn('Newer',cur>1?cur-1:0));
+    var nums=[];
+    if(pages<=7){for(var i=1;i<=pages;i++)nums.push(i);}
+    else{
+      nums.push(1);
+      if(cur>3)nums.push('...');
+      for(var j=Math.max(2,cur-1);j<=Math.min(pages-1,cur+1);j++)nums.push(j);
+      if(cur<pages-2)nums.push('...');
+      nums.push(pages);
+    }
+    nums.forEach(function(n){
+      if(n==='...'){var s=document.createElement('span');s.className='pg-ellipsis';s.textContent='...';nav.appendChild(s);}
+      else nav.appendChild(pageBtn(String(n),n,n===cur?'pg-active':''));
+    });
+    nav.appendChild(pageBtn('Older',cur<pages?cur+1:0));
+  }
+  show(1);
+}
+document.querySelectorAll('.recipe-list').forEach(paginate);
+})();
+"""
+
+def sidebar():
+    return """<aside class="sidebar">
+<div class="side-box calc-box">
+<h3>Protein Calculator</h3>
+<p>How much protein do you need per day?</p>
+<label>Your weight <input id="calc-weight" type="number" min="30" max="300" value="70"></label>
+<label>Unit <select id="calc-unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
+<label>Your goal <select id="calc-goal"><option value="muscle">Muscle gain</option><option value="fat">Fat loss</option></select></label>
+<button class="btn small" id="calc-btn" type="button">Calculate</button>
+<p class="calc-result" id="calc-result">Enter your weight to see your daily target.</p>
+<p class="calc-note">Muscle gain: 1.6&ndash;2.2 g per kg of body weight. Fat loss: 2.0&ndash;2.4 g per kg.</p>
+</div>
+<div class="side-box">
+<h3>Free Shopping List</h3>
+<p><strong>High-Protein Grocery Shopping List</strong> &mdash; 1 page, A4, with tick boxes. Print it and shop once for the whole week.</p>
+<a class="btn small" href="/assets/downloads/high-protein-grocery-shopping-list.pdf" target="_blank" rel="noopener">Download the FREE PDF</a>
+<p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
+</div>
+<div class="side-box">
+<h3>Useful links</h3>
+<ul class="side-links">
+<li><a href="/recipes/">All recipes</a></li>
+<li><a href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">7-Day Meal Plan Ebook &mdash; $9</a></li>
+<li><a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Complete Bundle &mdash; $29</a></li>
+<li><a href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Follow on Pinterest</a></li>
+<li><a href="https://www.instagram.com/healthybitehub.recipes/" target="_blank" rel="noopener">Follow on Instagram</a></li>
+</ul>
+</div>
+</aside>"""
+
+def list_rows():
+    return "".join(f"""<a class="list-row" href="/recipes/{r['slug']}/"><img src="/assets/images/{r['img']}" alt="{html.escape(r['title'])}" loading="lazy"><div><span class="tag">{r['cat']} &middot; {total(r)} min &middot; {r['protein']}g protein</span><h3>{html.escape(r['title'])}</h3><p>{html.escape(r['desc'])}</p><span class="btn small">READ MORE</span></div></a>""" for r in RECIPES)
+
+def article_features(r):
+    return f"""<div class="takeaways" id="takeaways"><h2>Key takeaways</h2><ul>
+<li><strong>{r['protein']}g protein</strong> per serving, ready in <strong>{total(r)} minutes</strong>.</li>
+<li>Built on {r['main']} with {r['base']} &mdash; normal supermarket ingredients, nothing fancy.</li>
+<li>Meal-prep friendly: the cooked components keep 3&ndash;4 days in the fridge.</li>
+<li>About {r['cal']} calories per serving, with {r['carbs']}g carbs and {r['fat']}g fat.</li>
+</ul></div>
+<div class="toc"><h2 id="in-this-article">In this article</h2><ul>
+<li><a href="#takeaways">Key takeaways</a></li>
+<li><a href="#why">Why this recipe works for gym guys</a></li>
+<li><a href="#ingredients">Ingredients</a></li>
+<li><a href="#steps">Step-by-step instructions</a></li>
+<li><a href="#tools">Tools that make this easier</a></li>
+<li><a href="#serve">How to serve and make it your own</a></li>
+<li><a href="#tips">Tips for the best result</a></li>
+<li><a href="#storage">Storage and meal prep</a></li>
+<li><a href="#nutrition">Nutrition summary</a></li>
+<li><a href="#faq">Frequently asked questions</a></li>
+<li><a href="#bottom-line">Bottom line</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></div>"""
+
+def article_end(r):
+    faqs = [
+        ("How much protein is in this recipe?",
+         f"Each serving gives you about {r['protein']} grams of protein. That is a serious chunk of a daily target in a single bowl, which is exactly why it works as a main meal after training."),
+        ("How long does it take to make?",
+         f"{total(r)} minutes in total &mdash; {r['prep']} minutes of prep and {r['cook']} minutes of cooking. If your {r['base']} is already cooked from a previous meal prep session, you are even closer to the plate."),
+        ("Can I make this ahead of time?",
+         "Yes. Cook the components, cool them quickly and store them in separate containers in the fridge. Most of these bowls keep well for three to four days, and avocado and leafy greens are best added fresh on the day you eat."),
+        ("How can I get even more protein from it?",
+         "Add one simple extra rather than redesigning the recipe: an extra egg, 100 grams of Greek yogurt on the side, or a slightly larger portion of the main protein will usually add 10 to 20 grams of protein without changing the method at all."),
+        ("What if I do not have one of the ingredients?",
+         f"Swap like for like. Any firm white fish, turkey or tofu can stand in for {r['main']} in most bowls, frozen vegetables work wherever fresh ones are listed, and rice, quinoa and couscous are interchangeable as a base in almost every recipe on this site."),
+        ("Is this recipe good for muscle gain?",
+         f"Yes. With {r['protein']}g of protein and {r['cal']} calories per serving, it works well as a main meal alongside two other protein-rich meals in the day. The {r['base']} gives you enough carbohydrates to actually fuel training."),
+        ("Is this recipe good for fat loss?",
+         f"Yes, with one small change. Keep the protein and the sauce exactly as written and serve a slightly smaller portion of the {r['base']}. You stay full, which is what actually decides whether a plan survives the week."),
+        ("Can I freeze it?",
+         "Yes, without the fresh toppings. Freeze portions for up to two months, thaw overnight in the fridge, and rebuild the bowl with fresh greens and sauce the next day."),
+    ]
+    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    return f"""<h2 id="serve">How to serve and make it your own</h2>
+<p>The bowl format is forgiving, and that is exactly why it works for busy people. Keep the protein and the base the same, then rotate the vegetables and the sauce with whatever is in the fridge. A spoon of Greek yogurt with lime, a drizzle of hot sauce, or a tahini and lemon dressing can make the same {r['main']} taste like a completely different meal on Thursday than it did on Monday. If your goal is weight loss rather than muscle gain, keep the protein portion and halve the {r['base']}; if you are bulking, add an extra egg, a bigger scoop of the base, or a handful of nuts on top. Small changes like these are how a single recipe survives in a real weekly routine instead of being cooked once and forgotten.</p>
+<h2 id="faq">Frequently asked questions</h2>
+{faq_html}
+<div class="bottom-line"><h2 id="bottom-line">Bottom line</h2>
+<p>{r['protein']}g of protein in {total(r)} minutes, from ingredients you can buy in any normal supermarket. That is the whole idea of this recipe: no complicated method, no hard-to-find ingredients, just a proper plate of food that hits your protein target and actually tastes good. Cook it once this week, and if it earns a place in your routine, double the protein next time and let tomorrow's lunch take care of itself.</p></div>
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li><a href="https://www.hsph.harvard.edu/nutritionsource/what-should-you-eat/protein/" target="_blank" rel="noopener">Protein &mdash; The Nutrition Source, Harvard T.H. Chan School of Public Health</a></li>
+<li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">FoodData Central &mdash; U.S. Department of Agriculture</a></li>
+</ul>
+<p class="fine">Nutrition values on this page are estimates based on the ingredients listed above.</p>"""
 
 def header(active=""):
     return f"""<header class="site-header"><div class="wrap nav">
@@ -149,7 +288,7 @@ def page(path, title, desc, body, extra_head=""):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:type" content="article"><meta property="og:url" content="{BASE}{path}">
-<link rel="stylesheet" href="/assets/css/style.css">{extra_head}</head>
+<link rel="stylesheet" href="/assets/css/style.css"><script src="/assets/js/site.js" defer></script>{extra_head}</head>
 <body>{header()}<main>{body}</main>{FOOTER}</body></html>"""
     out = os.path.join(SITE, path.strip("/"), "index.html") if path != "/" else os.path.join(SITE, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -170,32 +309,35 @@ def recipe_body(r):
     prods = "".join(f"""<div class="product"><img src="/assets/products/{pimg[n]}.webp" alt="{html.escape(n)}" loading="lazy"><h4>{html.escape(n)}</h4><p>A tool this recipe genuinely uses, picked to make the job easier.</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
     related = [x for x in RECIPES if x["slug"] != r["slug"] and x["cat"] == r["cat"]] or [x for x in RECIPES if x["slug"] != r["slug"]]
     rel = "".join(f'<a class="rel" href="/recipes/{x["slug"]}/">{html.escape(x["title"])}</a>' for x in related[:3])
-    body = f"""<article class="wrap recipe">
+    body = f"""<article class="wrap"><div class="layout"><div class="article-col">
 <p class="crumb"><a href="/recipes/">Recipes</a> / {html.escape(r['cat'])}</p>
 <h1>{html.escape(r['title'])}</h1>
 <p class="disclosure">This post may contain affiliate links. As an Amazon Associate, HealthyBiteHub earns from qualifying purchases — at no extra cost to you.</p>
 <img class="hero-img" src="/assets/images/{r['img']}" alt="{html.escape(r['title'])} - high protein recipe by HealthyBiteHub">
 <div class="facts"><div><strong>{r['prep']} min</strong><span>Prep</span></div><div><strong>{r['cook']} min</strong><span>Cook</span></div><div><strong>{total(r)} min</strong><span>Total</span></div><div><strong>{r['servings']}</strong><span>Servings</span></div><div><strong>{r['protein']}g</strong><span>Protein</span></div><div><strong>{r['cal']}</strong><span>Calories</span></div></div>
 <p><a class="btn" href="https://www.pinterest.com/pin/create/button/?url={url}&media={BASE}/assets/images/{r['img']}&description={html.escape(r['desc'])}" target="_blank" rel="noopener">📌 Save on Pinterest</a></p>
-<h2>Why this recipe works for gym guys</h2>
+{article_features(r)}
+<h2 id="why">Why this recipe works for gym guys</h2>
 <p>If you train hard and still cook like an afterthought, this is the kind of meal that quietly fixes the problem. This bowl brings together {r['hero']}, and it does it in {total(r)} minutes from fridge to plate. There is nothing fancy here and nothing hard to find in a normal supermarket, which is the whole point. Gym food fails when it is complicated, not when it is simple, and a recipe you can cook on a tired weekday evening will always beat a perfect recipe you only make once.</p>
 <p>The numbers are the reason it earns its place in a weekly routine. Each serving gives you about {r['protein']} grams of protein with {r['cal']} calories, {r['carbs']} grams of carbohydrates and {r['fat']} grams of fat. That is a serious protein target hit in a single bowl, with enough carbohydrates to actually fuel training instead of leaving you flat in the gym the next day. The {r['main']} does the heavy lifting, the {r['base']} keeps you full, and the vegetables are not decoration — they bring the volume that makes a high protein meal feel like a proper plate of food rather than a diet plate.</p>
-<h2>Ingredients</h2>
+<h2 id="ingredients">Ingredients</h2>
 <ul class="ingredients">{ing}</ul>
 <p>A quick note on the ingredients before you start. Fresh {r['main']} makes a noticeable difference here, so buy the best you can afford and bring it to room temperature for fifteen minutes before cooking if you remember. Everything else is flexible. Frozen vegetables work fine, dried herbs can replace fresh ones at a third of the amount, and if your {r['base']} is already cooked from a previous meal prep session, you are even closer to the plate than the times above suggest. Seasoning is where most home gym meals go wrong — they are under-salted and under-spiced, then blamed on the recipe. Taste as you go and adjust at the end.</p>
-<h2>Step-by-step instructions</h2>
+<h2 id="steps">Step-by-step instructions</h2>
 <ol class="steps">{steps}</ol>
-<h2>Tools that make this easier</h2>
+<h2 id="tools">Tools that make this easier</h2>
 <div class="products">{prods}</div>
-<h2>Tips for the best result</h2>
+<h2 id="tips">Tips for the best result</h2>
 <p>First, do not skip the resting time for cooked protein. Two or three minutes off the heat keeps the juices in the meat instead of on the board, and it is the easiest upgrade in all of home cooking. Second, build the bowl in sections rather than mixing everything together; it looks better in photos, which matters if you are sharing it, and more importantly you get a different bite each time instead of one flat flavour. Third, if you are cooking this after an evening workout, get the base on first and let it cook while you shower — the whole meal is then ten minutes of assembly. Finally, double the protein portion when you cook, not the whole recipe. Leftover cooked {r['main']} in the fridge is tomorrow's lunch already half made.</p>
-<h2>Storage and meal prep</h2>
+<h2 id="storage">Storage and meal prep</h2>
 <p>Store the components separately in airtight containers and they will keep for three to four days in the fridge. Keep sauces, avocado and leafy greens apart and add them fresh when you serve, because those are the parts that suffer in storage. To reheat, use a pan or a microwave at medium power and add a spoon of water to the base so it steams instead of drying out. This recipe also freezes well without the fresh toppings: freeze portions for up to two months, thaw overnight in the fridge, and rebuild the bowl with fresh greens and sauce the next day.</p>
-<h2>Nutrition summary</h2>
+<h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
-{ARTICLE_EXTRA.format(main=r['main'], base=r['base'])}
+{article_end(r)}
 <div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 11 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> &nbsp;one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
+</div>{sidebar()}
+</div>
 <script type="application/ld+json">{json.dumps(schema)}</script>
 </article>"""
     return body
@@ -229,8 +371,16 @@ def main():
                 shutil.copy(os.path.join(eb_src, f), os.path.join(SITE, "assets/ebooks", f))
     # css
     open(os.path.join(SITE, "assets/css/style.css"), "w").write(CSS)
+    # js (calculator + pagination)
+    os.makedirs(os.path.join(SITE, "assets/js"), exist_ok=True)
+    open(os.path.join(SITE, "assets/js/site.js"), "w").write(JS_CODE)
+    # free shopping-list pdf (durable asset, copied in on every build)
+    os.makedirs(os.path.join(SITE, "assets/downloads"), exist_ok=True)
+    pdf_src = os.path.join(ROOT, "assets", "downloads", "high-protein-grocery-shopping-list.pdf")
+    if os.path.exists(pdf_src):
+        shutil.copy(pdf_src, os.path.join(SITE, "assets/downloads", "high-protein-grocery-shopping-list.pdf"))
     # home
-    cards = "".join(f"""<a class="card" href="/recipes/{r['slug']}/"><img src="/assets/images/{r['img']}" alt="{html.escape(r['title'])}"><div><span class="tag">{r['cat']} · {total(r)} min · {r['protein']}g protein</span><h3>{html.escape(r['title'])}</h3><p>{html.escape(r['desc'])}</p></div></a>""" for r in RECIPES)
+    rows = list_rows()
     home = f"""<section class="hero"><div class="wrap hero-in"><img src="/assets/images/logo.jpg" class="brand-logo" alt="HealthyBiteHub logo">
 <h1>High Protein Recipes for Gym Guys</h1><p>Easy 15, 30 and 45 minute protein bowls, breakfasts, post-workout meals and meal prep — every recipe is a full article with tools, tips and nutrition, and every Pinterest pin links straight to its recipe page.</p>
 <a class="btn" href="/recipes/">Browse all recipes</a> <a class="btn ghost" href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Follow on Pinterest</a></div></section>
@@ -247,10 +397,10 @@ def main():
 <div class="prod"><img src="/assets/ebooks/planner.jpg" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p><span class="price">$7</span> &nbsp;· instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get the Planner Pack</a></div></div>
 <div class="prod"><img src="/assets/ebooks/cards.jpg" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p><span class="price">$6</span> &nbsp;· instant download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get the Recipe Cards</a></div></div>
 </div></section>
-<section class="wrap"><h2>Latest recipes</h2><div class="grid">{cards}</div></section>"""
+<section class="wrap"><div class="layout"><div class="list-col"><h2>Latest recipes</h2><div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></section>"""
     page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home)
     # recipes index
-    idx = f"""<section class="wrap"><h1>All Recipes</h1><p>Every recipe below has its own Pinterest pin, and every pin links back here. Filter by time or goal.</p><div class="grid">{cards}</div></section>"""
+    idx = f"""<section class="wrap"><div class="layout"><div class="list-col"><h1>All Recipes</h1><p>Every recipe below has its own Pinterest pin, and every pin links back here. Filter by time or goal.</p><div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></section>"""
     page("/recipes/", "All High Protein Recipes", "Browse all HealthyBiteHub high protein recipes: 15, 30 and 45 minute bowls, breakfasts, post-workout meals and meal prep.", idx)
     # recipe pages
     for r in RECIPES:
@@ -285,12 +435,11 @@ def main():
 def page404():
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><link rel="stylesheet" href="/assets/css/style.css"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
 
-CSS = """
-:root{--cream:#f7f2e3;--deep:#1f4224;--green:#2f5d33;--sage:#8aa88d;--sage-l:#d7e2cf;--terra:#c85a1e;--ink:#243020;--card:#fffdf6}
+CSS = """:root{--cream:#f7f2e3;--deep:#1f4224;--green:#2f5d33;--sage:#8aa88d;--sage-l:#d7e2cf;--terra:#c85a1e;--ink:#243020;--card:#fffdf6}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.65}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 a{color:var(--green)}h1,h2,h3,h4{font-family:Verdana,system-ui,sans-serif;line-height:1.2;color:var(--deep)}
-.site-header{background:var(--cream);border-bottom:3px solid var(--sage-l);position:sticky;top:0}
+.site-header{background:var(--cream);border-bottom:3px solid var(--sage-l);position:sticky;top:0;z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700;font-size:20px;color:var(--deep)}
 .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover}
@@ -334,6 +483,40 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .site-footer{background:var(--deep);color:#e9f0e4;margin-top:20px}.foot{padding:30px 20px;text-align:center}
 .site-footer a{color:#ffd9a8}.footer-logo{width:70px;height:70px;border-radius:50%;object-fit:cover}.fine{font-size:13px;opacity:.85}
 .crumb{font-family:Verdana,sans-serif;font-size:13px}
+/* --- clean redesign: two-column layout with right sidebar --- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+.article-col{min-width:0;padding-bottom:50px}
+.list-col{min-width:0}
+.sidebar{position:sticky;top:78px;display:flex;flex-direction:column;gap:20px;padding:8px 0 40px}
+.side-box{background:var(--card);border:1px solid #e3dcc4;border-radius:16px;padding:20px}
+.side-box h3{margin-top:0}
+.side-box label{display:block;font-family:Verdana,sans-serif;font-size:14px;margin:10px 0}
+.side-box input,.side-box select{width:100%;padding:9px;border:1px solid #cfc8a8;border-radius:8px;font-size:15px;margin-top:4px;background:#fff}
+.calc-result{background:var(--sage-l);border-radius:10px;padding:10px 12px;font-size:15px}
+.calc-note{font-size:13px;color:#4c554c}
+.side-links{list-style:none;padding:0;margin:0}
+.side-links li{margin-bottom:8px}
+.list-row{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 18px rgba(31,66,36,.12);margin-bottom:22px}
+.list-row img{width:100%;height:100%;min-height:210px;object-fit:cover;display:block}
+.list-row>div{padding:18px 18px 18px 0}
+.list-row h3{margin:6px 0 8px}
+.list-row p{margin:0 0 14px}
+.pagination{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:6px 0 40px}
+.pagination button{background:#fff;border:1px solid var(--sage);border-radius:8px;padding:8px 14px;font-family:Verdana,sans-serif;font-size:14px;cursor:pointer;color:var(--deep)}
+.pagination button.pg-active{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:700}
+.pagination button:disabled{opacity:.4;cursor:default}
+.pg-ellipsis{padding:0 4px;color:#4c554c}
+.takeaways{background:#eef3e6;border:1px solid var(--sage-l);border-left:5px solid var(--green);border-radius:12px;padding:18px 22px;margin:24px 0}
+.takeaways h2{margin-top:0}
+.toc{background:var(--card);border:1px solid #e3dcc4;border-radius:12px;padding:18px 22px;margin:24px 0}
+.toc h2{margin-top:0}
+.toc ul{margin:0;padding-left:20px}
+.toc li{margin-bottom:6px}
+.bottom-line{background:var(--deep);color:#f7f2e3;border-radius:14px;padding:20px 24px}
+.bottom-line h2{color:#f7f2e3;margin-top:0}
+.bottom-line p{color:#e8e2cd}
+.sources li{margin-bottom:6px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.sidebar{position:static}.list-row{grid-template-columns:1fr}.list-row img{height:220px;min-height:0}.list-row>div{padding:0 18px 18px}}
 @media(max-width:640px){.facts{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:29px}nav a{margin-left:10px;font-size:13px}}
 """
 
