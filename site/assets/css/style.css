@@ -7,7 +7,7 @@ a{color:var(--green)}h1,h2,h3,h4{font-family:Verdana,system-ui,sans-serif;line-h
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700;font-size:20px;color:var(--deep)}
 .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-size:15px}
-.hero{background:linear-gradient(90deg,rgba(31,66,36,.93) 0%,rgba(31,66,36,.82) 46%,rgba(31,66,36,.30) 100%),url(/assets/images/hero-banner.jpg) right center/cover no-repeat;padding:64px 0;text-align:left}
+.hero{background:linear-gradient(90deg,rgba(31,66,36,.78) 0%,rgba(31,66,36,.55) 46%,rgba(31,66,36,.15) 100%),url(/assets/images/hero-banner.jpg?v=2) right center/cover no-repeat;padding:64px 0;text-align:left}
 .hero h1{font-size:38px;margin:0 0 10px;color:#fff;max-width:620px}.hero p{max-width:600px;margin:0 0 22px;font-size:18px;color:#f2ead8}
 .hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
 .btn{display:inline-block;background:var(--terra);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Verdana,sans-serif;font-weight:700}
@@ -22,7 +22,7 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .prod h3{margin:0 0 6px;font-size:19px}
 .prod p{margin:0 0 10px;color:#4c554c;font-size:15px}
 .prod .price{font-size:22px;font-weight:800;color:#c85a1e;margin-right:4px}
-.prod .btn{margin-top:auto;align-self:center;width:210px;text-align:center}
+.prod .btn{margin-top:auto;align-self:center;width:210px;text-align:center;font-size:14px;padding:10px 12px;white-space:nowrap}
 .prod.best{border:2px solid #c85a1e}
 .prod .best-tag{display:inline-block;align-self:flex-start;background:#c85a1e;color:#fff;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;margin-bottom:8px}
 .ebook .btn{display:table;margin:14px auto 0}
@@ -54,7 +54,7 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .site-footer a{color:#ffd9a8}.footer-logo{width:70px;height:70px;border-radius:50%;object-fit:cover}.fine{font-size:13px;opacity:.85}
 .crumb{font-family:Verdana,sans-serif;font-size:13px}
 /* --- clean redesign: two-column layout with right sidebar --- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;position:relative}
 .article-col{min-width:0;padding-bottom:50px}
 .list-col{min-width:0}
 .sidebar{position:sticky;top:78px;display:flex;flex-direction:column;gap:20px;padding:8px 0 40px}
@@ -66,14 +66,14 @@ nav a{margin-left:18px;text-decoration:none;font-family:Verdana,sans-serif;font-
 .calc-note{font-size:13px;color:#4c554c}
 .side-links{list-style:none;padding:0;margin:0}
 .side-links li{margin-bottom:8px}
-.list-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;background:var(--card);border-radius:16px;overflow:hidden;color:var(--ink);box-shadow:0 4px 18px rgba(31,66,36,.12);margin-bottom:22px}
+.list-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;background:var(--card);border-radius:16px;overflow:hidden;color:var(--ink);box-shadow:0 4px 18px rgba(31,66,36,.12);margin-bottom:16px}
 .list-row .list-thumb{display:block}
 .list-row .list-thumb img{width:100%;height:200px;object-fit:cover;display:block}
-.list-row>div{padding:16px 18px 16px 0}
-.list-row h3{margin:6px 0 8px;font-size:19px}
+.list-row>div{padding:12px 18px 12px 0}
+.list-row h3{margin:4px 0 6px;font-size:18px}
 .list-row h3 a{color:var(--deep);text-decoration:none}
 .list-row h3 a:hover{text-decoration:underline}
-.list-row p{margin:0 0 14px;font-family:Verdana,system-ui,sans-serif;font-size:15px}
+.list-row p{margin:0 0 10px;font-family:Verdana,system-ui,sans-serif;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pagination{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:6px 0 40px}
 .pagination button{background:#fff;border:1px solid var(--sage);border-radius:8px;padding:8px 14px;font-family:Verdana,sans-serif;font-size:14px;cursor:pointer;color:var(--deep)}
 .pagination button.pg-active{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:700}

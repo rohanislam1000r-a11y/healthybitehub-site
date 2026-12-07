@@ -53,4 +53,61 @@ function paginate(list){
   show(1);
 }
 document.querySelectorAll('.recipe-list').forEach(paginate);
+// sticky sidebar boxes for short layouts (homepage / recipes index): CSS sticky on
+// the whole sidebar has no room to move when the list column is about as tall as
+// the sidebar, so pin the calculator (and the shopping-list box below it) to the
+// viewport while the layout is in view (desktop only). Each pinned box gets a
+// same-height placeholder so the other boxes never jump. A pinned box switches
+// to absolute (frozen, so boxes never cover each other) once the layout bottom
+// reaches it, and scrolls away with the page after that.
+function stickySidebars(){
+  document.querySelectorAll('.layout').forEach(function(layout){
+    var sb=layout.querySelector('.sidebar');
+    if(!sb) return;
+    var calc=sb.querySelector('.calc-box');
+    var shop=sb.querySelector('.side-box:not(.calc-box)');
+    if(!calc||!shop) return;
+    function resetEl(el, phClass){
+      el.style.position=''; el.style.top=''; el.style.left=''; el.style.width='';
+      var ph=sb.querySelector('.'+phClass); if(ph) ph.remove();
+      el._pin='';
+    }
+    function reset(){ resetEl(calc,'calc-ph'); resetEl(shop,'shop-ph'); }
+    if(window.innerWidth<=860){ reset(); return; }
+    if(layout.offsetHeight - sb.offsetHeight > 300){
+      reset(); // long page (recipe article): CSS sticky already works
+      return;
+    }
+    var top=78, gap=20;
+    var calcH=calc.offsetHeight, shopH=shop.offsetHeight;
+    var lr=layout.getBoundingClientRect();
+    var left=(lr.left+lr.width-sb.offsetWidth)+'px', w=sb.offsetWidth+'px';
+    function manage(el, phClass, fixedTop, triggerBottom){
+      if(lr.top>=70){ resetEl(el, phClass); return; }
+      var ph=sb.querySelector('.'+phClass);
+      if(!ph){ ph=document.createElement('div'); ph.className=phClass; sb.insertBefore(ph,el); }
+      ph.style.height=el.offsetHeight+'px';
+      if(lr.bottom<=triggerBottom){
+        if(el._pin!=='absolute'){
+          el.style.position='absolute';
+          el.style.top=(fixedTop-lr.top)+'px';
+          el.style.left='0';
+          el.style.width=w;
+          el._pin='absolute';
+        }
+      } else {
+        el.style.position='fixed';
+        el.style.top=fixedTop+'px';
+        el.style.left=left;
+        el.style.width=w;
+        el._pin='fixed';
+      }
+    }
+    manage(calc, 'calc-ph', top, top+calcH);
+    manage(shop, 'shop-ph', top+calcH+gap, top+calcH+gap+shopH);
+  });
+}
+window.addEventListener('scroll',stickySidebars,{passive:true});
+window.addEventListener('resize',function(){document.querySelectorAll('.calc-box,.side-box').forEach(function(el){el._pin='';}); stickySidebars();});
+stickySidebars();
 })();
