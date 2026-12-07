@@ -88,7 +88,7 @@ RECIPES = [
       steps=["Press the tofu between paper towels for 5 minutes. This one step is the difference between soggy and crispy tofu.","Toss tofu and chickpeas with oil, paprika, turmeric, salt and half the soy sauce. Roast or air-fry at 200°C (400°F) for 15 to 18 minutes.","Char the broccoli in a dry hot pan for 4 minutes, then add a splash of water and the rest of the soy sauce.","Whisk tahini, lemon juice and 2 tablespoons of warm water into a pourable sauce.","Build the bowl on quinoa, top with tofu, chickpeas and broccoli, and pour the sauce over everything."],
       products=[("Air Fryer","air fryer large"),("Tofu Press","tofu press"),("Cast Iron Skillet","cast iron skillet")]),
  dict(slug="budget-gym-food", title="Budget Gym Food - 20 Minute High Protein, Low Cost",
-      cat="15 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-budget-gym-food.jpg",
+      cat="20 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-budget-gym-food.jpg",
       prep=5, cook=15, servings=2, protein=42, cal=520, carbs=48, fat=15,
       desc="High protein does not have to be expensive - eggs, beans, rice and chicken in 20 minutes. The best budget gym meal for students and busy guys.",
       hero="a big pan of rice, beans, shredded chicken and eggs that costs very little per portion",
