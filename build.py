@@ -215,8 +215,22 @@ document.querySelectorAll('.recipe-list').forEach(setupList);
 })();
 """
 
-def sidebar():
-    return """<aside class="sidebar">
+def sidebar(recipe=None):
+    if recipe:
+        shopping_card = f"""<div class="side-box">
+<h3>Free Shopping List</h3>
+<p><strong>{html.escape(recipe['title'])} Shopping List</strong> &mdash; only the ingredients for this recipe, 1 page, A4, with tick boxes. Serves {recipe['servings']} &middot; {recipe['protein']}g protein &middot; {total(recipe)} min.</p>
+<a class="btn full" href="/assets/downloads/shopping-list-{recipe['slug']}.pdf" target="_blank" rel="noopener">Download free PDF</a>
+<p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
+</div>"""
+    else:
+        shopping_card = """<div class="side-box">
+<h3>Free Shopping List</h3>
+<p><strong>High-Protein Grocery Shopping List</strong> &mdash; 1 page, A4, with tick boxes. Print it and shop once for the whole week.</p>
+<a class="btn full" href="/assets/downloads/high-protein-grocery-shopping-list.pdf" target="_blank" rel="noopener">Download free PDF</a>
+<p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
+</div>"""
+    return f"""<aside class="sidebar">
 <div class="side-box calc-box">
 <h3>Protein Calculator</h3>
 <p>How much protein do you need per day?</p>
@@ -226,12 +240,7 @@ def sidebar():
 <p class="calc-result" id="calc-result">Enter your weight to see your daily target.</p>
 <p class="calc-note">Harvard&rsquo;s minimum is 0.8 g/kg per day. These targets are for people who train.</p>
 </div>
-<div class="side-box">
-<h3>Free Shopping List</h3>
-<p><strong>High-Protein Grocery Shopping List</strong> &mdash; 1 page, A4, with tick boxes. Print it and shop once for the whole week.</p>
-<a class="btn full" href="/assets/downloads/high-protein-grocery-shopping-list.pdf" target="_blank" rel="noopener">Download free PDF</a>
-<p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
-</div>
+{shopping_card}
 <div class="side-box">
 <h3>Useful links</h3>
 <ul class="side-links">
@@ -436,11 +445,70 @@ def recipe_body(r):
 {article_end(r)}
 <div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 13 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
-</div>{sidebar()}
+</div>{sidebar(r)}
 </div>
 <script type="application/ld+json">{json.dumps(schema)}</script>
 </article>"""
     return body
+
+def make_recipe_shopping_pdf(r, dst):
+    """Unique 1-page A4 shopping list PDF for one recipe (its own ingredients).
+    Rendered with Pillow (already a build dependency) so build.py needs no extra packages."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1240, 1754  # A4 at 150 dpi
+    GREEN = (31, 66, 36); CREAM = (247, 242, 227); TERRA = (200, 90, 30)
+    INK = (44, 51, 42); MUTED = (95, 106, 92)
+    def font(bold, size):
+        name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+        for base in ("/usr/share/fonts/truetype/dejavu/", "/usr/share/fonts/"):
+            p = base + name
+            if os.path.exists(p):
+                return ImageFont.truetype(p, size)
+        return ImageFont.load_default()
+    def wrap(draw, text, fnt, max_w):
+        lines, cur = [], ""
+        for word in text.split():
+            trial = (cur + " " + word).strip()
+            if draw.textlength(trial, font=fnt) <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur); cur = word
+        if cur:
+            lines.append(cur)
+        return lines
+    img = Image.new("RGB", (W, H), (255, 253, 247))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 272], fill=GREEN)
+    d.text((90, 48), "FREE SHOPPING LIST", font=font(True, 30), fill=TERRA)
+    site = "healthybitehub.pages.dev"
+    d.text((W - 90 - d.textlength(site, font=font(True, 30)), 48), site, font=font(True, 30), fill=TERRA)
+    ty = 96
+    for line in wrap(d, r["title"], font(True, 52), W - 180)[:2]:
+        d.text((90, ty), line, font=font(True, 52), fill=CREAM)
+        ty += 62
+    d.text((90, ty + 4), f"Serves {r['servings']}  •  {r['protein']}g protein  •  {total(r)} min  •  {r['cal']} cal per serving",
+           font=font(False, 30), fill=CREAM)
+    y = 342
+    d.text((90, y), "What to buy for this recipe", font=font(True, 38), fill=GREEN)
+    y += 58
+    d.line([90, y, W - 90, y], fill=TERRA, width=3)
+    y += 36
+    for item in r["ingredients"]:
+        lines = wrap(d, item, font(False, 34), W - 260)
+        d.rectangle([90, y + 4, 122, y + 36], outline=GREEN, width=3)
+        for line in lines:
+            d.text((150, y), line, font=font(False, 34), fill=INK)
+            y += 44
+        y += 22
+    y += 18
+    for line in wrap(d, "Quantities are for the recipe exactly as written. Check your pantry first for salt, oil and spices — you may already have them at home.", font(False, 28), W - 180):
+        d.text((90, y), line, font=font(False, 28), fill=MUTED)
+        y += 38
+    foot1 = f"Full recipe: healthybitehub.pages.dev/recipes/{r['slug']}/"
+    foot2 = "HealthyBiteHub — High protein recipes for gym guys"
+    d.text(((W - d.textlength(foot1, font=font(False, 27))) / 2, H - 110), foot1, font=font(False, 27), fill=MUTED)
+    d.text(((W - d.textlength(foot2, font=font(False, 27))) / 2, H - 68), foot2, font=font(False, 27), fill=MUTED)
+    img.save(dst, "PDF", resolution=150.0)
 
 def main():
     if os.path.exists(SITE): shutil.rmtree(SITE)
@@ -503,6 +571,9 @@ def main():
     pdf_src = os.path.join(ROOT, "assets", "downloads", "high-protein-grocery-shopping-list.pdf")
     if os.path.exists(pdf_src):
         shutil.copy(pdf_src, os.path.join(SITE, "assets/downloads", "high-protein-grocery-shopping-list.pdf"))
+    # unique per-recipe shopping list PDFs (article sidebar)
+    for r in RECIPES:
+        make_recipe_shopping_pdf(r, os.path.join(SITE, "assets/downloads", f"shopping-list-{r['slug']}.pdf"))
     # home
     rows = list_rows()
     home = f"""<section class="hero"><div class="wrap">
