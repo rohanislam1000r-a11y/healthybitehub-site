@@ -260,7 +260,8 @@ def meta_tag(r):
     return f"{cat} &middot; {total(r)} min &middot; {r['protein']}g protein"
 
 def list_rows():
-    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in RECIPES)
+    # newest recipe first (RECIPES is appended chronologically in build.py)
+    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in reversed(RECIPES))
 
 CHIP_CATS = ["15 Min", "30 Min", "45 Min", "Breakfast", "Post-Workout", "Smoothies & Snacks", "20 Min", "Dinner"]
 def chips_html():
