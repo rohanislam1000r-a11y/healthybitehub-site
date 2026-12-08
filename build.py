@@ -123,6 +123,15 @@ RECIPES = [
       ingredients=["150g cottage cheese","120g ground chicken","1 medium sweet potato, cubed","1/2 avocado, sliced","1 tbsp pumpkin seeds","2 tsp hot honey (honey with a pinch of chilli flakes)","1 tsp olive oil","1 tsp taco seasoning (chilli powder, cumin, paprika, garlic powder)","2 spring onions, chopped","1 tsp lime juice","Salt and black pepper"],
       steps=["Microwave the sweet potato first: put the cubes in a bowl with a splash of water, cover, and microwave for 6 to 7 minutes until soft. This is the whole speed trick — the oven version takes 25 minutes.","While the potato cooks, heat the olive oil in a pan over medium-high heat. Add the ground chicken and the taco seasoning, breaking it into small crumbles, and cook for 5 to 6 minutes until browned.","Whip the cottage cheese: blitz it in a blender or food processor for 30 seconds until completely smooth and creamy. No blender? Mash it hard with a fork — it stays a little textured and still tastes great.","Build the bowl: spread the whipped cottage cheese as the base, then arrange the hot sweet potato, the seasoned chicken and the avocado slices in sections on top.","Drizzle the hot honey over everything, scatter the pumpkin seeds and spring onions, and finish with lime juice, salt and pepper. Eat it right away, while the potato is still warm against the cool cottage cheese."],
       products=[("Personal Blender","personal blender for protein shakes"),("Digital Kitchen Scale","digital kitchen food scale"),("Non-Stick Frying Pan","non stick frying pan 28cm")]),
+ dict(slug="smash-burger-tacos-high-protein", title="Smash Burger Tacos - High Protein, 40g Protein, 20 Minutes",
+      cat="20 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-smash-burger-tacos.jpg",
+      prep=5, cook=15, servings=2, protein=40, cal=560, carbs=32, fat=28,
+      desc="Smash burger tacos — crispy smashed beef, melted cheddar, pickles, red onion, lettuce and burger sauce in warm tortillas. 40g protein, ready in 20 minutes. The viral taco-night dinner gym guys are making on repeat.",
+      hero="two smash burger tacos with crispy beef, melted cheddar, pickles, red onion, lettuce and burger sauce",
+      main="lean ground beef", base="flour tortillas",
+      ingredients=["350g lean ground beef","4 small flour tortillas","2 slices cheddar cheese","8 small pickles (dill), diced","1/2 red onion, finely diced","1 cup shredded lettuce","3 tbsp Greek yogurt","1 tbsp mayonnaise","1 tbsp ketchup","1 tsp mustard","1 tsp pickle juice","1 tsp olive oil","1 tsp smoked paprika","1/2 tsp garlic powder","Salt and black pepper"],
+      steps=["Mix the burger sauce first: stir the Greek yogurt, mayonnaise, ketchup, mustard and pickle juice together with a pinch of salt. Set it aside — it gets better while the beef cooks.","Divide the beef into 4 equal balls. Season with paprika, garlic powder, salt and pepper. Press each ball flat onto a tortilla, spreading the meat right to the edges in a thin, even layer.","Heat the olive oil in a large pan over high heat until it just starts to smoke. Place a tortilla meat-side down and press hard with a spatula for 10 seconds. Cook for 2 to 3 minutes until the beef is deeply browned and crispy at the edges.","Flip, lay a half slice of cheddar on the beef, and cook for 1 more minute until the cheese melts and the tortilla crisps. Repeat with the rest.","Top each taco with lettuce, pickles and red onion, drizzle generously with the burger sauce, and eat right away while the beef is still crispy."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -264,6 +273,7 @@ HERO_SRC = {
  "high-protein-overnight-oats-with-chia": "overnight-oats-photo-framed.jpg",
  "marry-me-chicken-with-white-beans": "HealthyBiteHub-pin-marry-me-chicken.jpg",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "cottage-cheese-bowl-photo-framed.jpg",
+ "smash-burger-tacos-high-protein": "smash-burger-tacos-photo-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -424,7 +434,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 12 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 13 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar()}
 </div>
