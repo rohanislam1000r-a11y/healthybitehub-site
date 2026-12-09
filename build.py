@@ -141,6 +141,16 @@ RECIPES = [
       ingredients=["180g salmon fillet, skin on","1 cup cooked jasmine rice","1/2 avocado, sliced","1/2 cup shelled edamame","1/2 cucumber, sliced","1/2 cup shredded carrots","2 tsp honey","1 tsp hot sauce","1 tsp soy sauce","1/2 tsp rice vinegar","1 tsp olive oil","1 tsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
       steps=["Whisk the glaze first: honey, hot sauce, soy sauce and rice vinegar in a small bowl. Sweet, spicy, salty and sharp - that balance is the whole dish, so taste it and adjust the hot sauce to your heat level.","Pat the salmon very dry and season with salt and pepper. Heat the olive oil in a pan over medium-high heat and cook the salmon skin-side down for 5 to 6 minutes without moving it, until the skin is crisp and the flesh is almost cooked through.","Flip the salmon, pour the glaze over it and let it bubble for 60 to 90 seconds, spooning it over the fish until it turns glossy and sticky. Take the pan off the heat before the honey can burn.","Warm the rice and edamame together - 90 seconds in the microwave does it - and season the rice with a pinch of salt.","Build the bowl: rice first, then the glazed salmon, avocado, edamame, cucumber and carrots in sections. Spoon any glaze left in the pan over the salmon, scatter sesame seeds and spring onions, and eat it while the salmon is still warm against the cool cucumber."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Fish Spatula","fish turner spatula"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="cottage-cheese-alfredo-pasta-with-chicken", title="Cottage Cheese Alfredo Pasta with Chicken - 58g Protein, 30 Minutes",
+      cat="30 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-cottage-cheese-alfredo.jpg",
+      prep=10, cook=20, servings=2, protein=58, cal=620, carbs=62, fat=18,
+      desc="Cottage cheese Alfredo pasta with chicken - silky blended cottage cheese sauce instead of heavy cream, fettuccine, grilled chicken, spinach and parmesan. 58g protein per serving in 30 minutes. Pasta night, gym style.",
+      hero="fettuccine in a silky cottage cheese Alfredo sauce with sliced grilled chicken, spinach and shaved parmesan",
+      main="chicken breast and cottage cheese", base="fettuccine pasta",
+      ingredients=["240g chicken breast","160g fettuccine pasta (dry weight)","180g cottage cheese","20g parmesan, shaved, plus extra to serve","2 cups baby spinach","2 cloves garlic, minced","1 tsp butter","1 tsp olive oil","1 tsp lemon juice","1/2 tsp Italian seasoning","Salt and plenty of black pepper"],
+      steps=["Cook the fettuccine in well-salted water until just al dente. Before draining, save a full cup of the starchy pasta water - it is the secret to a silky sauce, so do not skip this.","While the pasta cooks, season the chicken with Italian seasoning, salt and pepper and sear it in olive oil for 5 to 6 minutes per side until golden. Rest it, then slice it.","Blend the cottage cheese with the lemon juice until completely smooth, with no curds left. Thirty seconds in a blender and it looks exactly like cream.","In the pasta pan, melt the butter, soften the garlic for 30 seconds, then add the drained pasta with half a cup of pasta water. Take the pan OFF the heat and stir in the blended cottage cheese - off the heat is what keeps it silky instead of grainy.","Fold in the spinach until it just wilts, add the parmesan and lots of black pepper, and loosen with more pasta water until every strand shines. Serve in bowls with the sliced chicken on top and extra parmesan."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -294,6 +304,7 @@ HERO_SRC = {
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "cottage-cheese-bowl-photo-framed.jpg",
  "smash-burger-tacos-high-protein": "smash-burger-tacos-photo-framed.jpg",
  "hot-honey-salmon-rice-bowl": "hot-honey-salmon-photo-framed.jpg",
+ "cottage-cheese-alfredo-pasta-with-chicken": "cottage-cheese-alfredo-photo-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -454,7 +465,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 14 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 15 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
