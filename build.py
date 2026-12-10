@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """HealthyBiteHub final static site generator (Netlify-ready)."""
 import os, re, shutil, json, html
+from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -289,7 +290,7 @@ def meta_tag(r):
 
 def list_rows():
     # newest recipe first (RECIPES is appended chronologically in build.py)
-    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in reversed(RECIPES))
+    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/thumb-{r['slug']}.jpg" width="480" height="270" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in reversed(RECIPES))
 
 CHIP_CATS = ["15 Min", "30 Min", "45 Min", "Breakfast", "Post-Workout", "Smoothies & Snacks", "20 Min", "Dinner"]
 def chips_html():
@@ -328,6 +329,21 @@ HERO_CROP = {
  "15-minute-egg-breakfast": (0.40, 0.92),
  "high-protein-overnight-oats-with-chia": (0.30, 0.90),
 }
+
+# recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
+# New recipes: add slug -> date here; missing slugs fall back to the build date.
+PUBLISHED = {
+ "15-minute-high-protein-chicken-bowl": "2026-12-04", "30-minute-salmon-protein-bowl": "2026-12-04",
+ "45-minute-meal-prep-for-muscle-gain": "2026-12-04", "15-minute-egg-breakfast": "2026-12-04",
+ "post-workout-protein-meal": "2026-12-04", "protein-smoothie-and-snacks": "2026-12-04",
+ "chicken-bowl-variation-sweet-potato-avocado": "2026-12-04", "vegetarian-protein-bowl": "2026-12-04",
+ "budget-gym-food": "2026-12-04", "high-protein-overnight-oats-with-chia": "2026-12-07",
+ "marry-me-chicken-with-white-beans": "2026-12-07",
+ "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
+ "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10",
+}
+def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
 # one real, distinct description per Amazon tool (no generic repeated sentence)
 PROD_DESC = {
@@ -406,28 +422,39 @@ def article_end(r):
 
 def header(active=""):
     return f"""<header class="site-header"><div class="wrap nav">
-<a class="brand" href="/"><img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="logo-img"><span>Healthy<span class="bite">Bite</span>Hub</span></a>
+<a class="brand" href="/"><img src="/assets/images/logo.jpg" width="400" height="400" alt="HealthyBiteHub logo" class="logo-img"><span>Healthy<span class="bite">Bite</span>Hub</span></a>
 <nav><a href="/recipes/">Recipes</a><a href="/#shop">Shop</a><a href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Pinterest</a></nav></div></header>"""
 
 FOOTER = """<footer class="site-footer"><div class="wrap foot">
-<img src="/assets/images/logo.jpg" alt="HealthyBiteHub logo" class="footer-logo">
+<img src="/assets/images/logo.jpg" width="400" height="400" alt="HealthyBiteHub logo" class="footer-logo" loading="lazy">
 <p><strong>HealthyBiteHub</strong> — High protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys.</p>
 <nav><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></nav>
 <p class="fine">As an Amazon Associate, HealthyBiteHub earns from qualifying purchases. Nutrition values are estimates.</p>
 </div></footer>"""
 
-def page(path, title, desc, body, extra_head=""):
+SHORT_TITLES = {
+ "High Protein Recipes, Protein Bowls & Easy Gym Meals": "High Protein Recipes & Protein Bowls for Gym Guys",
+ "Protein Smoothie & Snacks - 10 Minute High Protein": "Protein Smoothie & Snacks - 35g Protein",
+ "Whipped Cottage Cheese & Sweet Potato Protein Bowl - 45g Protein, 15 Minutes": "Whipped Cottage Cheese Protein Bowl - 45g, 15 Min",
+ "Cottage Cheese Alfredo Pasta with Chicken - 58g Protein, 30 Minutes": "Cottage Cheese Alfredo Pasta - 58g Protein",
+}
+def page(path, title, desc, body, extra_head="", og_image="/assets/images/logo.jpg", og_type="website"):
+    seo_title = SHORT_TITLES.get(title, title)
+    title_tag = seo_title if len(seo_title) > 47 else seo_title + " | HealthyBiteHub"
+    meta_desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     full = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{html.escape(title)} | HealthyBiteHub</title>
-<meta name="description" content="{html.escape(desc)}">
+<title>{html.escape(title_tag)}</title>
+<meta name="description" content="{html.escape(meta_desc)}">
 <meta name="p:domain_verify" content="1d8aa158fc91bae6f0dda218a36611f9"/>
 <meta name="google-site-verification" content="7f_o4Ci0hw1gh9tDPbGRPa3aGHLdk3hFtviq-uJJCII"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script>
-<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(seo_title)}"><meta property="og:description" content="{html.escape(meta_desc)}">
+<meta property="og:image" content="{BASE}{og_image}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(seo_title)}"><meta name="twitter:description" content="{html.escape(meta_desc)}"><meta name="twitter:image" content="{BASE}{og_image}">
 <link rel="canonical" href="{BASE}{path}">
-<meta property="og:type" content="article"><meta property="og:url" content="{BASE}{path}">
+<meta property="og:type" content="{og_type}"><meta property="og:url" content="{BASE}{path}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=4"><script src="/assets/js/site.js?v=4" defer></script>{extra_head}</head>
 <body>{header()}<main>{body}</main>{FOOTER}</body></html>"""
@@ -439,7 +466,7 @@ def recipe_body(r):
     url = f"{BASE}/recipes/{r['slug']}/"
     schema = {"@context":"https://schema.org","@type":"Recipe","name":r["title"],
       "image":[f"{BASE}/assets/images/{r['img']}"],"description":r["desc"],
-      "prepTime":f"PT{r['prep']}M","cookTime":f"PT{r['cook']}M","totalTime":f"PT{total(r)}M",
+      "datePublished":pub_date(r),"dateModified":date.today().isoformat(),"prepTime":f"PT{r['prep']}M","cookTime":f"PT{r['cook']}M","totalTime":f"PT{total(r)}M",
       "recipeYield":f"{r['servings']} serving(s)","recipeCategory":r["cat"],
       "recipeIngredient":r["ingredients"],
       "recipeInstructions":[{"@type":"HowToStep","text":s} for s in r["steps"]],
@@ -447,14 +474,14 @@ def recipe_body(r):
     ing = "".join(f"<li>{html.escape(i)}</li>" for i in r["ingredients"])
     steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
     pimg = {"Glass Meal Prep Containers":"meal-prep-containers","Non-Stick Frying Pan":"non-stick-pan","Large Non-Stick Pan":"non-stick-pan","Digital Kitchen Scale":"kitchen-scale","Cast Iron Skillet":"cast-iron-skillet","Baking Sheet Tray":"baking-sheet","Fish Spatula":"fish-spatula","Rice Cooker":"rice-cooker","Egg Cooker":"egg-cooker","Meal Prep Bowls":"meal-prep-bowls","Blender for Shakes":"blender","Personal Blender":"blender","Whey Protein Powder":"whey-protein","Glass Straws Set":"glass-straws","Air Fryer":"air-fryer","Tofu Press":"tofu-press"}
-    prods = "".join(f"""<div class="product"><img src="/assets/products/{pimg[n]}.webp" alt="{html.escape(n)}" loading="lazy"><h4>{html.escape(n)}</h4><p>{html.escape(PROD_DESC.get(n, "A tool this recipe genuinely uses."))}</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
+    prods = "".join(f"""<div class="product"><img src="/assets/products/{pimg[n]}.webp" width="600" height="400" alt="{html.escape(n)}" loading="lazy"><h4>{html.escape(n)}</h4><p>{html.escape(PROD_DESC.get(n, "A tool this recipe genuinely uses."))}</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
     related = [x for x in RECIPES if x["slug"] != r["slug"] and x["cat"] == r["cat"]] or [x for x in RECIPES if x["slug"] != r["slug"]]
-    rel = "".join(f'<a class="rel-card" href="/recipes/{x["slug"]}/"><img src="/assets/images/hero-{x["slug"]}.jpg?v=2" alt="{html.escape(x["title"])}" loading="lazy"><div><span class="tag">{meta_tag(x)}</span><span class="rel-title">{html.escape(x["title"])}</span></div></a>' for x in related[:3])
+    rel = "".join(f'<a class="rel-card" href="/recipes/{x["slug"]}/"><img src="/assets/images/thumb-{x["slug"]}.jpg" width="480" height="270" alt="{html.escape(x["title"])}" loading="lazy"><div><span class="tag">{meta_tag(x)}</span><span class="rel-title">{html.escape(x["title"])}</span></div></a>' for x in related[:3])
     body = f"""<article class="wrap"><div class="layout"><div class="article-col">
 <p class="crumb"><a href="/recipes/">Recipes</a> / {html.escape(r['cat'])}</p>
 <h1>{html.escape(r['title'])}</h1>
 <p class="disclosure">This post may contain affiliate links. As an Amazon Associate, HealthyBiteHub earns from qualifying purchases — at no extra cost to you.</p>
-<img class="hero-img" src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])} - high protein recipe by HealthyBiteHub">
+<img class="hero-img" width="1200" height="675" src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])} - high protein recipe by HealthyBiteHub">
 <div class="facts"><div><strong>{r['prep']} min</strong><span>Prep</span></div><div><strong>{r['cook']} min</strong><span>Cook</span></div><div><strong>{total(r)} min</strong><span>Total</span></div><div><strong>{r['servings']}</strong><span>Servings</span></div><div><strong>{r['protein']}g</strong><span>Protein</span></div><div><strong>{r['cal']}</strong><span>Calories</span></div></div>
 <p><a class="btn" href="https://www.pinterest.com/pin/create/button/?url={url}&media={BASE}/assets/images/{r['img']}&description={html.escape(r['desc'])}" target="_blank" rel="noopener">📌 Save on Pinterest</a></p>
 {article_features(r)}
@@ -578,6 +605,9 @@ def main():
         out.save(dst, quality=80)
     for r in RECIPES:
         hero_crop(os.path.join(IMG_SRC, HERO_SRC[r["slug"]]), os.path.join(SITE, "assets/images", f"hero-{r['slug']}.jpg"), r["slug"])
+    for r in RECIPES:  # small list/related thumbnails (homepage weight)
+        opt_jpg(os.path.join(SITE, "assets/images", f"hero-{r['slug']}.jpg"),
+                os.path.join(SITE, "assets/images", f"thumb-{r['slug']}.jpg"), 480, 75)
     for r in RECIPES: opt_jpg(os.path.join(IMG_SRC, r["img"]), os.path.join(SITE, "assets/images", r["img"]), 800)
     prod_src = os.path.join(ROOT, "product-img")
     os.makedirs(os.path.join(SITE, "assets/products"), exist_ok=True)
@@ -592,7 +622,7 @@ def main():
     if os.path.isdir(eb_src):
         for f in os.listdir(eb_src):
             if f.endswith(".jpg"):
-                shutil.copy(os.path.join(eb_src, f), os.path.join(SITE, "assets/ebooks", f))
+                opt_jpg(os.path.join(eb_src, f), os.path.join(SITE, "assets/ebooks", f), 720, 78)
     # css
     open(os.path.join(SITE, "assets/css/style.css"), "w").write(CSS)
     # js (calculator + pagination)
@@ -609,7 +639,7 @@ def main():
     # home
     rows = list_rows()
     home = f"""<section class="hero"><div class="wrap">
-<img class="hero-logo" src="/assets/images/logo.jpg" alt="HealthyBiteHub logo">
+<img class="hero-logo" width="400" height="400" src="/assets/images/logo.jpg" alt="HealthyBiteHub logo">
 <p class="eyebrow">High protein &middot; 15 &middot; 30 &middot; 45 minutes</p>
 <h1>High Protein Recipes for Gym Guys</h1>
 <p class="lede">Easy 15, 30 and 45 minute protein bowls, breakfasts, post-workout meals and meal prep — every recipe is a full article with tools, tips and nutrition, and every Pinterest pin links straight to its recipe page.</p>
@@ -621,18 +651,18 @@ def main():
 <section class="wrap section" id="shop">
 <div class="section-head"><h2>The HealthyBiteHub Shop</h2><p>Free recipes are great. A full plan is faster. Ebooks, templates, trackers and printables — instant download, real protein numbers, nothing boring.</p></div>
 <div class="shop-pair">
-<div class="prod best"><img src="/assets/ebooks/bundle.jpg" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">Best value</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p class="price-row"><span class="price">$29</span><span class="was">$55</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/30day.jpg" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod best"><img src="/assets/ebooks/bundle.jpg" width="720" height="405" loading="lazy" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">Best value</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p class="price-row"><span class="price">$29</span><span class="was">$55</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/30day.jpg" width="720" height="405" loading="lazy" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
 </div>
 <div class="shop-grid">
-<div class="prod"><img src="/assets/ebooks/prep.jpg" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p class="price-row"><span class="price">$15</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/vol2.jpg" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/7day.jpg" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>All 9 recipes on this site plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/notion.jpg" alt="Notion Meal Planner Template cover"><div><h3>Notion Meal Planner Template</h3><p>Plan your week in Notion: 11-recipe library, weekly meal plan, grocery list and macro log. CSV import + setup guide.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/sjcha" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/challenge.jpg" alt="30-Day High-Protein Challenge cover"><div><h3>30-Day High-Protein Challenge</h3><p>30 days, 30 meals — never the same recipe twice in a row. 34 pages with grocery tips and a progress tracker.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cxuob" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/spreadsheet.jpg" alt="Macro Tracker Spreadsheet cover"><div><h3>Macro Tracker Spreadsheet</h3><p>Daily log with auto sums, macro calculator, weekly planner and grocery list. Works in Google Sheets and Excel.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/nixnzv" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/planner.jpg" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p class="price-row"><span class="price">$7</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/cards.jpg" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p class="price-row"><span class="price">$6</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/prep.jpg" width="720" height="405" loading="lazy" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p class="price-row"><span class="price">$15</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/vol2.jpg" width="720" height="405" loading="lazy" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/7day.jpg" width="720" height="405" loading="lazy" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>All 9 recipes on this site plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/notion.jpg" width="720" height="405" loading="lazy" alt="Notion Meal Planner Template cover"><div><h3>Notion Meal Planner Template</h3><p>Plan your week in Notion: 11-recipe library, weekly meal plan, grocery list and macro log. CSV import + setup guide.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/sjcha" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/challenge.jpg" width="720" height="405" loading="lazy" alt="30-Day High-Protein Challenge cover"><div><h3>30-Day High-Protein Challenge</h3><p>30 days, 30 meals — never the same recipe twice in a row. 34 pages with grocery tips and a progress tracker.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cxuob" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/spreadsheet.jpg" width="720" height="405" loading="lazy" alt="Macro Tracker Spreadsheet cover"><div><h3>Macro Tracker Spreadsheet</h3><p>Daily log with auto sums, macro calculator, weekly planner and grocery list. Works in Google Sheets and Excel.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/nixnzv" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/planner.jpg" width="720" height="405" loading="lazy" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p class="price-row"><span class="price">$7</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/cards.jpg" width="720" height="405" loading="lazy" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p class="price-row"><span class="price">$6</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
 </div></section>"""
     page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home)
     # recipes index
@@ -642,24 +672,28 @@ def main():
     page("/recipes/", "All High Protein Recipes", "Browse all HealthyBiteHub high protein recipes: 15, 30 and 45 minute bowls, breakfasts, post-workout meals and meal prep.", idx)
     # recipe pages
     for r in RECIPES:
-        page(f"/recipes/{r['slug']}/", r["title"], r["desc"], recipe_body(r))
+        page(f"/recipes/{r['slug']}/", r["title"], r["desc"], recipe_body(r),
+             og_image=f"/assets/images/hero-{r['slug']}.jpg", og_type="article")
     # info pages
-    page("/about/", "About HealthyBiteHub", "About HealthyBiteHub - high protein recipes and easy gym meals.",
-      """<section class="wrap prose"><img src="/assets/images/logo.jpg" class="about-logo" alt="HealthyBiteHub logo"><h1>About HealthyBiteHub</h1><p>HealthyBiteHub exists for one simple reason: gym guys kept asking what to eat. Training is the easy part to plan. The food is where most people fall off — boring chicken and rice, or meals so complicated they happen once and never again.</p><p>So we publish the middle ground: high protein recipes that take 15, 30 or 45 minutes, use normal supermarket ingredients, and come with honest nutrition numbers, the tools that actually help, and the tips that make them work on a tired weekday. Every recipe lives here as a full article, and every Pinterest pin we publish links to its own recipe page, so what you save is always what you can cook.</p><p>Some links on this site are affiliate links to Amazon, which is how the site pays for itself. It never changes the price you pay, and we only recommend tools a recipe genuinely uses.</p></section>""")
-    page("/contact/", "Contact", "Contact HealthyBiteHub.",
+    page("/about/", "About HealthyBiteHub", "About HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute gym meals with honest protein numbers for muscle gain.",
+      """<section class="wrap prose"><img src="/assets/images/logo.jpg" width="400" height="400" class="about-logo" alt="HealthyBiteHub logo"><h1>About HealthyBiteHub</h1><p>HealthyBiteHub exists for one simple reason: gym guys kept asking what to eat. Training is the easy part to plan. The food is where most people fall off — boring chicken and rice, or meals so complicated they happen once and never again.</p><p>So we publish the middle ground: high protein recipes that take 15, 30 or 45 minutes, use normal supermarket ingredients, and come with honest nutrition numbers, the tools that actually help, and the tips that make them work on a tired weekday. Every recipe lives here as a full article, and every Pinterest pin we publish links to its own recipe page, so what you save is always what you can cook.</p><p>Some links on this site are affiliate links to Amazon, which is how the site pays for itself. It never changes the price you pay, and we only recommend tools a recipe genuinely uses.</p></section>""")
+    page("/contact/", "Contact", "Contact HealthyBiteHub with recipe questions, corrections or business enquiries. We read everything and reply to recipe questions first.",
       """<section class="wrap prose"><h1>Contact</h1><p>Questions about a recipe, a correction, or a business enquiry? Reach us through our Pinterest profile, where we are active every day:</p><p><a class="btn" href="https://www.pinterest.com/HealthyBiteHub______9468/" target="_blank" rel="noopener">Message us on Pinterest</a></p><p>We read everything and reply to recipe questions first. If you spot a nutrition or ingredient error, tell us — accuracy matters more than pride here.</p></section>""")
-    page("/privacy-policy/", "Privacy Policy", "HealthyBiteHub privacy policy.",
+    page("/privacy-policy/", "Privacy Policy", "HealthyBiteHub privacy policy: what information is collected when you visit, how cookies and analytics are used, and your choices.",
       """<section class="wrap prose"><h1>Privacy Policy</h1><p>Last updated: December 2026. HealthyBiteHub ("we") operates this website. This page explains what information is collected when you visit and how it is used.</p><h2>Information we collect</h2><p>We do not ask you to create an account. Standard server and analytics logs may record your IP address, browser type and pages visited. If advertising is enabled on this site, advertising partners including Google AdSense may use cookies to serve ads based on your visits to this and other websites.</p><h2>Cookies</h2><p>Cookies are small files stored by your browser. You can disable cookies in your browser settings at any time. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits. Users may opt out of personalised advertising via Google's Ads Settings.</p><h2>Third-party links</h2><p>Articles link to retailers such as Amazon. We are not responsible for the privacy practices of other websites, and we encourage you to read their policies.</p><h2>Changes</h2><p>We may update this policy from time to time. The current version will always be published on this page.</p></section>""")
-    page("/terms/", "Terms of Use", "HealthyBiteHub terms of use.",
+    page("/terms/", "Terms of Use", "HealthyBiteHub terms of use: recipe content, nutrition estimates, food safety responsibility and how you may share our pages.",
       """<section class="wrap prose"><h1>Terms of Use</h1><p>By using HealthyBiteHub you agree to these terms. Content on this site is provided for general information and cooking inspiration. Recipes are written in good faith, but cooking times, temperatures and results vary with equipment and ingredients, and food safety — including cooking meat and eggs to safe temperatures — is your responsibility.</p><p>Nutrition figures are estimates only and are not medical or dietary advice. Consult a qualified professional for advice about your own health, diet or training. You may share links to our pages and one photo with a clear credit and link back; republishing full recipes or articles without permission is not allowed.</p></section>""")
-    page("/disclaimer/", "Disclaimer", "HealthyBiteHub disclaimer.",
+    page("/disclaimer/", "Disclaimer", "HealthyBiteHub disclaimer: nutrition values are estimates and content is general information, not medical, diet or fitness advice.",
       """<section class="wrap prose"><h1>Disclaimer</h1><p>The information on HealthyBiteHub is for general educational purposes only and is not a substitute for professional medical, nutrition or fitness advice. Always seek the advice of a qualified professional with questions about a medical condition, diet or exercise programme.</p><p>Nutrition values are calculated estimates. Actual values depend on the exact ingredients, brands and portions you use. Always follow safe food handling practices and cook proteins to recommended internal temperatures.</p></section>""")
-    page("/affiliate-disclosure/", "Affiliate Disclosure", "HealthyBiteHub affiliate disclosure - Amazon Associates.",
+    page("/affiliate-disclosure/", "Affiliate Disclosure", "HealthyBiteHub affiliate disclosure: as an Amazon Associate we earn from qualifying purchases made through links on this site.",
       """<section class="wrap prose"><h1>Affiliate Disclosure</h1><p>HealthyBiteHub is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p><p><strong>As an Amazon Associate, HealthyBiteHub earns from qualifying purchases.</strong> When you buy through an affiliate link on this site, we may earn a small commission at no additional cost to you. This is the main way the site is funded.</p><p>We only recommend products that a recipe genuinely uses or that we believe will help you cook it better. Prices and availability shown on Amazon are subject to change and are accurate as of the date and time indicated on Amazon's own pages.</p></section>""")
     # 404, robots, sitemap, netlify
     open(os.path.join(SITE, "404.html"), "w").write(page404())
-    urls = ["/", "/recipes/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/", "/affiliate-disclosure/"] + [f"/recipes/{r['slug']}/" for r in RECIPES]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "\n</urlset>"
+    today = date.today().isoformat()
+    urls = [(u, today) for u in ["/", "/recipes/"]] + \
+           [(u, "2026-12-08") for u in ["/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/", "/affiliate-disclosure/"]] + \
+           [(f"/recipes/{r['slug']}/", pub_date(r)) for r in RECIPES]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "\n</urlset>"
     open(os.path.join(SITE, "sitemap.xml"), "w").write(sm)
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(SITE, "netlify.toml"), "w").write('[build]\n  publish = "."\n\n[[headers]]\n  for = "/assets/images/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n\n[[headers]]\n  for = "/assets/products/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n\n[[headers]]\n  for = "/assets/ebooks/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n\n[[headers]]\n  for = "/assets/downloads/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n\n[[headers]]\n  for = "/assets/css/*"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n\n[[headers]]\n  for = "/assets/js/*"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n\n[[headers]]\n  for = "/*.html"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n')
@@ -671,7 +705,7 @@ def main():
         print(r["slug"], len(txt.split()))
 
 def page404():
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=4"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=4"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
 
 CSS = """:root{--cream:#f7f2e3;--cream-soft:#fbf7ec;--deep:#1f4224;--green:#2f5d33;--terra:#c85a1e;--terra-dark:#a94a15;--ink:#2c332a;--muted:#5f6a5c;--line:#e6dec8;--tint:#e9efdf;--card:#fffdf7}
 *{box-sizing:border-box}body{margin:0;font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
