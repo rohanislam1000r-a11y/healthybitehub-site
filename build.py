@@ -161,6 +161,16 @@ dict(slug="greek-yogurt-butter-chicken", title="Greek Yogurt Butter Chicken - 58
       ingredients=["350g chicken breast","150g Greek yogurt, plus extra to swirl on top","1 tbsp butter","1 cup tomato passata","1 onion, finely chopped","3 cloves garlic, minced","1 tsp grated ginger","2 tsp garam masala","1 tsp smoked paprika","1/2 tsp turmeric","1 tsp honey","2 cups cooked basmati rice","Fresh coriander leaves","Salt and black pepper","1 tsp lemon juice"],
       steps=["Stir half the Greek yogurt with the garam masala, paprika, turmeric, lemon juice, salt and pepper. Coat the chicken in this marinade while you chop the onion - even 10 minutes makes the chicken noticeably more tender.","Melt the butter in a large pan over medium heat and soften the onion for 4 to 5 minutes until sweet and golden at the edges. Add the garlic and ginger for the last 30 seconds.","Lift the chicken out of the marinade and sear it in the pan for 5 to 6 minutes per side until golden. Set it aside to rest - it finishes in the sauce, so do not cook it to death here.","Pour the tomato passata into the same pan with the honey and a splash of water. Simmer for 5 minutes until it darkens slightly and tastes rich, not raw.","Take the pan off the heat and stir in the remaining Greek yogurt a spoon at a time. Off the heat is the whole trick - it keeps the sauce silky instead of splitting.","Slice the rested chicken, return it to the sauce and warm through for 2 minutes. Serve over basmati rice with a yogurt swirl and plenty of coriander."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+
+dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g Protein, 20 Minutes",
+      cat="20 Min", board="Post Workout Meals", img="HealthyBiteHub-pin-protein-chicken-ramen.jpg",
+      prep=5, cook=15, servings=1, protein=52, cal=580, carbs=55, fat=16,
+      desc="High-protein chicken ramen with sliced grilled chicken, a jammy soft egg, edamame, sweet corn and chili crisp in a rich broth. 52g protein in 20 minutes - comfort food that still hits your target.",
+      hero="ramen noodles in rich broth with sliced grilled chicken, a halved jammy egg, edamame, sweet corn, spring onions and chili crisp",
+      main="chicken breast", base="ramen noodles",
+      ingredients=["140g chicken breast","70g ramen noodles (dry)","1 egg","500ml chicken broth","1/2 cup edamame","1/4 cup sweet corn","1 tsp soy sauce","1 tsp miso paste","1 tsp chili crisp, plus extra to serve","2 spring onions, chopped","1 tsp olive oil","1/2 tsp garlic powder","Salt and black pepper"],
+      steps=["Boil the egg first: 6 and a half minutes in boiling water, then straight into cold water. That timing gives you the jammy orange yolk in the photo - one minute more and it turns chalky.","Season the chicken with garlic powder, salt and pepper and sear it in olive oil for 5 to 6 minutes per side until golden. Rest it while the broth comes together, then slice it.","Bring the chicken broth to a simmer and stir in the soy sauce and miso paste until dissolved. Taste it now - this is your one chance to fix the salt before the noodles go in.","Cook the ramen noodles in the broth for 3 to 4 minutes, adding the edamame and sweet corn for the last minute so they stay bright and snappy.","Pour everything into a deep bowl, lay the sliced chicken on top and add the halved egg. Finish with spring onions and a spoon of chili crisp, and eat it hot and fast."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Egg Cooker","electric egg cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -316,6 +326,7 @@ HERO_SRC = {
  "hot-honey-salmon-rice-bowl": "hot-honey-salmon-photo-framed.jpg",
  "cottage-cheese-alfredo-pasta-with-chicken": "cottage-cheese-alfredo-photo-framed.jpg",
  "greek-yogurt-butter-chicken": "greek-yogurt-butter-chicken-photo-framed.jpg",
+ "high-protein-chicken-ramen": "protein-chicken-ramen-photo-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -341,7 +352,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
@@ -502,7 +513,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 16 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 17 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
