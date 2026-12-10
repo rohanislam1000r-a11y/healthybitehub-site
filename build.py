@@ -151,6 +151,15 @@ dict(slug="cottage-cheese-alfredo-pasta-with-chicken", title="Cottage Cheese Alf
       steps=["Cook the fettuccine in well-salted water until just al dente. Before draining, save a full cup of the starchy pasta water - it is the secret to a silky sauce, so do not skip this.","While the pasta cooks, season the chicken with Italian seasoning, salt and pepper and sear it in olive oil for 5 to 6 minutes per side until golden. Rest it, then slice it.","Blend the cottage cheese with the lemon juice until completely smooth, with no curds left. Thirty seconds in a blender and it looks exactly like cream.","In the pasta pan, melt the butter, soften the garlic for 30 seconds, then add the drained pasta with half a cup of pasta water. Take the pan OFF the heat and stir in the blended cottage cheese - off the heat is what keeps it silky instead of grainy.","Fold in the spinach until it just wilts, add the parmesan and lots of black pepper, and loosen with more pasta water until every strand shines. Serve in bowls with the sliced chicken on top and extra parmesan."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 
+dict(slug="greek-yogurt-butter-chicken", title="Greek Yogurt Butter Chicken - 58g Protein, 30 Minutes",
+      cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-greek-yogurt-butter-chicken.jpg",
+      prep=10, cook=20, servings=2, protein=58, cal=640, carbs=48, fat=20,
+      desc="Greek yogurt butter chicken with sliced chicken in a creamy tomato sauce over basmati rice. 58g protein per serving in 30 minutes - all the butter chicken flavour, gym friendly.",
+      hero="sliced chicken in a creamy orange tomato sauce with a Greek yogurt swirl over basmati rice and coriander",
+      main="chicken breast", base="basmati rice",
+      ingredients=["350g chicken breast","150g Greek yogurt, plus extra to swirl on top","1 tbsp butter","1 cup tomato passata","1 onion, finely chopped","3 cloves garlic, minced","1 tsp grated ginger","2 tsp garam masala","1 tsp smoked paprika","1/2 tsp turmeric","1 tsp honey","2 cups cooked basmati rice","Fresh coriander leaves","Salt and black pepper","1 tsp lemon juice"],
+      steps=["Stir half the Greek yogurt with the garam masala, paprika, turmeric, lemon juice, salt and pepper. Coat the chicken in this marinade while you chop the onion - even 10 minutes makes the chicken noticeably more tender.","Melt the butter in a large pan over medium heat and soften the onion for 4 to 5 minutes until sweet and golden at the edges. Add the garlic and ginger for the last 30 seconds.","Lift the chicken out of the marinade and sear it in the pan for 5 to 6 minutes per side until golden. Set it aside to rest - it finishes in the sauce, so do not cook it to death here.","Pour the tomato passata into the same pan with the honey and a splash of water. Simmer for 5 minutes until it darkens slightly and tastes rich, not raw.","Take the pan off the heat and stir in the remaining Greek yogurt a spoon at a time. Off the heat is the whole trick - it keeps the sauce silky instead of splitting.","Slice the rested chicken, return it to the sauce and warm through for 2 minutes. Serve over basmati rice with a yogurt swirl and plenty of coriander."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -305,6 +314,7 @@ HERO_SRC = {
  "smash-burger-tacos-high-protein": "smash-burger-tacos-photo-framed.jpg",
  "hot-honey-salmon-rice-bowl": "hot-honey-salmon-photo-framed.jpg",
  "cottage-cheese-alfredo-pasta-with-chicken": "cottage-cheese-alfredo-photo-framed.jpg",
+ "greek-yogurt-butter-chicken": "greek-yogurt-butter-chicken-photo-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -465,7 +475,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 15 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 16 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
