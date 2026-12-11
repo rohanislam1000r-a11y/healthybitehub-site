@@ -30,14 +30,12 @@ nav a:hover{color:var(--terra)}
 .ebook p{color:#e8e2cd}
 .ebook .price{font-size:28px;font-weight:800;color:#ffb37a;margin-right:6px}
 .ebook .btn{display:table;margin:14px auto 0}
-.shop-pair{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:30px}
-.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .prod:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(31,66,36,.16)}
-.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:var(--cream)}
 .prod>div{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
 .prod h3{margin:0;font-size:1.18rem}
-.shop-pair .prod h3{font-size:1.4rem}
 .prod p{margin:10px 0 0;color:var(--muted);font-size:.95rem}
 .prod .price-row{margin-top:12px}
 .prod .price{font-family:Lora,Georgia,serif;font-size:1.4rem;font-weight:700;color:var(--deep)}

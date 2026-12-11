@@ -661,11 +661,9 @@ def main():
 <div class="layout"><div class="list-col">{chips_html()}<div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></div></section>
 <section class="wrap section" id="shop">
 <div class="section-head"><h2>The HealthyBiteHub Shop</h2><p>Free recipes are great. A full plan is faster. Ebooks, templates, trackers and printables — instant download, real protein numbers, nothing boring.</p></div>
-<div class="shop-pair">
+<div class="shop-grid">
 <div class="prod best"><img src="/assets/ebooks/bundle.jpg" width="720" height="405" loading="lazy" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">Best value</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p class="price-row"><span class="price">$29</span><span class="was">$55</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
 <div class="prod"><img src="/assets/ebooks/30day.jpg" width="720" height="405" loading="lazy" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-</div>
-<div class="shop-grid">
 <div class="prod"><img src="/assets/ebooks/prep.jpg" width="720" height="405" loading="lazy" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p class="price-row"><span class="price">$15</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
 <div class="prod"><img src="/assets/ebooks/vol2.jpg" width="720" height="405" loading="lazy" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
 <div class="prod"><img src="/assets/ebooks/7day.jpg" width="720" height="405" loading="lazy" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>All 9 recipes on this site plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
@@ -750,14 +748,12 @@ nav a:hover{color:var(--terra)}
 .ebook p{color:#e8e2cd}
 .ebook .price{font-size:28px;font-weight:800;color:#ffb37a;margin-right:6px}
 .ebook .btn{display:table;margin:14px auto 0}
-.shop-pair{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:30px}
-.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .prod:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(31,66,36,.16)}
-.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.prod img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:var(--cream)}
 .prod>div{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
 .prod h3{margin:0;font-size:1.18rem}
-.shop-pair .prod h3{font-size:1.4rem}
 .prod p{margin:10px 0 0;color:var(--muted);font-size:.95rem}
 .prod .price-row{margin-top:12px}
 .prod .price{font-family:Lora,Georgia,serif;font-size:1.4rem;font-weight:700;color:var(--deep)}
