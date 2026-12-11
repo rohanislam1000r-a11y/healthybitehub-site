@@ -171,6 +171,15 @@ dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g 
       ingredients=["140g chicken breast","70g ramen noodles (dry)","1 egg","500ml chicken broth","1/2 cup edamame","1/4 cup sweet corn","1 tsp soy sauce","1 tsp miso paste","1 tsp chili crisp, plus extra to serve","2 spring onions, chopped","1 tsp olive oil","1/2 tsp garlic powder","Salt and black pepper"],
       steps=["Boil the egg first: 6 and a half minutes in boiling water, then straight into cold water. That timing gives you the jammy orange yolk in the photo - one minute more and it turns chalky.","Season the chicken with garlic powder, salt and pepper and sear it in olive oil for 5 to 6 minutes per side until golden. Rest it while the broth comes together, then slice it.","Bring the chicken broth to a simmer and stir in the soy sauce and miso paste until dissolved. Taste it now - this is your one chance to fix the salt before the noodles go in.","Cook the ramen noodles in the broth for 3 to 4 minutes, adding the edamame and sweet corn for the last minute so they stay bright and snappy.","Pour everything into a deep bowl, lay the sliced chicken on top and add the halved egg. Finish with spring onions and a spoon of chili crisp, and eat it hot and fast."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Egg Cooker","electric egg cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
+ dict(slug="high-protein-taco-salad-bowl", title="High-Protein Taco Salad Bowl - 50g Protein, 20 Minutes",
+      cat="20 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-taco-salad-bowl.jpg",
+      prep=8, cook=12, servings=1, protein=50, cal=600, carbs=40, fat=22,
+      desc="High-protein taco salad bowl with seasoned chicken, black beans, sweet corn, avocado and a yogurt-lime drizzle - 50g protein in 20 minutes, all the taco flavour without the heavy dressing.",
+      hero="seasoned diced chicken, black beans, sweet corn, avocado, cherry tomatoes and a yogurt drizzle over crisp romaine",
+      main="chicken breast", base="black beans and romaine",
+      ingredients=["120g chicken breast, diced","1 tsp taco seasoning","1/2 cup black beans, drained and rinsed","1/4 cup sweet corn","1 cup romaine lettuce, chopped","1/2 cup cherry tomatoes, halved","1/4 avocado, sliced","20g shredded cheddar","3 tbsp Greek yogurt","1 tsp lime juice","1 small handful tortilla chips, lightly crushed","1 tsp olive oil","Salt and black pepper"],
+      steps=["Season the diced chicken with taco seasoning, salt and pepper. Small pieces cook fast and pick up more seasoning than one big piece.","Heat the olive oil in a non-stick pan over medium-high heat and cook the chicken for 5 to 6 minutes, stirring once or twice, until golden at the edges and cooked through.","While the chicken cooks, stir the Greek yogurt with lime juice and a pinch of salt. This takes 20 seconds and replaces sour cream and ranch in one move.","Build the bowl on the chopped romaine: black beans, sweet corn, tomatoes, avocado and the shredded cheddar in sections, so every spoonful gets a bit of everything.","Top with the hot chicken, drizzle the yogurt-lime sauce over it and finish with the crushed tortilla chips. Eat it right away, while the chips are still crisp."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -327,6 +336,7 @@ HERO_SRC = {
  "cottage-cheese-alfredo-pasta-with-chicken": "cottage-cheese-alfredo-photo-framed.jpg",
  "greek-yogurt-butter-chicken": "greek-yogurt-butter-chicken-photo-framed.jpg",
  "high-protein-chicken-ramen": "protein-chicken-ramen-photo-framed.jpg",
+ "high-protein-taco-salad-bowl": "taco-salad-bowl-photo-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -352,7 +362,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
@@ -513,7 +523,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 17 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 18 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
