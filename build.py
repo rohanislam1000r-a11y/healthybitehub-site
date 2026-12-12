@@ -189,6 +189,15 @@ dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g 
       ingredients=["160g salmon fillet","2 tbsp white miso paste","1 tsp honey","1 tsp soy sauce","1 tsp rice vinegar","1 tsp sesame oil","1 cup cooked rice","1 egg","1/2 cup edamame","2 spring onions, chopped","1 tsp sesame seeds","Pickled ginger, to serve (optional)"],
       steps=["Whisk the miso paste, honey, soy sauce, rice vinegar and sesame oil into a thick glaze. It should coat a spoon - if it is too thick, add a teaspoon of warm water.","Boil the egg for 6 and a half minutes, then straight into cold water. That timing gives you the jammy orange yolk in the photo - one minute more and it turns chalky.","Brush half the glaze over the salmon and cook it skin-side down in a dry non-stick pan over medium heat for 4 to 5 minutes, then flip for 1 minute. Brush the rest of the glaze on top while it rests.","Warm the rice and the edamame together - the edamame only needs the last minute in the pan or microwave, so it stays bright green.","Build the bowl on the rice: salmon, the halved egg, edamame, spring onions and sesame seeds, with pickled ginger on the side. Eat it while the salmon is still warm."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale")]),
+ dict(slug="teriyaki-chicken-rice-bowl", title="Teriyaki Chicken Rice Bowl - 48g Protein, 25 Minutes",
+      cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-teriyaki-chicken-bowl.jpg",
+      prep=10, cook=15, servings=1, protein=48, cal=620, carbs=58, fat=16,
+      desc="Teriyaki chicken rice bowl with glossy homemade teriyaki glaze, jasmine rice, broccoli and carrots - 48g protein in 25 minutes. Takeaway flavour, gym-food numbers, no bottled sauce needed.",
+      hero="glossy sliced teriyaki chicken over jasmine rice with broccoli, shredded carrots, sesame seeds and spring onions",
+      main="chicken breast", base="jasmine rice",
+      ingredients=["180g chicken breast","1 cup cooked jasmine rice","1 cup broccoli florets","1/2 cup shredded carrots","2 tbsp low-sodium soy sauce","1 tbsp honey","1 tsp rice vinegar","1 clove garlic, grated","1/2 tsp grated ginger","1 tsp cornstarch mixed with 1 tbsp cold water","1 tsp olive oil","1 tsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
+      steps=["Whisk the teriyaki glaze first: soy sauce, honey, rice vinegar, garlic and ginger in a small bowl. Homemade takes one minute and you control the sugar - bottled teriyaki can hide more sugar than a soda.","Pat the chicken dry, season with salt and pepper, and sear it in olive oil over medium-high heat for 5 to 6 minutes per side until golden. Rest it for 3 minutes so the juices stay in the meat, not on the board.","While the chicken rests, steam or pan-char the broccoli for 3 to 4 minutes until bright green and just tender. Grey, soft broccoli is where good bowls go to die.","Pour the glaze into the same hot pan and let it bubble for 30 seconds, scraping up the browned bits. Stir in the cornstarch slurry and cook for 1 more minute until the sauce turns glossy and coats a spoon.","Slice the chicken, lay it over warm jasmine rice with the broccoli and shredded carrots, and spoon the glaze generously over the chicken. Finish with sesame seeds and spring onions, and eat it while the glaze is still shiny."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -347,6 +356,7 @@ HERO_SRC = {
  "high-protein-chicken-ramen": "protein-chicken-ramen-photo-framed.jpg",
  "high-protein-taco-salad-bowl": "taco-salad-bowl-photo-framed.jpg",
  "miso-salmon-rice-bowl": "miso-salmon-bowl-photo-framed.jpg",
+ "teriyaki-chicken-rice-bowl": "teriyaki-chicken-bowl-photo-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -372,7 +382,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
@@ -533,7 +543,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 19 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 20 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
