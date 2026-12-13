@@ -207,6 +207,15 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
       ingredients=["1 large flour tortilla","3 eggs","80g cooked chicken breast, diced","1/4 cup black beans, drained and rinsed","30g cheddar cheese, grated","1/2 red bell pepper, diced","1 cup baby spinach","2 tbsp Greek yogurt","1 tsp hot sauce","1 tsp olive oil or butter","1/2 tsp smoked paprika","Salt and black pepper"],
       steps=["Warm the diced chicken and black beans in a pan with the olive oil and paprika for 2 to 3 minutes. Cold filling is the number one reason homemade burritos taste flat - everything goes in hot.","Add the red pepper and cook for 2 minutes, then throw in the spinach and stir until it just wilts, about 30 seconds. Push everything to one side of the pan.","Whisk the eggs with salt and pepper, pour them into the empty side and scramble slowly over medium-low heat for 2 to 3 minutes. Take them off while they still look slightly soft - they finish cooking inside the burrito.","Warm the tortilla in a dry pan for 20 seconds per side so it folds without cracking. Lay the cheddar down the middle first, then the eggs, then the chicken and bean mixture, so the cheese melts against the hot filling.","Stir the Greek yogurt with the hot sauce and spoon it over the filling. Fold the sides in, roll it up tight, then toast the burrito seam-side down in the pan for 1 minute per side until golden and crisp. Cut it in half and eat it hot."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+ dict(slug="korean-ground-beef-rice-bowl", title="Korean Ground Beef Rice Bowl - 50g Protein, 20 Minutes",
+      cat="20 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-korean-beef-bowl.jpg",
+      prep=8, cook=12, servings=1, protein=50, cal=640, carbs=56, fat=24,
+      desc="Korean ground beef rice bowl with caramelised beef in a sweet-savoury gochujang glaze, jasmine rice, a fried egg, kimchi, cucumber and carrots - 50g protein in 20 minutes. Bibimbap energy, weeknight speed.",
+      hero="caramelised Korean ground beef over jasmine rice with a fried egg, kimchi, shredded carrots, cucumber, sesame seeds and spring onions",
+      main="lean ground beef", base="jasmine rice",
+      ingredients=["160g lean ground beef","1 cup cooked jasmine rice","1 egg","1/3 cup kimchi","1/2 cup shredded carrots","1/2 cucumber, sliced","2 tbsp low-sodium soy sauce","1 tbsp honey","1 tsp gochujang","1 tsp rice vinegar","1 tsp sesame oil","2 cloves garlic, minced","1/2 tsp grated ginger","1 tsp olive oil","1 tsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
+      steps=["Whisk the sauce first: soy sauce, honey, gochujang, rice vinegar, sesame oil, garlic and ginger. It takes one minute and it is the whole personality of this bowl - sweet, salty, a little heat at the end.","Get a pan properly hot, add the olive oil and spread the ground beef out in one layer. Leave it alone for 3 to 4 minutes. That untouched time is where the crispy caramelised edges come from - stir too early and the beef steams grey instead.","Break the beef into crumbles and cook for 3 more minutes until browned all over. Pour in the sauce and let it bubble and thicken for 1 to 2 minutes, coating every crumble until it looks glossy.","While the sauce thickens, fry the egg in a small pan until the white is set and the yolk is still runny. A runny yolk is not decoration here - it becomes part of the sauce when you break it over the rice.","Build the bowl over warm jasmine rice: beef in the middle, then kimchi, carrots and cucumber in sections, and the fried egg on top. Finish with sesame seeds and spring onions, break the yolk, and mix everything together before the first bite."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -367,6 +376,7 @@ HERO_SRC = {
  "miso-salmon-rice-bowl": "miso-salmon-bowl-photo-framed.jpg",
  "teriyaki-chicken-rice-bowl": "teriyaki-chicken-bowl-photo-framed.jpg",
  "high-protein-breakfast-burrito": "breakfast-burrito-photo-framed.jpg",
+ "korean-ground-beef-rice-bowl": "korean-photo-day10-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -392,7 +402,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
@@ -553,7 +563,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 21 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 22 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
