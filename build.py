@@ -19,7 +19,7 @@ RECIPES = [
  dict(slug="15-minute-high-protein-chicken-bowl", title="15 Minute High Protein Chicken Bowl for Gym Guys",
       cat="15 Min", board="15 Minute Easy Protein Recipes", img="HealthyBiteHub-pin-15min-chicken-bowl.jpg",
       prep=5, cook=10, servings=1, protein=52, cal=540, carbs=38, fat=18,
-      desc="Quick 15-minute high protein chicken bowl with grilled chicken, quinoa, egg and avocado. Perfect post-workout meal for muscle gain.",
+      desc="15-minute high protein chicken bowl with grilled chicken, quinoa, egg and avocado — 52g protein, perfect post-workout meal for muscle gain.",
       hero="grilled chicken, fluffy quinoa, a jammy egg and creamy avocado",
       main="chicken breast", base="quinoa",
       ingredients=["200g chicken breast, sliced","1 cup cooked quinoa","1 boiled egg, halved","1/2 avocado, sliced","1 cup baby spinach","1/2 cup cherry tomatoes, halved","1 tsp olive oil","1/2 tsp smoked paprika","1/2 tsp garlic powder","Salt and black pepper to taste","1 tsp lemon juice","1 tsp sesame seeds"],
@@ -28,7 +28,7 @@ RECIPES = [
  dict(slug="30-minute-salmon-protein-bowl", title="30 Minute Salmon Protein Bowl for Muscle Gain",
       cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-30min-salmon-bowl.jpg",
       prep=10, cook=20, servings=1, protein=46, cal=610, carbs=42, fat=26,
-      desc="Healthy salmon protein bowl with sweet potato, kale and pumpkin seeds in 30 minutes. High protein, easy and filling.",
+      desc="30-minute salmon protein bowl with crispy salmon, sweet potato, kale and pumpkin seeds — 46g protein, high protein, easy and filling for muscle gain.",
       hero="crispy salmon, roasted sweet potato, massaged kale and crunchy pumpkin seeds",
       main="salmon fillet", base="sweet potato",
       ingredients=["180g salmon fillet, skin on","1 medium sweet potato, cubed","2 cups kale, stems removed","1 tbsp pumpkin seeds","1 tsp olive oil, plus 1 tsp for the kale","1/2 tsp smoked paprika","1/2 tsp garlic powder","Salt and black pepper","1 tsp lemon juice","1 tsp honey (optional glaze)","1/2 tsp chilli flakes"],
@@ -37,7 +37,7 @@ RECIPES = [
  dict(slug="45-minute-meal-prep-for-muscle-gain", title="45 Minute Meal Prep for Muscle Gain",
       cat="45 Min", board="45 Minute Meal Prep Recipes", img="HealthyBiteHub-pin-45min-meal-prep.jpg",
       prep=10, cook=35, servings=4, protein=48, cal=580, carbs=45, fat=16,
-      desc="Make 4 high protein meal prep boxes in 45 minutes - chicken, rice, broccoli and eggs. Easy weekly gym meal prep for busy guys.",
+      desc="Make 4 high protein meal prep boxes in 45 minutes — chicken, rice, broccoli and eggs, 48g protein each. Easy weekly gym meal prep for busy guys.",
       hero="four identical boxes of sliced chicken, rice, broccoli and eggs, ready for the week",
       main="chicken breast", base="rice",
       ingredients=["800g chicken breast","2 cups uncooked rice (about 4 cups cooked)","600g broccoli florets","4 eggs","2 tbsp olive oil","2 tsp smoked paprika","2 tsp garlic powder","1 tsp onion powder","Salt and black pepper","1 lemon, cut into wedges","Chilli flakes to serve"],
@@ -46,7 +46,7 @@ RECIPES = [
  dict(slug="15-minute-egg-breakfast", title="15 Minute Egg Breakfast - High Protein 32g",
       cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-egg-breakfast.jpg",
       prep=5, cook=10, servings=1, protein=32, cal=430, carbs=12, fat=28,
-      desc="Start your day with this 15-minute high protein egg breakfast bowl - eggs, chicken, avocado and greens with 32g protein.",
+      desc="15-minute high protein egg breakfast bowl with eggs, chicken, avocado and greens — 32g protein to start your day full and ready to train.",
       hero="grilled eggs with golden yolks, sliced chicken, avocado, spinach and cherry tomatoes",
       main="eggs and chicken", base="leafy greens and oats",
       ingredients=["2 eggs","100g cooked chicken breast, sliced","1/2 avocado, sliced","2 cups baby spinach","1/2 cup cherry tomatoes, halved","2 tbsp rolled oats or cooked grains","1 tsp olive oil or butter","Salt, black pepper and chilli flakes","1 tsp sesame and pumpkin seeds mixed"],
@@ -55,7 +55,7 @@ RECIPES = [
  dict(slug="post-workout-protein-meal", title="Post-Workout Protein Meal - 30 Min, 45g Protein",
       cat="Post-Workout", board="Post Workout Meals", img="HealthyBiteHub-pin-postworkout-meal.jpg",
       prep=8, cook=22, servings=1, protein=45, cal=620, carbs=55, fat=18,
-      desc="The perfect post-workout protein meal in 30 minutes - grilled chicken, rice, broccoli, sweet potato and egg with 45g protein.",
+      desc="Post-workout protein meal in 30 minutes — grilled chicken, rice, broccoli, sweet potato and egg with 45g protein to refuel after training.",
       hero="a chicken and rice bowl with broccoli, sweet potato, a boiled egg and a chocolate protein shake",
       main="chicken breast", base="rice",
       ingredients=["200g chicken breast","1 cup cooked rice","1 cup broccoli florets","1/2 medium sweet potato, roasted or microwaved","1 boiled egg","1 tsp olive oil","1 tsp soy sauce or coconut aminos","1/2 tsp garlic powder","Salt and black pepper","For the shake: 1 scoop chocolate protein powder, 250ml milk, ice"],
@@ -64,7 +64,7 @@ RECIPES = [
  dict(slug="protein-smoothie-and-snacks", title="Protein Smoothie & Snacks - 10 Minute High Protein",
       cat="Smoothies & Snacks", board="Protein Snacks & Smoothies", img="HealthyBiteHub-pin-protein-smoothie-snacks.jpg",
       prep=10, cook=0, servings=1, protein=35, cal=480, carbs=42, fat=20,
-      desc="10-minute banana protein smoothie with oats, peanut butter and almonds. Easy high protein snack for gym guys.",
+      desc="10-minute banana protein smoothie with oats, peanut butter, almonds and protein powder — 35g protein. An easy high protein snack for gym guys.",
       hero="a thick banana and oat smoothie with peanut butter, almonds and a scoop of protein powder",
       main="protein powder and banana", base="oats and milk",
       ingredients=["1 ripe banana","1 scoop vanilla or unflavoured protein powder (about 30g)","250ml milk or Greek yogurt drink","3 tbsp rolled oats","1 tbsp peanut butter","6 to 8 almonds","1/2 tsp cinnamon","A handful of ice","1 tsp honey (optional)"],
@@ -73,7 +73,7 @@ RECIPES = [
  dict(slug="chicken-bowl-variation-sweet-potato-avocado", title="30 Minute Chicken Protein Bowl with Sweet Potato & Avocado",
       cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-chicken-bowl-variation.jpg",
       prep=10, cook=20, servings=1, protein=50, cal=590, carbs=40, fat=22,
-      desc="A new take on the classic chicken bowl - grilled chicken, sweet potato, avocado and greens in 30 minutes. High protein and easy.",
+      desc="30-minute chicken protein bowl with grilled chicken, sweet potato, avocado and greens — 50g protein. A fresh take on the classic gym chicken bowl.",
       hero="grilled chicken over greens with roasted sweet potato wedges and sliced avocado",
       main="chicken breast", base="sweet potato",
       ingredients=["200g chicken breast","1 medium sweet potato, cut into wedges","1/2 avocado, sliced","2 cups mixed greens","1 tsp olive oil","1 tsp smoked paprika","1/2 tsp cumin","Salt and black pepper","1 tbsp Greek yogurt","1 tsp lime juice","1 tsp hot sauce (optional)"],
@@ -82,7 +82,7 @@ RECIPES = [
  dict(slug="vegetarian-protein-bowl", title="30 Minute Vegetarian Protein Bowl for Muscle Gain",
       cat="30 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-vegetarian-protein.jpg",
       prep=10, cook=20, servings=1, protein=38, cal=560, carbs=52, fat=20,
-      desc="No meat, no problem - tofu, chickpeas, quinoa and broccoli in one high protein vegetarian bowl, ready in 30 minutes.",
+      desc="No meat, no problem — tofu, chickpeas, quinoa and broccoli in one high protein vegetarian bowl with 38g protein, ready in 30 minutes.",
       hero="crispy tofu, roasted chickpeas, quinoa and charred broccoli in one deep bowl",
       main="tofu and chickpeas", base="quinoa",
       ingredients=["150g firm tofu, pressed and cubed","1 cup cooked chickpeas, drained","3/4 cup cooked quinoa","1 cup broccoli florets","1 tbsp olive oil","1 tsp smoked paprika","1/2 tsp turmeric","1 tbsp soy sauce","1 tbsp tahini","1 tsp lemon juice","Salt and black pepper"],
@@ -91,7 +91,7 @@ RECIPES = [
  dict(slug="budget-gym-food", title="Budget Gym Food - 20 Minute High Protein, Low Cost",
       cat="20 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-budget-gym-food.jpg",
       prep=5, cook=15, servings=2, protein=42, cal=520, carbs=48, fat=15,
-      desc="High protein does not have to be expensive - eggs, beans, rice and chicken in 20 minutes. The best budget gym meal for students and busy guys.",
+      desc="Budget gym food that still hits your target — eggs, beans, rice and chicken with 42g protein in 20 minutes. Cheap, filling and student friendly.",
       hero="a big pan of rice, beans, shredded chicken and eggs that costs very little per portion",
       main="chicken, eggs and beans", base="rice",
       ingredients=["300g chicken breast or thigh","1 cup uncooked rice (about 2 cups cooked)","1 can (400g) beans, drained (kidney or black beans)","3 eggs","1 onion, chopped","2 cloves garlic, minced","1 tbsp oil","1 tsp paprika","1 tsp cumin","Salt and black pepper","Frozen peas, a handful (optional)"],
@@ -100,7 +100,7 @@ RECIPES = [
  dict(slug="high-protein-overnight-oats-with-chia", title="High-Protein Overnight Oats with Chia - 48g Protein, 10 Min Prep",
       cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-overnight-oats-chia.jpg",
       prep=10, cook=0, servings=1, protein=48, cal=580, carbs=72, fat=11,
-      desc="High-protein overnight oats with chia seeds, Greek yogurt and protein powder — 48g protein, 10 minutes of prep, no cooking. The easiest gym breakfast you will ever make.",
+      desc="High-protein overnight oats with chia, Greek yogurt and protein powder — 48g protein, 10 minutes prep, no cooking. The easiest gym breakfast ever.",
       hero="creamy overnight oats with chia seeds, Greek yogurt, blueberries and banana",
       main="Greek yogurt and protein powder", base="rolled oats",
       ingredients=["1/2 cup rolled oats","1 tbsp chia seeds","1 scoop vanilla protein powder (about 30g)","150g Greek yogurt","1/2 cup milk","1/2 banana, sliced","1/2 cup blueberries","1 tsp honey (optional)","1/2 tsp vanilla extract","A pinch of salt"],
@@ -109,7 +109,7 @@ RECIPES = [
  dict(slug="marry-me-chicken-with-white-beans", title="Marry Me Chicken with White Beans - 55g Protein, 35 Minutes",
       cat="Dinner", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-marry-me-chicken.jpg",
       prep=10, cook=25, servings=2, protein=55, cal=540, carbs=30, fat=22,
-      desc="Creamy Marry Me chicken with white beans — seared chicken in a sun-dried tomato and spinach sauce made with blended cottage cheese instead of heavy cream. 55g protein per serving, ready in 35 minutes.",
+      desc="Creamy Marry Me chicken with white beans in a sun-dried tomato spinach sauce — 55g protein per serving, ready in 35 minutes, no heavy cream.",
       hero="sliced golden chicken in a creamy sun-dried tomato sauce with white beans, spinach and parmesan",
       main="chicken breast", base="white beans",
       ingredients=["400g chicken breast","1 can (400g) cannellini beans, drained and rinsed","150g cottage cheese, blended smooth","1/2 cup sun-dried tomatoes in oil, drained and chopped","2 cups baby spinach","3 cloves garlic, minced","1 tsp Italian seasoning","1/2 tsp smoked paprika","1/2 tsp chilli flakes","1 tbsp olive oil","30g parmesan, shaved","Salt and black pepper"],
@@ -118,7 +118,7 @@ RECIPES = [
  dict(slug="whipped-cottage-cheese-sweet-potato-protein-bowl", title="Whipped Cottage Cheese & Sweet Potato Protein Bowl - 45g Protein, 15 Minutes",
       cat="15 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-cottage-cheese-bowl.jpg",
       prep=5, cook=10, servings=1, protein=45, cal=650, carbs=42, fat=26,
-      desc="The viral hot honey cottage cheese bowl — whipped cottage cheese, roasted sweet potato, taco-seasoned chicken, avocado and a hot honey drizzle. 45g protein in 15 minutes, no oven needed.",
+      desc="Viral hot honey cottage cheese bowl — whipped cottage cheese, sweet potato, taco chicken and avocado. 45g protein in 15 minutes, no oven needed.",
       hero="whipped cottage cheese with roasted sweet potato, taco-seasoned chicken, avocado and a hot honey drizzle",
       main="cottage cheese and chicken", base="sweet potato",
       ingredients=["150g cottage cheese","120g ground chicken","1 medium sweet potato, cubed","1/2 avocado, sliced","1 tbsp pumpkin seeds","2 tsp hot honey (honey with a pinch of chilli flakes)","1 tsp olive oil","1 tsp taco seasoning (chilli powder, cumin, paprika, garlic powder)","2 spring onions, chopped","1 tsp lime juice","Salt and black pepper"],
@@ -127,7 +127,7 @@ RECIPES = [
  dict(slug="smash-burger-tacos-high-protein", title="Smash Burger Tacos - High Protein, 40g Protein, 20 Minutes",
       cat="20 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-smash-burger-tacos.jpg",
       prep=5, cook=15, servings=2, protein=40, cal=560, carbs=32, fat=28,
-      desc="Smash burger tacos — crispy smashed beef, melted cheddar, pickles, red onion, lettuce and burger sauce in warm tortillas. 40g protein, ready in 20 minutes. The viral taco-night dinner gym guys are making on repeat.",
+      desc="Smash burger tacos with crispy beef, melted cheddar, pickles and burger sauce — 40g protein in 20 minutes. Viral taco night, gym style.",
       hero="two smash burger tacos with crispy beef, melted cheddar, pickles, red onion, lettuce and burger sauce",
       main="lean ground beef", base="flour tortillas",
       ingredients=["350g lean ground beef","4 small flour tortillas","2 slices cheddar cheese","8 small pickles (dill), diced","1/2 red onion, finely diced","1 cup shredded lettuce","3 tbsp Greek yogurt","1 tbsp mayonnaise","1 tbsp ketchup","1 tsp mustard","1 tsp pickle juice","1 tsp olive oil","1 tsp smoked paprika","1/2 tsp garlic powder","Salt and black pepper"],
@@ -136,7 +136,7 @@ RECIPES = [
  dict(slug="hot-honey-salmon-rice-bowl", title="Hot Honey Salmon Rice Bowl - 46g Protein, 25 Minutes",
       cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-hot-honey-salmon.jpg",
       prep=10, cook=15, servings=1, protein=46, cal=640, carbs=55, fat=26,
-      desc="Hot honey salmon rice bowl with glossy sweet-spicy glazed salmon, jasmine rice, avocado, edamame, cucumber and carrots. 46g protein in 25 minutes - the trending bowl that tastes like a restaurant made it.",
+      desc="Hot honey salmon rice bowl with sweet-spicy glazed salmon, jasmine rice, avocado and edamame — 46g protein in 25 minutes, restaurant flavour.",
       hero="glossy hot-honey glazed salmon over jasmine rice with avocado, edamame, cucumber and shredded carrots",
       main="salmon fillet", base="jasmine rice",
       ingredients=["180g salmon fillet, skin on","1 cup cooked jasmine rice","1/2 avocado, sliced","1/2 cup shelled edamame","1/2 cucumber, sliced","1/2 cup shredded carrots","2 tsp honey","1 tsp hot sauce","1 tsp soy sauce","1/2 tsp rice vinegar","1 tsp olive oil","1 tsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
@@ -145,7 +145,7 @@ RECIPES = [
 dict(slug="cottage-cheese-alfredo-pasta-with-chicken", title="Cottage Cheese Alfredo Pasta with Chicken - 58g Protein, 30 Minutes",
       cat="30 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-cottage-cheese-alfredo.jpg",
       prep=10, cook=20, servings=2, protein=58, cal=620, carbs=62, fat=18,
-      desc="Cottage cheese Alfredo pasta with chicken - silky blended cottage cheese sauce instead of heavy cream, fettuccine, grilled chicken, spinach and parmesan. 58g protein per serving in 30 minutes. Pasta night, gym style.",
+      desc="Cottage cheese Alfredo pasta with chicken — silky blended cottage cheese sauce, fettuccine and spinach. 58g protein in 30 minutes.",
       hero="fettuccine in a silky cottage cheese Alfredo sauce with sliced grilled chicken, spinach and shaved parmesan",
       main="chicken breast and cottage cheese", base="fettuccine pasta",
       ingredients=["240g chicken breast","160g fettuccine pasta (dry weight)","180g cottage cheese","20g parmesan, shaved, plus extra to serve","2 cups baby spinach","2 cloves garlic, minced","1 tsp butter","1 tsp olive oil","1 tsp lemon juice","1/2 tsp Italian seasoning","Salt and plenty of black pepper"],
@@ -155,7 +155,7 @@ dict(slug="cottage-cheese-alfredo-pasta-with-chicken", title="Cottage Cheese Alf
 dict(slug="greek-yogurt-butter-chicken", title="Greek Yogurt Butter Chicken - 58g Protein, 30 Minutes",
       cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-greek-yogurt-butter-chicken.jpg",
       prep=10, cook=20, servings=2, protein=58, cal=640, carbs=48, fat=20,
-      desc="Greek yogurt butter chicken with sliced chicken in a creamy tomato sauce over basmati rice. 58g protein per serving in 30 minutes - all the butter chicken flavour, gym friendly.",
+      desc="Greek yogurt butter chicken in a creamy tomato sauce over basmati rice — 58g protein in 30 minutes. Butter chicken flavour, gym friendly.",
       hero="sliced chicken in a creamy orange tomato sauce with a Greek yogurt swirl over basmati rice and coriander",
       main="chicken breast", base="basmati rice",
       ingredients=["350g chicken breast","150g Greek yogurt, plus extra to swirl on top","1 tbsp butter","1 cup tomato passata","1 onion, finely chopped","3 cloves garlic, minced","1 tsp grated ginger","2 tsp garam masala","1 tsp smoked paprika","1/2 tsp turmeric","1 tsp honey","2 cups cooked basmati rice","Fresh coriander leaves","Salt and black pepper","1 tsp lemon juice"],
@@ -165,7 +165,7 @@ dict(slug="greek-yogurt-butter-chicken", title="Greek Yogurt Butter Chicken - 58
 dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g Protein, 20 Minutes",
       cat="20 Min", board="Post Workout Meals", img="HealthyBiteHub-pin-protein-chicken-ramen.jpg",
       prep=5, cook=15, servings=1, protein=52, cal=580, carbs=55, fat=16,
-      desc="High-protein chicken ramen with sliced grilled chicken, a jammy soft egg, edamame, sweet corn and chili crisp in a rich broth. 52g protein in 20 minutes - comfort food that still hits your target.",
+      desc="High-protein chicken ramen with grilled chicken, jammy egg, edamame and chili crisp — 52g protein in 20 minutes. Comfort food, on target.",
       hero="ramen noodles in rich broth with sliced grilled chicken, a halved jammy egg, edamame, sweet corn, spring onions and chili crisp",
       main="chicken breast", base="ramen noodles",
       ingredients=["140g chicken breast","70g ramen noodles (dry)","1 egg","500ml chicken broth","1/2 cup edamame","1/4 cup sweet corn","1 tsp soy sauce","1 tsp miso paste","1 tsp chili crisp, plus extra to serve","2 spring onions, chopped","1 tsp olive oil","1/2 tsp garlic powder","Salt and black pepper"],
@@ -174,7 +174,7 @@ dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g 
  dict(slug="high-protein-taco-salad-bowl", title="High-Protein Taco Salad Bowl - 50g Protein, 20 Minutes",
       cat="20 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-taco-salad-bowl.jpg",
       prep=8, cook=12, servings=1, protein=50, cal=600, carbs=40, fat=22,
-      desc="High-protein taco salad bowl with seasoned chicken, black beans, sweet corn, avocado and a yogurt-lime drizzle - 50g protein in 20 minutes, all the taco flavour without the heavy dressing.",
+      desc="High-protein taco salad bowl with seasoned chicken, black beans, corn, avocado and yogurt-lime drizzle — 50g protein in 20 minutes.",
       hero="seasoned diced chicken, black beans, sweet corn, avocado, cherry tomatoes and a yogurt drizzle over crisp romaine",
       main="chicken breast", base="black beans and romaine",
       ingredients=["120g chicken breast, diced","1 tsp taco seasoning","1/2 cup black beans, drained and rinsed","1/4 cup sweet corn","1 cup romaine lettuce, chopped","1/2 cup cherry tomatoes, halved","1/4 avocado, sliced","20g shredded cheddar","3 tbsp Greek yogurt","1 tsp lime juice","1 small handful tortilla chips, lightly crushed","1 tsp olive oil","Salt and black pepper"],
@@ -183,7 +183,7 @@ dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g 
  dict(slug="miso-salmon-rice-bowl", title="Miso Salmon Rice Bowl - 46g Protein, 25 Minutes",
       cat="30 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-miso-salmon-bowl.jpg",
       prep=10, cook=15, servings=1, protein=46, cal=700, carbs=58, fat=30,
-      desc="Miso salmon rice bowl with a jammy egg, edamame and spring onions - sweet-savoury miso glaze, 46g protein, ready in 25 minutes. Nobu-style flavour with gym-food numbers.",
+      desc="Miso salmon rice bowl with jammy egg, edamame and spring onions — sweet-savoury miso glaze, 46g protein, ready in 25 minutes.",
       hero="miso-glazed salmon over rice with a halved jammy egg, edamame, spring onions and sesame seeds",
       main="salmon fillet", base="rice",
       ingredients=["160g salmon fillet","2 tbsp white miso paste","1 tsp honey","1 tsp soy sauce","1 tsp rice vinegar","1 tsp sesame oil","1 cup cooked rice","1 egg","1/2 cup edamame","2 spring onions, chopped","1 tsp sesame seeds","Pickled ginger, to serve (optional)"],
@@ -192,7 +192,7 @@ dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g 
  dict(slug="teriyaki-chicken-rice-bowl", title="Teriyaki Chicken Rice Bowl - 48g Protein, 25 Minutes",
       cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-teriyaki-chicken-bowl.jpg",
       prep=10, cook=15, servings=1, protein=48, cal=620, carbs=58, fat=16,
-      desc="Teriyaki chicken rice bowl with glossy homemade teriyaki glaze, jasmine rice, broccoli and carrots - 48g protein in 25 minutes. Takeaway flavour, gym-food numbers, no bottled sauce needed.",
+      desc="Teriyaki chicken rice bowl with glossy homemade glaze, jasmine rice, broccoli and carrots — 48g protein in 25 minutes, no bottled sauce.",
       hero="glossy sliced teriyaki chicken over jasmine rice with broccoli, shredded carrots, sesame seeds and spring onions",
       main="chicken breast", base="jasmine rice",
       ingredients=["180g chicken breast","1 cup cooked jasmine rice","1 cup broccoli florets","1/2 cup shredded carrots","2 tbsp low-sodium soy sauce","1 tbsp honey","1 tsp rice vinegar","1 clove garlic, grated","1/2 tsp grated ginger","1 tsp cornstarch mixed with 1 tbsp cold water","1 tsp olive oil","1 tsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
@@ -201,7 +201,7 @@ dict(slug="high-protein-chicken-ramen", title="High-Protein Chicken Ramen - 52g 
 dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrito - 50g Protein, 20 Minutes",
       cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-breakfast-burrito.jpg",
       prep=8, cook=12, servings=1, protein=50, cal=640, carbs=42, fat=28,
-      desc="High-protein breakfast burrito with scrambled eggs, chicken, black beans, cheddar, peppers and spinach in a toasted tortilla - 50g protein in 20 minutes. The breakfast that keeps you full until lunch.",
+      desc="High-protein breakfast burrito with eggs, chicken, black beans, cheddar and spinach — 50g protein in 20 minutes, full until lunch.",
       hero="a toasted breakfast burrito cut in half showing scrambled eggs, chicken, black beans, melted cheddar, red pepper and spinach",
       main="eggs and chicken", base="flour tortilla",
       ingredients=["1 large flour tortilla","3 eggs","80g cooked chicken breast, diced","1/4 cup black beans, drained and rinsed","30g cheddar cheese, grated","1/2 red bell pepper, diced","1 cup baby spinach","2 tbsp Greek yogurt","1 tsp hot sauce","1 tsp olive oil or butter","1/2 tsp smoked paprika","Salt and black pepper"],
@@ -210,7 +210,7 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
  dict(slug="korean-ground-beef-rice-bowl", title="Korean Ground Beef Rice Bowl - 50g Protein, 20 Minutes",
       cat="20 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-korean-beef-bowl.jpg",
       prep=8, cook=12, servings=1, protein=50, cal=640, carbs=56, fat=24,
-      desc="Korean ground beef rice bowl with caramelised beef in a sweet-savoury gochujang glaze, jasmine rice, a fried egg, kimchi, cucumber and carrots - 50g protein in 20 minutes. Bibimbap energy, weeknight speed.",
+      desc="Korean ground beef rice bowl with gochujang glaze, jasmine rice, fried egg and kimchi — 50g protein in 20 minutes. Bibimbap energy, fast.",
       hero="caramelised Korean ground beef over jasmine rice with a fried egg, kimchi, shredded carrots, cucumber, sesame seeds and spring onions",
       main="lean ground beef", base="jasmine rice",
       ingredients=["160g lean ground beef","1 cup cooked jasmine rice","1 egg","1/3 cup kimchi","1/2 cup shredded carrots","1/2 cucumber, sliced","2 tbsp low-sodium soy sauce","1 tbsp honey","1 tsp gochujang","1 tsp rice vinegar","1 tsp sesame oil","2 cloves garlic, minced","1/2 tsp grated ginger","1 tsp olive oil","1 tsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
@@ -219,7 +219,7 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
  dict(slug="sesame-chicken-rice-bowl", title="Sesame Chicken Rice Bowl - 50g Protein, 25 Minutes",
       cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-sesame-chicken-bowl.jpg",
       prep=10, cook=15, servings=1, protein=50, cal=610, carbs=54, fat=18,
-      desc="Sesame chicken rice bowl with crispy chicken bites in a glossy sesame glaze, jasmine rice, broccoli and carrots - 50g protein in 25 minutes. Takeaway sesame chicken, rebuilt for the gym.",
+      desc="Sesame chicken rice bowl with crispy chicken bites in glossy sesame glaze, rice, broccoli and carrots — 50g protein in 25 minutes.",
       hero="crispy sesame chicken bites in a glossy glaze with sesame seeds over jasmine rice with broccoli, shredded carrots and spring onions",
       main="chicken breast", base="jasmine rice",
       ingredients=["170g chicken breast, cut into bite-size pieces","1 cup cooked jasmine rice","1 cup broccoli florets","1/2 cup shredded carrots","2 tbsp cornstarch","2 tbsp low-sodium soy sauce","1 tbsp honey","1 tsp rice vinegar","1 tsp sesame oil","1 clove garlic, grated","1 tsp cornstarch mixed with 1 tbsp cold water","1 tbsp olive oil","1 tbsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
@@ -228,7 +228,7 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
  dict(slug="chipotle-chicken-rice-bowl", title="Chipotle Chicken Rice Bowl - 52g Protein, 30 Minutes",
       cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-chipotle-chicken-bowl.jpg",
       prep=10, cook=20, servings=1, protein=52, cal=640, carbs=58, fat=20,
-      desc="Chipotle chicken rice bowl with smoky chipotle chicken, cilantro-lime rice, black beans, sweet corn, avocado, cherry tomatoes and a Greek yogurt drizzle - 52g protein in 30 minutes. Takeaway burrito-bowl energy, made at home for the gym.",
+      desc="Chipotle chicken rice bowl with smoky chicken, cilantro-lime rice, black beans, corn and avocado — 52g protein in 30 minutes.",
       hero="sliced chipotle chicken over cilantro-lime rice with black beans, sweet corn, avocado slices, cherry tomatoes, shredded lettuce and a Greek yogurt drizzle",
       main="chicken breast", base="cilantro-lime rice",
       ingredients=["190g chicken breast","1 cup cooked jasmine rice","1/2 cup black beans, drained and rinsed","1/4 cup sweet corn","1/2 avocado, sliced","1/2 cup cherry tomatoes, halved","1 cup shredded romaine lettuce","2 tbsp Greek yogurt","1 tsp lime juice, plus lime zest","1 tbsp chopped fresh coriander","1 chipotle pepper in adobo, finely chopped, plus 1 tsp adobo sauce","1 tsp olive oil","1/2 tsp smoked paprika","1/2 tsp cumin","1/2 tsp garlic powder","Salt and black pepper"],
@@ -237,7 +237,7 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
  dict(slug="cottage-cheese-pancakes-high-protein", title="Cottage Cheese Pancakes - 42g Protein, 15 Minutes",
       cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-cottage-cheese-pancakes.jpg",
       prep=5, cook=10, servings=1, protein=42, cal=520, carbs=48, fat=16,
-      desc="Cottage cheese pancakes blended with eggs and oats, topped with blueberries, banana slices and honey - 42g protein in 15 minutes. Fluffy like weekend pancakes, built like a gym breakfast.",
+      desc="Cottage cheese pancakes with eggs and oats, blueberries, banana and honey — 42g protein in 15 minutes. Fluffy pancakes, gym breakfast.",
       hero="a stack of golden cottage cheese pancakes topped with blueberries, banana slices and a honey drizzle",
       main="cottage cheese and eggs", base="rolled oats",
       ingredients=["200g cottage cheese","2 eggs","50g rolled oats","1/2 banana, plus extra slices to serve","1/2 tsp baking powder","1/2 tsp vanilla extract","1/2 tsp cinnamon","1 tsp honey, plus extra to serve","1/2 cup blueberries","1 tsp butter or coconut oil for the pan","A pinch of salt"],
@@ -329,21 +329,21 @@ document.querySelectorAll('.recipe-list').forEach(setupList);
 def sidebar(recipe=None):
     if recipe:
         shopping_card = f"""<div class="side-box">
-<h3>Free Shopping List</h3>
+<h2>Free Shopping List</h2>
 <p><strong>{html.escape(recipe['title'])} Shopping List</strong> &mdash; only the ingredients for this recipe, 1 page, A4, with tick boxes. Serves {recipe['servings']} &middot; {recipe['protein']}g protein &middot; {total(recipe)} min.</p>
 <a class="btn full" href="/assets/downloads/shopping-list-{recipe['slug']}.pdf" target="_blank" rel="noopener">Download free PDF</a>
 <p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
 </div>"""
     else:
         shopping_card = """<div class="side-box">
-<h3>Free Shopping List</h3>
+<h2>Free Shopping List</h2>
 <p><strong>High-Protein Grocery Shopping List</strong> &mdash; 1 page, A4, with tick boxes. Print it and shop once for the whole week.</p>
 <a class="btn full" href="/assets/downloads/high-protein-grocery-shopping-list.pdf" target="_blank" rel="noopener">Download free PDF</a>
 <p class="fine">FREE &middot; 1 PAGE &middot; A4 &middot; no email needed</p>
 </div>"""
     return f"""<aside class="sidebar">
 <div class="side-box calc-box">
-<h3>Protein Calculator</h3>
+<h2>Protein Calculator</h2>
 <p>How much protein do you need per day?</p>
 <label>Your weight (kg) <input id="calc-weight" type="number" min="30" max="250" value="70" placeholder="e.g. 70"></label>
 <label>Your goal <select id="calc-goal"><option value="muscle">Build muscle (1.9 g/kg)</option><option value="fit">Stay fit &amp; active (1.6 g/kg)</option><option value="fat">Lose fat, keep muscle (2.0 g/kg)</option><option value="health">General health (0.8 g/kg)</option></select></label>
@@ -353,7 +353,7 @@ def sidebar(recipe=None):
 </div>
 {shopping_card}
 <div class="side-box">
-<h3>Useful links</h3>
+<h2>Useful links</h2>
 <ul class="side-links">
 <li><a href="/recipes/">All recipes</a></li>
 <li><a href="/#shop">Meal plans &amp; shop</a></li>
@@ -372,7 +372,7 @@ def meta_tag(r):
 
 def list_rows():
     # newest recipe first (RECIPES is appended chronologically in build.py)
-    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/thumb-{r['slug']}.jpg" width="480" height="270" alt="{html.escape(r['title'])}" loading="lazy"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h3><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h3><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in reversed(RECIPES))
+    return "".join(f"""<article class="list-row" data-cat="{html.escape(r['cat'])}"><a class="list-thumb" href="/recipes/{r['slug']}/"><img src="/assets/images/thumb-{r['slug']}.jpg" width="480" height="270" alt="{html.escape(r['title'])} - {r['protein']}g protein" loading="lazy" decoding="async"></a><div><span class="cat-pill">{html.escape(r['cat'].upper())}</span><h2><a href="/recipes/{r['slug']}/">{html.escape(r['title'])}</a></h2><p class="byline"><b>HealthyBiteHub</b> - {r['protein']}g protein &middot; {total(r)} min</p><p class="desc">{html.escape(r['desc'])}</p><a class="readmore" href="/recipes/{r['slug']}/">READ MORE</a></div></article>""" for r in reversed(RECIPES))
 
 CHIP_CATS = ["15 Min", "30 Min", "45 Min", "Breakfast", "Post-Workout", "Smoothies & Snacks", "20 Min", "Dinner"]
 def chips_html():
@@ -435,6 +435,8 @@ PUBLISHED = {
  "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13", "chipotle-chicken-rice-bowl": "2026-12-14", "cottage-cheese-pancakes-high-protein": "2026-12-14",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
+SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
+def mod_date(r): return max(pub_date(r), SITE_UPDATED)
 
 # one real, distinct description per Amazon tool (no generic repeated sentence)
 PROD_DESC = {
@@ -478,26 +480,30 @@ def article_features(r):
 <li><a href="#sources">Sources</a></li>
 </ul></div>"""
 
-def article_end(r):
+def recipe_faqs(r):
+    dish = r["title"].split(" - ")[0]
     faqs = [
-        ("How much protein is in this recipe?",
+        (f"How much protein is in {dish}?",
          f"Each serving gives you about {r['protein']} grams of protein. That is a serious chunk of a daily target in a single bowl, which is exactly why it works as a main meal after training."),
-        ("How long does it take to make?",
+        (f"How long does it take to make {dish}?",
          f"{total(r)} minutes in total &mdash; {r['prep']} minutes of prep and {r['cook']} minutes of cooking. If your {r['base']} is already cooked from a previous meal prep session, you are even closer to the plate."),
-        ("Can I make this ahead of time?",
+        (f"Can I meal prep {dish} ahead of time?",
          "Yes. Cook the components, cool them quickly and store them in separate containers in the fridge. Most of these bowls keep well for three to four days, and avocado and leafy greens are best added fresh on the day you eat."),
-        ("How can I get even more protein from it?",
+        (f"How can I add even more protein to {dish}?",
          "Add one simple extra rather than redesigning the recipe: an extra egg, 100 grams of Greek yogurt on the side, or a slightly larger portion of the main protein will usually add 10 to 20 grams of protein without changing the method at all."),
-        ("What if I do not have one of the ingredients?",
+        (f"What if I do not have one of the ingredients for {dish}?",
          f"Swap like for like. Any firm white fish, turkey or tofu can stand in for {r['main']} in most bowls, frozen vegetables work wherever fresh ones are listed, and rice, quinoa and couscous are interchangeable as a base in almost every recipe on this site."),
-        ("Is this recipe good for muscle gain?",
+        (f"Is {dish} good for muscle gain?",
          f"Yes. With {r['protein']}g of protein and {r['cal']} calories per serving, it works well as a main meal alongside two other protein-rich meals in the day. The {r['base']} gives you enough carbohydrates to actually fuel training."),
-        ("Is this recipe good for fat loss?",
+        (f"Is {dish} good for fat loss?",
          f"Yes, with one small change. Keep the protein and the sauce exactly as written and serve a slightly smaller portion of the {r['base']}. You stay full, which is what actually decides whether a plan survives the week."),
-        ("Can I freeze it?",
+        (f"Can I freeze {dish}?",
          "Yes, without the fresh toppings. Freeze portions for up to two months, thaw overnight in the fridge, and rebuild the bowl with fresh greens and sauce the next day."),
     ]
-    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    return faqs
+
+def article_end(r):
+    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in recipe_faqs(r))
     return f"""<h2 id="serve">How to serve and make it your own</h2>
 <p>The bowl format is forgiving, and that is exactly why it works for busy people. Keep the protein and the base the same, then rotate the vegetables and the sauce with whatever is in the fridge. A spoon of Greek yogurt with lime, a drizzle of hot sauce, or a tahini and lemon dressing can make the same {r['main']} taste like a completely different meal on Thursday than it did on Monday. If your goal is weight loss rather than muscle gain, keep the protein portion and halve the {r['base']}; if you are bulking, add an extra egg, a bigger scoop of the base, or a handful of nuts on top. Small changes like these are how a single recipe survives in a real weekly routine instead of being cooked once and forgotten.</p>
 <h2 id="faq">Frequently asked questions</h2>
@@ -525,39 +531,97 @@ FOOTER = """<footer class="site-footer"><div class="wrap foot">
 
 SHORT_TITLES = {
  "High Protein Recipes, Protein Bowls & Easy Gym Meals": "High Protein Recipes & Protein Bowls for Gym Guys",
- "Protein Smoothie & Snacks - 10 Minute High Protein": "Protein Smoothie & Snacks - 35g Protein",
+ "15 Minute High Protein Chicken Bowl for Gym Guys": "15 Minute High Protein Chicken Bowl - 52g Protein",
+ "30 Minute Salmon Protein Bowl for Muscle Gain": "30 Minute Salmon Protein Bowl for Muscle Gain - 46g",
+ "45 Minute Meal Prep for Muscle Gain": "45 Minute Meal Prep for Muscle Gain - 48g Protein",
+ "15 Minute Egg Breakfast - High Protein 32g": "15 Minute Egg Breakfast - 32g Protein",
+ "Post-Workout Protein Meal - 30 Min, 45g Protein": "Post-Workout Protein Meal - 45g Protein, 30 Min",
+ "Protein Smoothie & Snacks - 10 Minute High Protein": "High Protein Smoothie & Snacks - 35g, 10 Minutes",
+ "30 Minute Chicken Protein Bowl with Sweet Potato & Avocado": "30 Min Chicken Protein Bowl, Sweet Potato - 50g",
+ "30 Minute Vegetarian Protein Bowl for Muscle Gain": "Vegetarian Protein Bowl - 38g Protein, 30 Minutes",
+ "Budget Gym Food - 20 Minute High Protein, Low Cost": "Budget Gym Food - 42g Protein, 20 Minutes, Low Cost",
+ "High-Protein Overnight Oats with Chia - 48g Protein, 10 Min Prep": "High-Protein Overnight Oats - 48g Protein, 10 Min",
+ "Marry Me Chicken with White Beans - 55g Protein, 35 Minutes": "Marry Me Chicken with White Beans - 55g Protein",
  "Whipped Cottage Cheese & Sweet Potato Protein Bowl - 45g Protein, 15 Minutes": "Whipped Cottage Cheese Protein Bowl - 45g, 15 Min",
- "Cottage Cheese Alfredo Pasta with Chicken - 58g Protein, 30 Minutes": "Cottage Cheese Alfredo Pasta - 58g Protein",
+ "Smash Burger Tacos - High Protein, 40g Protein, 20 Minutes": "High-Protein Smash Burger Tacos - 40g, 20 Minutes",
+ "Cottage Cheese Alfredo Pasta with Chicken - 58g Protein, 30 Minutes": "Cottage Cheese Alfredo Pasta - 58g Protein, 30 Min",
+ "All High Protein Recipes": "All High Protein Recipes - Bowls, Breakfast & Prep",
+ "About HealthyBiteHub": "About HealthyBiteHub - High Protein Recipes",
+ "Contact": "Contact HealthyBiteHub - Questions and Feedback",
+ "Privacy Policy": "HealthyBiteHub Privacy Policy - Cookies & Data",
+ "Terms of Use": "HealthyBiteHub Terms of Use - Recipes & Sharing",
+ "Disclaimer": "HealthyBiteHub Disclaimer - Nutrition Estimates",
+ "Affiliate Disclosure": "Affiliate Disclosure - Amazon Associate Info",
 }
-def page(path, title, desc, body, extra_head="", og_image="/assets/images/logo.jpg", og_type="website"):
+ORG = {"@type": "Organization", "name": "HealthyBiteHub", "url": BASE + "/",
+       "logo": {"@type": "ImageObject", "url": BASE + "/assets/images/logo.jpg"}}
+def breadcrumb_schema(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u}
+                                for i, (n, u) in enumerate(items)]}
+def ld_json(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj) + '</script>'
+
+def page(path, title, desc, body, extra_head="", og_image="/assets/images/logo.jpg", og_type="website", og_w=400, og_h=400):
     seo_title = SHORT_TITLES.get(title, title)
-    title_tag = seo_title if len(seo_title) > 47 else seo_title + " | HealthyBiteHub"
+    title_tag = seo_title if len(seo_title) > 42 else seo_title + " | HealthyBiteHub"
+    if path not in ("/",) and not (path.startswith("/recipes/") and path != "/recipes/"):
+        extra_head += ld_json(breadcrumb_schema([("Home", "/"), (seo_title.split(" - ")[0], path)]))
     meta_desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     full = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title_tag)}</title>
 <meta name="description" content="{html.escape(meta_desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1f4224">
+<link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg">
+<link rel="apple-touch-icon" href="/assets/images/logo.jpg">
 <meta name="p:domain_verify" content="1d8aa158fc91bae6f0dda218a36611f9"/>
 <meta name="google-site-verification" content="7f_o4Ci0hw1gh9tDPbGRPa3aGHLdk3hFtviq-uJJCII"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script>
 <meta property="og:title" content="{html.escape(seo_title)}"><meta property="og:description" content="{html.escape(meta_desc)}">
-<meta property="og:image" content="{BASE}{og_image}">
+<meta property="og:site_name" content="HealthyBiteHub"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="{BASE}{og_image}"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}"><meta property="og:image:alt" content="{html.escape(seo_title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(seo_title)}"><meta name="twitter:description" content="{html.escape(meta_desc)}"><meta name="twitter:image" content="{BASE}{og_image}">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:type" content="{og_type}"><meta property="og:url" content="{BASE}{path}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=8"><script src="/assets/js/site.js?v=8" defer></script>{extra_head}</head>
+<link rel="stylesheet" href="/assets/css/style.css?v=9"><script src="/assets/js/site.js?v=9" defer></script>{extra_head}</head>
 <body>{header()}<main>{body}</main>{FOOTER}</body></html>"""
     out = os.path.join(SITE, path.strip("/"), "index.html") if path != "/" else os.path.join(SITE, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(full)
 
+def _build_related():
+    # 4 related recipes per page: same category / shared main ingredient / same base,
+    # newer first, but penalise pages already linked a lot so internal links spread
+    # across the whole site instead of piling onto the newest chicken bowl.
+    inbound = {}
+    out = {}
+    for r in RECIPES:
+        def score(i, x):
+            sc = i / 100.0
+            if x["cat"] == r["cat"]: sc += 3
+            shared = {"chicken", "salmon", "beef", "cottage", "egg", "eggs"} & set(r["main"].lower().split()) & set(x["main"].lower().split())
+            if shared: sc += 2
+            if x["base"].split()[-1] == r["base"].split()[-1]: sc += 1
+            return sc - 1.2 * inbound.get(x["slug"], 0)
+        rel = [x for _, x in sorted(((score(i, x), x) for i, x in enumerate(RECIPES) if x["slug"] != r["slug"]),
+                                     key=lambda t: t[0], reverse=True)][:4]
+        out[r["slug"]] = rel
+        for x in rel: inbound[x["slug"]] = inbound.get(x["slug"], 0) + 1
+    return out
+RELATED = _build_related()
+
 def recipe_body(r):
     url = f"{BASE}/recipes/{r['slug']}/"
     schema = {"@context":"https://schema.org","@type":"Recipe","name":r["title"],
-      "image":[f"{BASE}/assets/images/{r['img']}"],"description":r["desc"],
-      "datePublished":pub_date(r),"dateModified":date.today().isoformat(),"prepTime":f"PT{r['prep']}M","cookTime":f"PT{r['cook']}M","totalTime":f"PT{total(r)}M",
+      "image":[f"{BASE}/assets/images/hero-{r['slug']}.jpg", f"{BASE}/assets/images/{r['img']}"],
+      "description":r["desc"],"url":url,"mainEntityOfPage":url,"inLanguage":"en",
+      "author":ORG,"publisher":ORG,
+      "keywords":f"high protein recipe, {r['main']}, {r['base']}, {r['protein']}g protein, {total(r)} minute recipe, gym food, muscle gain",
+      "datePublished":pub_date(r),"dateModified":mod_date(r),"prepTime":f"PT{r['prep']}M","cookTime":f"PT{r['cook']}M","totalTime":f"PT{total(r)}M",
       "recipeYield":f"{r['servings']} serving(s)","recipeCategory":r["cat"],
       "recipeIngredient":r["ingredients"],
       "recipeInstructions":[{"@type":"HowToStep","text":s} for s in r["steps"]],
@@ -565,14 +629,20 @@ def recipe_body(r):
     ing = "".join(f"<li>{html.escape(i)}</li>" for i in r["ingredients"])
     steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
     pimg = {"Glass Meal Prep Containers":"meal-prep-containers","Non-Stick Frying Pan":"non-stick-pan","Large Non-Stick Pan":"non-stick-pan","Digital Kitchen Scale":"kitchen-scale","Cast Iron Skillet":"cast-iron-skillet","Baking Sheet Tray":"baking-sheet","Fish Spatula":"fish-spatula","Rice Cooker":"rice-cooker","Egg Cooker":"egg-cooker","Meal Prep Bowls":"meal-prep-bowls","Blender for Shakes":"blender","Personal Blender":"blender","Whey Protein Powder":"whey-protein","Glass Straws Set":"glass-straws","Air Fryer":"air-fryer","Tofu Press":"tofu-press"}
-    prods = "".join(f"""<div class="product"><img src="/assets/products/{pimg[n]}.webp" width="600" height="400" alt="{html.escape(n)}" loading="lazy"><h4>{html.escape(n)}</h4><p>{html.escape(PROD_DESC.get(n, "A tool this recipe genuinely uses."))}</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
-    related = [x for x in RECIPES if x["slug"] != r["slug"] and x["cat"] == r["cat"]] or [x for x in RECIPES if x["slug"] != r["slug"]]
-    rel = "".join(f'<a class="rel-card" href="/recipes/{x["slug"]}/"><img src="/assets/images/thumb-{x["slug"]}.jpg" width="480" height="270" alt="{html.escape(x["title"])}" loading="lazy"><div><span class="tag">{meta_tag(x)}</span><span class="rel-title">{html.escape(x["title"])}</span></div></a>' for x in related[:3])
+    prods = "".join(f"""<div class="product"><img src="/assets/products/{pimg[n]}.webp" width="600" height="400" alt="{html.escape(n)} for this high protein recipe" loading="lazy" decoding="async"><h3>{html.escape(n)}</h3><p>{html.escape(PROD_DESC.get(n, "A tool this recipe genuinely uses."))}</p><a class="btn small" href="{amz(q)}" rel="nofollow sponsored noopener" target="_blank">Check on Amazon</a></div>""" for n,q in r["products"])
+    related = RELATED[r["slug"]]
+    rel = "".join(f'<a class="rel-card" href="/recipes/{x["slug"]}/"><img src="/assets/images/thumb-{x["slug"]}.jpg" width="480" height="270" alt="{html.escape(x["title"])} - {x["protein"]}g protein" loading="lazy" decoding="async"><div><span class="tag">{meta_tag(x)}</span><span class="rel-title">{html.escape(x["title"])}</span></div></a>' for x in related)
+    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q,
+                                  "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+                                 for q, a in recipe_faqs(r)]}
+    crumb_schema = breadcrumb_schema([("Home", "/"), ("Recipes", "/recipes/"), (r["title"].split(" - ")[0], f"/recipes/{r['slug']}/")])
     body = f"""<article class="wrap"><div class="layout"><div class="article-col">
-<p class="crumb"><a href="/recipes/">Recipes</a> / {html.escape(r['cat'])}</p>
+<p class="crumb"><a href="/">Home</a> / <a href="/recipes/">Recipes</a> / {html.escape(r['cat'])}</p>
 <h1>{html.escape(r['title'])}</h1>
+<p class="article-lede">{html.escape(r['desc'])}</p>
 <p class="disclosure">This post may contain affiliate links. As an Amazon Associate, HealthyBiteHub earns from qualifying purchases — at no extra cost to you.</p>
-<img class="hero-img" width="1200" height="675" src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['title'])} - high protein recipe by HealthyBiteHub">
+<img class="hero-img" width="1200" height="675" fetchpriority="high" decoding="async" src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['hero'].capitalize())} - {html.escape(r['title'])}">
 <div class="facts"><div><strong>{r['prep']} min</strong><span>Prep</span></div><div><strong>{r['cook']} min</strong><span>Cook</span></div><div><strong>{total(r)} min</strong><span>Total</span></div><div><strong>{r['servings']}</strong><span>Servings</span></div><div><strong>{r['protein']}g</strong><span>Protein</span></div><div><strong>{r['cal']}</strong><span>Calories</span></div></div>
 <p><a class="btn" href="https://www.pinterest.com/pin/create/button/?url={url}&media={BASE}/assets/images/{r['img']}&description={html.escape(r['desc'])}" target="_blank" rel="noopener">📌 Save on Pinterest</a></p>
 {article_features(r)}
@@ -593,11 +663,11 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 25 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
-<h2>More recipes like this</h2><div class="related">{rel}</div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>A full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<h2>More high-protein recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
-<script type="application/ld+json">{json.dumps(schema)}</script>
+{ld_json(schema)}{ld_json(faq_schema)}{ld_json(crumb_schema)}
 </article>"""
     return body
 
@@ -693,12 +763,12 @@ def main():
         fg = region.resize((fw, 675), PILImage.LANCZOS)
         out = bg.copy()
         out.paste(fg, ((1200 - fw) // 2, 0))
-        out.save(dst, quality=80)
+        out.save(dst, quality=78)
     for r in RECIPES:
         hero_crop(os.path.join(IMG_SRC, HERO_SRC[r["slug"]]), os.path.join(SITE, "assets/images", f"hero-{r['slug']}.jpg"), r["slug"])
     for r in RECIPES:  # small list/related thumbnails (homepage weight)
         opt_jpg(os.path.join(SITE, "assets/images", f"hero-{r['slug']}.jpg"),
-                os.path.join(SITE, "assets/images", f"thumb-{r['slug']}.jpg"), 480, 75)
+                os.path.join(SITE, "assets/images", f"thumb-{r['slug']}.jpg"), 480, 72)
     for r in RECIPES: opt_jpg(os.path.join(IMG_SRC, r["img"]), os.path.join(SITE, "assets/images", r["img"]), 800)
     prod_src = os.path.join(ROOT, "product-img")
     os.makedirs(os.path.join(SITE, "assets/products"), exist_ok=True)
@@ -713,7 +783,7 @@ def main():
     if os.path.isdir(eb_src):
         for f in os.listdir(eb_src):
             if f.endswith(".jpg"):
-                opt_jpg(os.path.join(eb_src, f), os.path.join(SITE, "assets/ebooks", f), 720, 78)
+                opt_jpg(os.path.join(eb_src, f), os.path.join(SITE, "assets/ebooks", f), 640, 75)
     # css
     open(os.path.join(SITE, "assets/css/style.css"), "w").write(CSS)
     # js (calculator + pagination)
@@ -742,27 +812,37 @@ def main():
 <section class="wrap section" id="shop">
 <div class="section-head"><h2>The HealthyBiteHub Shop</h2><p>Free recipes are great. A full plan is faster. Ebooks, templates, trackers and printables — instant download, real protein numbers, nothing boring.</p></div>
 <div class="shop-grid">
-<div class="prod best"><img src="/assets/ebooks/bundle.jpg?v=2" width="720" height="405" loading="lazy" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">Best value</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p class="price-row"><span class="price">$29</span><span class="was">$55</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/30day.jpg?v=2" width="720" height="405" loading="lazy" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/prep.jpg?v=2" width="720" height="405" loading="lazy" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p class="price-row"><span class="price">$15</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/vol2.jpg?v=2" width="720" height="405" loading="lazy" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/7day.jpg?v=2" width="720" height="405" loading="lazy" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>All 9 recipes on this site plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/notion.jpg" width="720" height="405" loading="lazy" alt="Notion Meal Planner Template cover"><div><h3>Notion Meal Planner Template</h3><p>Plan your week in Notion: 11-recipe library, weekly meal plan, grocery list and macro log. CSV import + setup guide.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/sjcha" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/challenge.jpg" width="720" height="405" loading="lazy" alt="30-Day High-Protein Challenge cover"><div><h3>30-Day High-Protein Challenge</h3><p>30 days, 30 meals — never the same recipe twice in a row. 34 pages with grocery tips and a progress tracker.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cxuob" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/spreadsheet.jpg" width="720" height="405" loading="lazy" alt="Macro Tracker Spreadsheet cover"><div><h3>Macro Tracker Spreadsheet</h3><p>Daily log with auto sums, macro calculator, weekly planner and grocery list. Works in Google Sheets and Excel.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/nixnzv" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/planner.jpg" width="720" height="405" loading="lazy" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p class="price-row"><span class="price">$7</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
-<div class="prod"><img src="/assets/ebooks/cards.jpg" width="720" height="405" loading="lazy" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p class="price-row"><span class="price">$6</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod best"><img src="/assets/ebooks/bundle.jpg?v=2" width="640" height="360" loading="lazy" decoding="async" alt="The Complete HealthyBiteHub Bundle — all 4 ebooks"><div><span class="best-tag">Best value</span><h3>The Complete Bundle — All 4 Ebooks</h3><p>The 7-Day Plan, the 30-Day Plan, Recipe Pack Vol. 2 and the Meal Prep System. Everything, once.</p><p class="price-row"><span class="price">$29</span><span class="was">$55</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/30day.jpg?v=2" width="640" height="360" loading="lazy" decoding="async" alt="30-Day High-Protein Meal Plan for Gym Guys ebook cover"><div><h3>30-Day Meal Plan</h3><p>A whole month planned: 4 weekly plans, 9 recipes and a twist system so nothing gets boring. 115–133g protein a day.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lvaljn" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/prep.jpg?v=2" width="640" height="360" loading="lazy" decoding="async" alt="Meal Prep System ebook cover"><div><h3>Meal Prep System</h3><p>Cook once, eat all week: a 45-minute weekly prep, 9 prep cards, storage and freezer guides, troubleshooting.</p><p class="price-row"><span class="price">$15</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/ydinc" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/vol2.jpg?v=2" width="640" height="360" loading="lazy" decoding="async" alt="Recipe Pack Vol. 2 — 20 new high-protein recipes ebook cover"><div><h3>Recipe Pack Vol. 2</h3><p>20 new trending recipes — hot honey salmon, smash burger tacos, protein ramen — up to 64g protein per meal.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cuthre" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/7day.jpg?v=2" width="640" height="360" loading="lazy" decoding="async" alt="7-Day High-Protein Meal Plan ebook cover"><div><h3>7-Day Meal Plan</h3><p>9 core recipes plus a full 7-day plan (115–133g protein a day) and a weekly shopping list.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/notion.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Notion Meal Planner Template cover"><div><h3>Notion Meal Planner Template</h3><p>Plan your week in Notion: 11-recipe library, weekly meal plan, grocery list and macro log. CSV import + setup guide.</p><p class="price-row"><span class="price">$19</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/sjcha" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/challenge.jpg" width="640" height="360" loading="lazy" decoding="async" alt="30-Day High-Protein Challenge cover"><div><h3>30-Day High-Protein Challenge</h3><p>30 days, 30 meals — never the same recipe twice in a row. 34 pages with grocery tips and a progress tracker.</p><p class="price-row"><span class="price">$12</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/cxuob" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/spreadsheet.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Macro Tracker Spreadsheet cover"><div><h3>Macro Tracker Spreadsheet</h3><p>Daily log with auto sums, macro calculator, weekly planner and grocery list. Works in Google Sheets and Excel.</p><p class="price-row"><span class="price">$9</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/nixnzv" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/planner.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Printable Meal Prep Planner Pack cover"><div><h3>Meal Prep Planner Pack</h3><p>17 printable pages: weekly meal prep planner, daily macro log, grocery list and habit tracker. Print and fill in.</p><p class="price-row"><span class="price">$7</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/lzbcmux" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
+<div class="prod"><img src="/assets/ebooks/cards.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Printable High-Protein Recipe Cards cover"><div><h3>High-Protein Recipe Cards</h3><p>20 printable cards: 11 recipes with full ingredients and macros, plus plan cards, grocery cards and a cheat sheet.</p><p class="price-row"><span class="price">$6</span></p><div class="buy"><a class="btn" href="https://healthybitehub.gumroad.com/l/pwstji" target="_blank" rel="noopener">Get it on Gumroad</a></div></div></div>
 </div></section>"""
-    page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home)
+    home_schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": "HealthyBiteHub", "url": BASE + "/",
+         "description": "High protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys."},
+        dict(ORG, sameAs=["https://www.pinterest.com/HealthyBiteHub______9468/",
+                          "https://www.instagram.com/healthybitehub.recipes/",
+                          "https://medium.com/@healthybitehubrecipes",
+                          "https://healthybitehub.gumroad.com/"])]}
+    page("/", "High Protein Recipes, Protein Bowls & Easy Gym Meals", "HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute meals for gym guys, with meal prep and post-workout recipes.", home, extra_head=ld_json(home_schema))
     # recipes index
     idx = f"""<section class="recipes-section"><div class="wrap">
 <div class="section-head"><h1>All Recipes</h1><p>Every recipe below has its own Pinterest pin, and every pin links back here. Filter by time or goal.</p></div>
 <div class="layout"><div class="list-col">{chips_html()}<div class="recipe-list" data-per-page="4">{rows}</div><div class="pagination"></div></div>{sidebar()}</div></div></section>"""
-    page("/recipes/", "All High Protein Recipes", "Browse all HealthyBiteHub high protein recipes: 15, 30 and 45 minute bowls, breakfasts, post-workout meals and meal prep.", idx)
+    list_schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "All High Protein Recipes",
+                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": r["title"],
+                                        "url": f"{BASE}/recipes/{r['slug']}/"} for i, r in enumerate(reversed(RECIPES))]}
+    page("/recipes/", "All High Protein Recipes", f"Browse all {len(RECIPES)} HealthyBiteHub high protein recipes: 15, 30 and 45 minute bowls, breakfasts, post-workout meals and meal prep for muscle gain.", idx, extra_head=ld_json(list_schema))
     # recipe pages
     for r in RECIPES:
         page(f"/recipes/{r['slug']}/", r["title"], r["desc"], recipe_body(r),
-             og_image=f"/assets/images/hero-{r['slug']}.jpg", og_type="article")
+             og_image=f"/assets/images/hero-{r['slug']}.jpg", og_type="article", og_w=1200, og_h=675)
     # info pages
     page("/about/", "About HealthyBiteHub", "About HealthyBiteHub: high protein recipes, protein bowls and easy 15, 30 and 45 minute gym meals with honest protein numbers for muscle gain.",
       """<section class="wrap prose"><img src="/assets/images/logo.jpg" width="400" height="400" class="about-logo" alt="HealthyBiteHub logo"><h1>About HealthyBiteHub</h1><p>HealthyBiteHub exists for one simple reason: gym guys kept asking what to eat. Training is the easy part to plan. The food is where most people fall off — boring chicken and rice, or meals so complicated they happen once and never again.</p><p>So we publish the middle ground: high protein recipes that take 15, 30 or 45 minutes, use normal supermarket ingredients, and come with honest nutrition numbers, the tools that actually help, and the tips that make them work on a tired weekday. Every recipe lives here as a full article, and every Pinterest pin we publish links to its own recipe page, so what you save is always what you can cook.</p><p>Some links on this site are affiliate links to Amazon, which is how the site pays for itself. It never changes the price you pay, and we only recommend tools a recipe genuinely uses.</p></section>""")
@@ -778,10 +858,10 @@ def main():
       """<section class="wrap prose"><h1>Affiliate Disclosure</h1><p>HealthyBiteHub is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p><p><strong>As an Amazon Associate, HealthyBiteHub earns from qualifying purchases.</strong> When you buy through an affiliate link on this site, we may earn a small commission at no additional cost to you. This is the main way the site is funded.</p><p>We only recommend products that a recipe genuinely uses or that we believe will help you cook it better. Prices and availability shown on Amazon are subject to change and are accurate as of the date and time indicated on Amazon's own pages.</p></section>""")
     # 404, robots, sitemap, netlify
     open(os.path.join(SITE, "404.html"), "w").write(page404())
-    today = date.today().isoformat()
-    urls = [(u, today) for u in ["/", "/recipes/"]] + \
-           [(u, "2026-12-08") for u in ["/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/", "/affiliate-disclosure/"]] + \
-           [(f"/recipes/{r['slug']}/", pub_date(r)) for r in RECIPES]
+    newest = max(pub_date(r) for r in RECIPES)
+    urls = [(u, max(newest, SITE_UPDATED)) for u in ["/", "/recipes/"]] + \
+           [(u, SITE_UPDATED) for u in ["/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/", "/affiliate-disclosure/"]] + \
+           [(f"/recipes/{r['slug']}/", mod_date(r)) for r in RECIPES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "\n</urlset>"
     open(os.path.join(SITE, "sitemap.xml"), "w").write(sm)
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
@@ -794,7 +874,8 @@ def main():
         print(r["slug"], len(txt.split()))
 
 def page404():
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=8"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all recipes</a>.</p></section></main>{FOOTER}</body></html>"""
+    newest = "".join(f'<li><a href="/recipes/{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in reversed(RECIPES[-3:]))
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><meta name="robots" content="noindex, follow"><link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg"><script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=9"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all high protein recipes</a>, or try one of the newest:</p><ul>{newest}</ul></section></main>{FOOTER}</body></html>"""
 
 CSS = """:root{--cream:#f7f2e3;--cream-soft:#fbf7ec;--deep:#1f4224;--green:#2f5d33;--terra:#c85a1e;--terra-dark:#a94a15;--ink:#2c332a;--muted:#5f6a5c;--line:#e6dec8;--tint:#e9efdf;--card:#fffdf7}
 *{box-sizing:border-box}body{margin:0;font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
@@ -855,9 +936,9 @@ nav a:hover{color:var(--terra)}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;grid-auto-rows:1fr}
 .product{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
 .product img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}
-.product p{flex:1}
+.product h3{margin:0 0 6px;font-size:1.05rem}.product p{flex:1}
 .product .btn{margin-top:auto;align-self:flex-start}
-.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.related{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .rel-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
 .rel-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .rel-card div{padding:12px 14px 14px}
@@ -866,14 +947,14 @@ nav a:hover{color:var(--terra)}
 .prose{max-width:760px;padding-bottom:50px}.about-logo{width:130px;height:130px;border-radius:50%;object-fit:cover;margin-top:24px}
 .site-footer{background:var(--deep);color:#e9f0e4;margin-top:20px}.foot{padding:30px 20px;text-align:center}
 .site-footer a{color:#ffd9a8}.footer-logo{width:70px;height:70px;border-radius:50%;object-fit:cover}.fine{font-size:13px;opacity:.85}
-.crumb{font-size:13px}
+.crumb{font-size:13px}.article-lede{font-size:1.08rem;color:var(--muted);margin:10px 0 18px}
 /* --- clean redesign: two-column layout with right sidebar (demo spec) --- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start;position:relative}
 .article-col{min-width:0;padding-bottom:50px}
 .list-col{min-width:0}
 .sidebar{position:sticky;top:88px;display:flex;flex-direction:column;gap:22px;padding:8px 0 40px}
 .side-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.side-box h3{margin-top:0;font-size:1.3rem}
+.side-box h2{margin-top:0;font-size:1.3rem}
 .side-box label{display:block;font-size:.88rem;font-weight:700;color:var(--deep);margin:14px 0 6px}
 .side-box input,.side-box select{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--cream-soft);font-family:inherit}
 .calc-result{background:var(--tint);border-radius:12px;padding:16px 18px;font-size:1rem;margin-top:16px}
@@ -893,9 +974,9 @@ nav a:hover{color:var(--terra)}
 .list-row .list-thumb img{width:240px;height:180px;object-fit:cover;object-position:50% 68%;border-radius:12px;display:block}
 .list-row>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .cat-pill{background:var(--deep);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:3px;margin-bottom:14px}
-.list-row h3{margin:0;font-size:1.62rem;line-height:1.3;font-weight:500;color:var(--ink)}
-.list-row h3 a{color:var(--ink);text-decoration:none}
-.list-row h3 a:hover{text-decoration:underline}
+.list-row h2{margin:0;font-size:1.62rem;line-height:1.3;font-weight:500;color:var(--ink)}
+.list-row h2 a{color:var(--ink);text-decoration:none}
+.list-row h2 a:hover{text-decoration:underline}
 .byline{font-size:.88rem;color:var(--muted);margin-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line);width:100%}
 .byline b{color:var(--ink)}
 .list-row p.desc{font-size:.98rem;line-height:1.65;color:var(--muted);margin:16px 0 20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
