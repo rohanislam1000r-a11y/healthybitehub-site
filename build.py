@@ -234,6 +234,15 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
       ingredients=["190g chicken breast","1 cup cooked jasmine rice","1/2 cup black beans, drained and rinsed","1/4 cup sweet corn","1/2 avocado, sliced","1/2 cup cherry tomatoes, halved","1 cup shredded romaine lettuce","2 tbsp Greek yogurt","1 tsp lime juice, plus lime zest","1 tbsp chopped fresh coriander","1 chipotle pepper in adobo, finely chopped, plus 1 tsp adobo sauce","1 tsp olive oil","1/2 tsp smoked paprika","1/2 tsp cumin","1/2 tsp garlic powder","Salt and black pepper"],
       steps=["Marinate the chicken first: rub it with the chopped chipotle, adobo sauce, paprika, cumin, garlic powder, salt and pepper. Even 10 minutes while you prep everything else gives the chicken that smoky, deep-red chipotle flavour instead of plain grilled chicken with sauce on top.","Heat the olive oil in a pan over medium-high heat and cook the chicken for 5 to 6 minutes per side until charred at the edges and cooked through. Rest it for 3 minutes before slicing - cutting too early spills the juices onto the board instead of keeping them in the meat.","While the chicken rests, stir the lime juice, lime zest and coriander through the warm rice. Warm the black beans and corn in the same pan for 2 minutes, scraping up the chipotle bits left behind - that pan residue is free flavour.","Stir the Greek yogurt with a pinch of salt and a squeeze of lime to make the drizzle. It gives you the cool, creamy finish a burrito bowl needs, with real protein instead of sour cream.","Build the bowl: cilantro-lime rice first, then the sliced chicken, black beans, corn, avocado, tomatoes and lettuce in sections. Finish with the yogurt drizzle and extra coriander, then mix it all together so every bite gets smoky, fresh and creamy at once."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
+ dict(slug="cottage-cheese-pancakes-high-protein", title="Cottage Cheese Pancakes - 42g Protein, 15 Minutes",
+      cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-cottage-cheese-pancakes.jpg",
+      prep=5, cook=10, servings=1, protein=42, cal=520, carbs=48, fat=16,
+      desc="Cottage cheese pancakes blended with eggs and oats, topped with blueberries, banana slices and honey - 42g protein in 15 minutes. Fluffy like weekend pancakes, built like a gym breakfast.",
+      hero="a stack of golden cottage cheese pancakes topped with blueberries, banana slices and a honey drizzle",
+      main="cottage cheese and eggs", base="rolled oats",
+      ingredients=["200g cottage cheese","2 eggs","50g rolled oats","1/2 banana, plus extra slices to serve","1/2 tsp baking powder","1/2 tsp vanilla extract","1/2 tsp cinnamon","1 tsp honey, plus extra to serve","1/2 cup blueberries","1 tsp butter or coconut oil for the pan","A pinch of salt"],
+      steps=["Blend the cottage cheese, eggs, oats, half banana, baking powder, vanilla, cinnamon, honey and salt until the batter is smooth and pourable. Blending is the whole trick - it turns cottage cheese into a silky batter, so the pancakes taste like pancakes, not like cheese.","Rest the batter for 3 minutes while the pan heats. The oats drink up moisture in that short rest, which makes the pancakes thicker and stops them spreading into thin crepes.","Heat a non-stick pan over medium-low heat and melt a little butter. Pour in small ladles of batter - about 3 pancakes - and cook for 2 to 3 minutes until bubbles appear on the surface and the edges look set.","Flip once and cook for 1 to 2 more minutes until golden on both sides. Keep the heat gentle: cottage cheese batter browns faster than regular batter, and low heat keeps the middle fluffy instead of burnt outside and raw inside.","Stack the pancakes, top with blueberries and banana slices, and finish with a thin honey drizzle. Eat them hot - 42g of protein has never tasted this much like a weekend."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -397,6 +406,7 @@ HERO_SRC = {
  "korean-ground-beef-rice-bowl": "korean-photo-day10-framed.jpg",
  "sesame-chicken-rice-bowl": "sesame-photo-day10-framed.jpg",
  "chipotle-chicken-rice-bowl": "chipotle-photo-day11-framed.jpg",
+ "cottage-cheese-pancakes-high-protein": "pancakes-photo-day11-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -422,7 +432,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13", "chipotle-chicken-rice-bowl": "2026-12-14",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13", "chipotle-chicken-rice-bowl": "2026-12-14", "cottage-cheese-pancakes-high-protein": "2026-12-14",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
@@ -583,7 +593,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 24 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 25 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
