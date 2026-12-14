@@ -225,6 +225,15 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
       ingredients=["170g chicken breast, cut into bite-size pieces","1 cup cooked jasmine rice","1 cup broccoli florets","1/2 cup shredded carrots","2 tbsp cornstarch","2 tbsp low-sodium soy sauce","1 tbsp honey","1 tsp rice vinegar","1 tsp sesame oil","1 clove garlic, grated","1 tsp cornstarch mixed with 1 tbsp cold water","1 tbsp olive oil","1 tbsp sesame seeds","2 spring onions, chopped","Salt and black pepper"],
       steps=["Toss the chicken pieces with the cornstarch, salt and pepper until every piece is lightly coated. This thin coating is the trick - it fries up crisp and gives the glaze something to cling to, so the sauce stays on the chicken instead of pooling in the bowl.","Heat the olive oil in a pan over medium-high heat and cook the chicken in one layer for 4 to 5 minutes, turning once, until golden and crisp at the edges. Do not crowd the pan or the coating goes soft.","While the chicken cooks, whisk the glaze: soy sauce, honey, rice vinegar, sesame oil and garlic. Steam or pan-char the broccoli for 3 to 4 minutes until bright green.","Pour the glaze over the chicken and let it bubble for 30 seconds. Stir in the cornstarch slurry and cook for 1 more minute, tossing constantly, until the sauce turns thick, glossy and sticky.","Serve over warm jasmine rice with the broccoli and shredded carrots. Shower the sesame seeds over the chicken while the glaze is still wet so they stick, finish with spring onions, and eat it hot - sesame chicken waits for nobody."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
+ dict(slug="chipotle-chicken-rice-bowl", title="Chipotle Chicken Rice Bowl - 52g Protein, 30 Minutes",
+      cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-chipotle-chicken-bowl.jpg",
+      prep=10, cook=20, servings=1, protein=52, cal=640, carbs=58, fat=20,
+      desc="Chipotle chicken rice bowl with smoky chipotle chicken, cilantro-lime rice, black beans, sweet corn, avocado, cherry tomatoes and a Greek yogurt drizzle - 52g protein in 30 minutes. Takeaway burrito-bowl energy, made at home for the gym.",
+      hero="sliced chipotle chicken over cilantro-lime rice with black beans, sweet corn, avocado slices, cherry tomatoes, shredded lettuce and a Greek yogurt drizzle",
+      main="chicken breast", base="cilantro-lime rice",
+      ingredients=["190g chicken breast","1 cup cooked jasmine rice","1/2 cup black beans, drained and rinsed","1/4 cup sweet corn","1/2 avocado, sliced","1/2 cup cherry tomatoes, halved","1 cup shredded romaine lettuce","2 tbsp Greek yogurt","1 tsp lime juice, plus lime zest","1 tbsp chopped fresh coriander","1 chipotle pepper in adobo, finely chopped, plus 1 tsp adobo sauce","1 tsp olive oil","1/2 tsp smoked paprika","1/2 tsp cumin","1/2 tsp garlic powder","Salt and black pepper"],
+      steps=["Marinate the chicken first: rub it with the chopped chipotle, adobo sauce, paprika, cumin, garlic powder, salt and pepper. Even 10 minutes while you prep everything else gives the chicken that smoky, deep-red chipotle flavour instead of plain grilled chicken with sauce on top.","Heat the olive oil in a pan over medium-high heat and cook the chicken for 5 to 6 minutes per side until charred at the edges and cooked through. Rest it for 3 minutes before slicing - cutting too early spills the juices onto the board instead of keeping them in the meat.","While the chicken rests, stir the lime juice, lime zest and coriander through the warm rice. Warm the black beans and corn in the same pan for 2 minutes, scraping up the chipotle bits left behind - that pan residue is free flavour.","Stir the Greek yogurt with a pinch of salt and a squeeze of lime to make the drizzle. It gives you the cool, creamy finish a burrito bowl needs, with real protein instead of sour cream.","Build the bowl: cilantro-lime rice first, then the sliced chicken, black beans, corn, avocado, tomatoes and lettuce in sections. Finish with the yogurt drizzle and extra coriander, then mix it all together so every bite gets smoky, fresh and creamy at once."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -387,6 +396,7 @@ HERO_SRC = {
  "high-protein-breakfast-burrito": "breakfast-burrito-photo-framed.jpg",
  "korean-ground-beef-rice-bowl": "korean-photo-day10-framed.jpg",
  "sesame-chicken-rice-bowl": "sesame-photo-day10-framed.jpg",
+ "chipotle-chicken-rice-bowl": "chipotle-photo-day11-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -412,7 +422,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13", "chipotle-chicken-rice-bowl": "2026-12-14",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 
@@ -573,7 +583,7 @@ def recipe_body(r):
 <h2 id="nutrition">Nutrition summary</h2>
 <p>Per serving: approximately {r['cal']} calories, {r['protein']}g protein, {r['carbs']}g carbohydrates and {r['fat']}g fat. These are honest estimates based on the ingredients listed, and your exact numbers will move a little with brands and portion sizes. For muscle gain, this bowl works best as a main meal alongside two other protein-rich meals in the day. For fat loss, keep the protein and sauce exactly as written and serve a slightly smaller portion of the base — you stay full, which is what actually decides whether a plan survives the week.</p>
 {article_end(r)}
-<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 23 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
+<div class="ebook"><h2>Want the whole week planned for you?</h2><p>All 24 HealthyBiteHub recipes plus a full 7-day meal plan — breakfast, lunch and dinner, with the protein counted for every day (115–133g daily) and a weekly shopping list. No more standing at the fridge wondering what to eat.</p><p><span class="price">$9</span> one-time · instant PDF download</p><a class="btn" href="https://healthybitehub.gumroad.com/l/zqanks" target="_blank" rel="noopener">Get the 7-Day Meal Plan Ebook</a><p style="margin-top:14px">Want everything? <a href="https://healthybitehub.gumroad.com/l/gzoez" target="_blank" rel="noopener" style="color:#ffb37a;font-weight:700">Get all 4 ebooks in the Complete Bundle — $29 (save $26)</a></p></div>
 <h2>More recipes like this</h2><div class="related">{rel}</div>
 </div>{sidebar(r)}
 </div>
