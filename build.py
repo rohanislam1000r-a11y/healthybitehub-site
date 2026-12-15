@@ -243,6 +243,15 @@ dict(slug="high-protein-breakfast-burrito", title="High-Protein Breakfast Burrit
       ingredients=["200g cottage cheese","2 eggs","50g rolled oats","1/2 banana, plus extra slices to serve","1/2 tsp baking powder","1/2 tsp vanilla extract","1/2 tsp cinnamon","1 tsp honey, plus extra to serve","1/2 cup blueberries","1 tsp butter or coconut oil for the pan","A pinch of salt"],
       steps=["Blend the cottage cheese, eggs, oats, half banana, baking powder, vanilla, cinnamon, honey and salt until the batter is smooth and pourable. Blending is the whole trick - it turns cottage cheese into a silky batter, so the pancakes taste like pancakes, not like cheese.","Rest the batter for 3 minutes while the pan heats. The oats drink up moisture in that short rest, which makes the pancakes thicker and stops them spreading into thin crepes.","Heat a non-stick pan over medium-low heat and melt a little butter. Pour in small ladles of batter - about 3 pancakes - and cook for 2 to 3 minutes until bubbles appear on the surface and the edges look set.","Flip once and cook for 1 to 2 more minutes until golden on both sides. Keep the heat gentle: cottage cheese batter browns faster than regular batter, and low heat keeps the middle fluffy instead of burnt outside and raw inside.","Stack the pancakes, top with blueberries and banana slices, and finish with a thin honey drizzle. Eat them hot - 42g of protein has never tasted this much like a weekend."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+ dict(slug="chicken-gyros-bowl-high-protein", title="Chicken Gyros Bowl - 56g Protein, 30 Minutes",
+      cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-chicken-gyros-bowl.jpg",
+      prep=10, cook=20, servings=1, protein=56, cal=650, carbs=54, fat=20,
+      desc="Chicken gyros bowl with lemon-oregano chicken, rice, cucumber, tomato, feta and tzatziki — 56g protein in 30 minutes, takeaway flavour.",
+      hero="sliced lemon-oregano grilled chicken over rice with cucumber, cherry tomatoes, red onion, romaine, crumbled feta and a tzatziki drizzle",
+      main="chicken breast", base="rice",
+      ingredients=["150g chicken breast","1 cup cooked jasmine rice","100g Greek yogurt, divided","1/2 cucumber, half sliced and half grated for the tzatziki","1/2 cup cherry tomatoes, halved","1/4 red onion, thinly sliced","1 cup shredded romaine lettuce","25g feta cheese, crumbled","1 tbsp lemon juice, plus lemon wedges to serve","2 cloves garlic, minced","1 tsp dried oregano","1/2 tsp smoked paprika","1 tbsp chopped fresh parsley","1 tsp olive oil","Salt and black pepper"],
+      steps=["Marinate the chicken first: stir half the Greek yogurt with the lemon juice, half the garlic, oregano, paprika, salt and pepper, and coat the chicken well. Even 10 minutes in this marinade is what gives gyros chicken its tangy, herby flavour instead of plain grilled chicken.","While the chicken marinates, make the tzatziki: squeeze the grated cucumber dry in a clean cloth, then stir it into the remaining yogurt with the rest of the garlic, a pinch of salt and a squeeze of lemon. Squeezing the cucumber is not optional - skip it and the sauce turns watery in minutes.","Heat the olive oil in a pan over medium-high heat, shake the excess marinade off the chicken and cook for 5 to 6 minutes per side until charred at the edges and cooked through. Rest it for 3 minutes, then slice it thick, gyros-shop style.","Warm the rice and season it with salt and a little lemon juice. Gyros bowls live or die on contrast, so keep the cucumber, tomatoes, onion and lettuce cold and crisp while the chicken and rice are hot.","Build the bowl: rice first, then the sliced chicken, cucumber, tomatoes, red onion and romaine in sections. Crumble the feta over the top, spoon the tzatziki generously over the chicken, scatter parsley and serve with lemon wedges."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -407,6 +416,7 @@ HERO_SRC = {
  "sesame-chicken-rice-bowl": "sesame-photo-day10-framed.jpg",
  "chipotle-chicken-rice-bowl": "chipotle-photo-day11-framed.jpg",
  "cottage-cheese-pancakes-high-protein": "pancakes-photo-day11-framed.jpg",
+ "chicken-gyros-bowl-high-protein": "gyros-photo-day12-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -432,7 +442,7 @@ PUBLISHED = {
  "marry-me-chicken-with-white-beans": "2026-12-07",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-08",
  "smash-burger-tacos-high-protein": "2026-12-08", "hot-honey-salmon-rice-bowl": "2026-12-09",
- "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13", "chipotle-chicken-rice-bowl": "2026-12-14", "cottage-cheese-pancakes-high-protein": "2026-12-14",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-09", "greek-yogurt-butter-chicken": "2026-12-10", "high-protein-chicken-ramen": "2026-12-10", "high-protein-taco-salad-bowl": "2026-12-11", "miso-salmon-rice-bowl": "2026-12-11", "teriyaki-chicken-rice-bowl": "2026-12-12", "high-protein-breakfast-burrito": "2026-12-12", "korean-ground-beef-rice-bowl": "2026-12-13", "sesame-chicken-rice-bowl": "2026-12-13", "chipotle-chicken-rice-bowl": "2026-12-14", "cottage-cheese-pancakes-high-protein": "2026-12-14", "chicken-gyros-bowl-high-protein": "2026-12-15",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -488,7 +498,7 @@ def recipe_faqs(r):
         (f"How long does it take to make {dish}?",
          f"{total(r)} minutes in total &mdash; {r['prep']} minutes of prep and {r['cook']} minutes of cooking. If your {r['base']} is already cooked from a previous meal prep session, you are even closer to the plate."),
         (f"Can I meal prep {dish} ahead of time?",
-         "Yes. Cook the components, cool them quickly and store them in separate containers in the fridge. Most of these bowls keep well for three to four days, and avocado and leafy greens are best added fresh on the day you eat."),
+         "Yes. Cook the components, cool them quickly and store them in separate containers in the fridge. Most of these bowls keep well for three to four days, and fresh toppings and leafy greens are best added fresh on the day you eat."),
         (f"How can I add even more protein to {dish}?",
          "Add one simple extra rather than redesigning the recipe: an extra egg, 100 grams of Greek yogurt on the side, or a slightly larger portion of the main protein will usually add 10 to 20 grams of protein without changing the method at all."),
         (f"What if I do not have one of the ingredients for {dish}?",
@@ -638,6 +648,10 @@ UNIQUE_CONTENT = {
   why="Crispy salmon skin, caramelised sweet potato and lemony kale \u2014 this bowl is built on contrast, not just macros. The salmon and pumpkin seeds bring the protein to 46g and the healthy fats that keep you full, the sweet potato gives you the carbs to train on, and massaging the kale with oil and lemon turns a tough leaf into something you actually want to eat. Thirty minutes, mostly hands-off while the potato roasts.",
   tips="Start the salmon skin-side down in a cold pan and press it gently for 10 seconds \u2014 the skin renders slowly and crisps without curling. Do not crowd the sweet potato on the tray or it steams instead of roasting. Massage the kale for a full 30 seconds; it should turn dark and soft. Rest the salmon skin-side up so the crisp skin stays crisp.",
   storage="This one is best fresh, while the skin is crisp. For meal prep, store salmon and sweet potato together for up to 2 days and keep the kale and pumpkin seeds separate. Reheat the sweet potato in a hot oven or air fryer to bring the edges back, and warm the salmon gently at low heat \u2014 the skin will not fully re-crisp, but the fish stays moist. Do not freeze the assembled bowl; kale and cooked salmon both lose their texture."),
+ "chicken-gyros-bowl-high-protein": dict(
+  why="Chicken gyros is the takeaway order everyone already loves - lemony, herby chicken, cool tzatziki, salty feta - and this bowl keeps all of that while quietly hitting 56g protein in 30 minutes. The Greek yogurt does double duty: half tenderises the chicken in the marinade, half becomes the tzatziki, so there is no heavy sauce and no wasted tub in the fridge. Hot chicken and rice against cold cucumber, tomato and romaine is the contrast that makes it taste like the real thing.",
+  tips="Shake the excess marinade off before the chicken hits the pan, or the yogurt steams instead of charring. Squeeze the grated cucumber properly dry for thick tzatziki. Slice the red onion as thin as you can and, if raw onion bites too hard, soak the slices in cold water for 5 minutes - the crunch stays, the harshness goes.",
+  storage="Meal prep the chicken and rice together for up to 3 days and keep the tzatziki, feta and salad vegetables in a separate box. Reheat the chicken and rice until steaming, then add the cold toppings fresh - warm tzatziki and wilted romaine ruin the contrast. Do not freeze the tzatziki or the salad; the cooked chicken and rice freeze fine for up to 2 months."),
 }
 
 
