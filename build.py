@@ -474,7 +474,15 @@ PUBLISHED = {
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
-def mod_date(r): return max(pub_date(r), SITE_UPDATED)
+# per-page real content updates after SITE_UPDATED (unique-text batches, title fixes):
+# add slug -> date when that page really changes, so lastmod/dateModified stay honest
+PAGE_UPDATED = {
+ "45-minute-meal-prep-for-muscle-gain": "2026-12-17", "15-minute-egg-breakfast": "2026-12-17",
+ "post-workout-protein-meal": "2026-12-17", "protein-smoothie-and-snacks": "2026-12-17",
+ "chicken-bowl-variation-sweet-potato-avocado": "2026-12-17",
+ "marry-me-chicken-with-white-beans": "2026-12-17",
+}
+def mod_date(r): return max(pub_date(r), SITE_UPDATED, PAGE_UPDATED.get(r["slug"], ""))
 
 # one real, distinct description per Amazon tool (no generic repeated sentence)
 PROD_DESC = {
@@ -579,7 +587,7 @@ SHORT_TITLES = {
  "30 Minute Vegetarian Protein Bowl for Muscle Gain": "Vegetarian Protein Bowl - 38g Protein, 30 Minutes",
  "Budget Gym Food - 20 Minute High Protein, Low Cost": "Budget Gym Food - 42g Protein, 20 Minutes, Low Cost",
  "High-Protein Overnight Oats with Chia - 48g Protein, 10 Min Prep": "High-Protein Overnight Oats - 48g Protein, 10 Min",
- "Marry Me Chicken with White Beans - 55g Protein, 35 Minutes": "Marry Me Chicken with White Beans - 55g Protein",
+ "Marry Me Chicken with White Beans - 55g Protein, 35 Minutes": "Marry Me Chicken, White Beans - 55g, 35 Minutes",
  "Whipped Cottage Cheese & Sweet Potato Protein Bowl - 45g Protein, 15 Minutes": "Whipped Cottage Cheese Protein Bowl - 45g, 15 Min",
  "Smash Burger Tacos - High Protein, 40g Protein, 20 Minutes": "High-Protein Smash Burger Tacos - 40g, 20 Minutes",
  "Cottage Cheese Alfredo Pasta with Chicken - 58g Protein, 30 Minutes": "Cottage Cheese Alfredo Pasta - 58g Protein, 30 Min",
@@ -692,6 +700,27 @@ UNIQUE_CONTENT = {
   why="Egg muffins are the breakfast meal prep that actually survives a busy week: bake six on Sunday, grab three on the way out. The cottage cheese is the upgrade that matters - it melts into the eggs, keeps every muffin moist and creamy, and quietly takes a serving of three muffins to 38g protein without protein powder or a chalky taste. Spinach, red pepper and a cheddar top make them taste like a proper cooked breakfast, not a diet compromise, and the whole batch is done in 30 minutes.",
   tips="Grease the tin properly, rims included, or the muffins will tear. Do not overbake: pull them when the centres are just set, because they keep cooking in the hot tin and dry eggs are the usual egg-muffin failure. Squeeze any water out of the spinach if it looks wet, and let the muffins rest 5 minutes before lifting them out so they hold their shape.",
   storage="These are built for meal prep. Cool them completely, then store in an airtight box in the fridge for up to 4 days. Reheat three muffins in the microwave for 60 to 90 seconds, or in a 160°C oven for 8 minutes if you want the cheddar tops crisp again. They also freeze well for up to 2 months - wrap individually, thaw overnight in the fridge, and reheat the same way."),
+ # batch 2 — 2026-12-17 audit
+ "45-minute-meal-prep-for-muscle-gain": dict(
+  why="Most meal prep fails by Wednesday, when the same plain chicken and rice stops feeling like food. This batch is built to survive the week: smoky paprika chicken, lemon to squeeze over each box, chilli flakes at serving time, and a boiled egg in every portion so lunch never feels short on protein. Forty-five minutes on Sunday gives you four boxes at 48g protein each — that is four training days where the hardest decision is already made.",
+  tips="Start the rice first and let everything else happen around it. Boil the eggs a full 9 minutes so the yolks stay firm over four days, and char the broccoli briefly instead of steaming it soft — it keeps its bite after reheating. Slice the chicken only after it rests, and cool every box fully before sealing it, or condensation makes the rice soggy.",
+  storage="These boxes are the recipe: refrigerate them sealed for up to 4 days and eat one a day. Reheat until the chicken and rice are steaming, with a spoon of water over the rice so it does not dry out, then add the lemon and chilli flakes fresh. If you will not finish them in 4 days, freeze the chicken and rice portions without the egg and broccoli for up to 2 months."),
+ "15-minute-egg-breakfast": dict(
+  why="A high-protein breakfast does not have to mean a shake or a sad plate of plain eggs. Here two jammy eggs meet leftover chicken, avocado, spinach and tomatoes, with seeds on top for crunch — 32g protein and only 12g carbs in 15 minutes. It is the breakfast for mornings when you train early or have no time: warm, filling, and built from things already in most gym fridges.",
+  tips="The egg timing decides everything: 6 and a half minutes for jammy yolks, 9 for firm. Warm the chicken until its edges turn golden instead of serving it cold from the fridge, and wilt the spinach in the same pan for 30 seconds so it picks up the chicken flavour. Season the yolks and the avocado directly — both taste flat without salt.",
+  storage="This bowl is best built and eaten straight away, while the eggs are warm and the avocado is fresh. For meal prep, keep cooked chicken, boiled eggs and washed spinach and tomatoes in separate boxes for up to 3 days, then assemble in the morning and cut the avocado fresh. Do not freeze the assembled bowl; avocado and spinach do not survive it."),
+ "post-workout-protein-meal": dict(
+  why="After training you need two things fast: protein to rebuild and carbs to refill. This plate does both without a supplement-shop bill — grilled chicken, rice, sweet potato, broccoli and a boiled egg for 45g protein and 55g carbs, plus a chocolate shake alongside. The microwave sweet potato is the speed trick that keeps the whole meal at 30 minutes when you are tired and hungry.",
+  tips="Microwave the sweet potato whole for 6 to 8 minutes instead of roasting it for half an hour. Add the soy sauce to the chicken only in the last minute so it glazes instead of burning, and keep the broccoli bright green — grey broccoli means the texture and most of the flavour are gone. Blend the shake while the bowl rests, and drink it with the meal, not instead of it.",
+  storage="Cook double chicken and rice and the bowl portion keeps 3 days in the fridge; store the broccoli with it and add the boiled egg fresh or keep it unpeeled. Reheat with a spoon of water until steaming. The shake does not store — blend it fresh each time, because protein shakes separate and turn chalky within a few hours."),
+ "protein-smoothie-and-snacks": dict(
+  why="Between meals is where protein targets quietly die — a biscuit here, nothing there, and the day ends 30g short. This banana, oat and peanut butter smoothie fixes that gap in 10 minutes with 35g protein, and it tastes like a milkshake, not a supplement. The oats and peanut butter make it genuinely filling, the cinnamon stops it tasting plain, and the almonds on top give you something to chew.",
+  tips="Milk goes in first, then the protein powder, or the powder sticks to the blender base. Blend a full 45 to 60 seconds — oats need that extra time to go completely smooth instead of gritty. Add the ice only at the end for a thick, cold finish, and use a ripe banana so you can skip the honey entirely.",
+  storage="Drink it fresh if you can; oat smoothies thicken as they sit and the banana darkens. If you must make it ahead, keep it sealed in the fridge for up to 4 hours and shake or re-blend it with a splash of milk before drinking. For a freezer version, freeze the banana in chunks and blend from frozen — the smoothie comes out thicker and colder."),
+ "chicken-bowl-variation-sweet-potato-avocado": dict(
+  why="Chicken, rice, repeat is how good diets get boring. This bowl swaps the rice for roasted sweet potato wedges with cumin, adds avocado and greens, and finishes with a 20-second Greek yogurt, lime and hot sauce drizzle — same 50g protein as a classic chicken bowl, completely different plate. The warm wedges against cool avocado and crisp greens keep every bite interesting, and it is ready in 30 minutes.",
+  tips="Cut the wedges the same thickness so they roast evenly, and do not crowd the tray or they steam instead of caramelising. Rest the chicken before slicing, and spoon the yogurt sauce over the chicken rather than the whole bowl so the greens stay crisp. If the sauce is too thick, loosen it with a teaspoon of water at a time.",
+  storage="Meal prep the chicken and sweet potato together for up to 3 days, and keep the greens, avocado and yogurt sauce in a separate box. Reheat the wedges in a hot oven or air fryer to bring their edges back, warm the chicken gently, then add the cold toppings fresh. Cut the avocado on the day — it browns in storage — and do not freeze the sauce or greens."),
 }
 
 
@@ -960,7 +989,7 @@ def main():
 
 def page404():
     newest = "".join(f'<li><a href="/recipes/{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in reversed(RECIPES[-3:]))
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all high protein recipes for gym guys instead."><meta name="robots" content="noindex, follow"><link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg"><script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=9"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all high protein recipes</a>, or try one of the newest:</p><ul>{newest}</ul></section></main>{FOOTER}</body></html>"""
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all our high protein recipes, protein bowls and easy gym meals instead."><meta name="robots" content="noindex, follow"><link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg"><script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=9"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all high protein recipes</a>, or try one of the newest:</p><ul>{newest}</ul></section></main>{FOOTER}</body></html>"""
 
 CSS = """:root{--cream:#f7f2e3;--cream-soft:#fbf7ec;--deep:#1f4224;--green:#2f5d33;--terra:#c85a1e;--terra-dark:#a94a15;--ink:#2c332a;--muted:#5f6a5c;--line:#e6dec8;--tint:#e9efdf;--card:#fffdf7}
 *{box-sizing:border-box}body{margin:0;font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
