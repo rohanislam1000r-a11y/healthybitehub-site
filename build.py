@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """HealthyBiteHub final static site generator (Netlify-ready)."""
-import os, re, shutil, json, html
+import os, re, shutil, json, html, urllib.parse
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -611,6 +611,11 @@ PAGE_UPDATED = {
  "vegetarian-protein-bowl": "2026-12-20", "budget-gym-food": "2026-12-20",
  "high-protein-overnight-oats-with-chia": "2026-12-20",
  "whipped-cottage-cheese-sweet-potato-protein-bowl": "2026-12-20",
+ "smash-burger-tacos-high-protein": "2026-12-23",
+ "cottage-cheese-alfredo-pasta-with-chicken": "2026-12-23",
+ "greek-yogurt-butter-chicken": "2026-12-23",
+ "high-protein-taco-salad-bowl": "2026-12-23",
+ "miso-salmon-rice-bowl": "2026-12-23",
 }
 def mod_date(r): return max(pub_date(r), SITE_UPDATED, PAGE_UPDATED.get(r["slug"], ""))
 
@@ -919,6 +924,26 @@ UNIQUE_CONTENT = {
   why="Ground turkey sweet potato skillet is right there in the Pinterest ground turkey search suggestions, because it is the rare meal-prep dinner that needs one pan and no rice cooker. Ground turkey on its own can be bland and dry, which is why most people abandon it. Here it browns hard in the same pan as paprika sweet potato cubes, gets smoky cumin and chilli, black beans for staying power and a melted cheddar lid, reaching 54g protein per serving in 30 minutes across two portions.",
   tips="Cut the sweet potato small and even, about 2cm cubes, so it cooks in the same time the turkey needs and browns instead of steaming. Do not stir the turkey for the first 3 to 4 minutes - the browned crust is where the flavour lives, and lean turkey needs that help. Add the spinach off the fiercest heat and fold it in gently, or it releases water and thins the whole skillet.",
   storage="This skillet is built for meal prep: divide it into two boxes, keep it in the fridge for up to 3 days and reheat until steaming, with a spoon of water if the sweet potato looks dry. Keep the Greek yogurt in a separate small pot and add it cold after reheating, because hot yogurt splits and turns grainy. The turkey, sweet potato and bean base freezes well for up to 2 months; add fresh spinach and yogurt after thawing if you can."),
+ "smash-burger-tacos-high-protein": dict(
+  why="A smash burger and a taco had a baby, and it turned out to be perfect gym food. Pressing 350g of lean ground beef straight onto flour tortillas gives you crispy, lacy beef edges in every bite, melted cheddar, sharp pickles and a tangy Greek-yogurt burger sauce — 40g protein and 560 calories per serving in 20 minutes. It eats like takeaway night, but the numbers behave like a meal plan.",
+  tips="Spread the beef right to the tortilla edges in a thin layer; thick patches steam instead of crisping. Get the pan properly hot before the tortilla goes in meat-side down, press hard for 10 seconds, then leave it alone for 2 to 3 minutes so the crust can form. Add the lettuce, pickles and sauce only after flipping, so the cold crunch stays cold against the hot beef.",
+  storage="These are best eaten straight from the pan, because the tortilla softens as it sits. If you must prep ahead, keep the cooked beef tortillas, burger sauce, lettuce and pickles in separate boxes in the fridge for up to 2 days. Re-crisp the beef side in a dry hot pan for a minute before adding the cold toppings and sauce fresh."),
+ "cottage-cheese-alfredo-pasta-with-chicken": dict(
+  why="Alfredo usually means a cup of heavy cream and a protein number that does not justify it. Here 180g of blended cottage cheese does the cream's job: silky, tangy and completely smooth once it hits the blender. With 240g chicken breast, fettuccine, spinach and parmesan, each serving lands at 58g protein and 620 calories in 30 minutes — proper comfort pasta that still fits a training day.",
+  tips="Save a full cup of the starchy pasta water before draining; it is what turns blended cottage cheese into a glossy sauce instead of a thick paste. Blend the cottage cheese with the lemon juice until no curds remain, and keep the pan on low heat when the sauce goes in — boiling it can make it grainy. Wilt the spinach in the pasta pan at the very end so it stays bright green.",
+  storage="Keep leftovers in the fridge for up to 3 days; the sauce thickens as it cools, which is normal. Reheat gently in a pan on low heat with a splash of milk or water, stirring until it turns silky again, and avoid a hard microwave blast that can split the sauce. Freeze portions without the spinach for up to 1 month and add fresh spinach when reheating."),
+ "greek-yogurt-butter-chicken": dict(
+  why="Butter chicken is the takeaway order most gym guys quietly miss. This version keeps the creamy tomato sauce, garam masala warmth and butter richness, but swaps the cream for 150g Greek yogurt, so 350g chicken breast over basmati rice gives 58g protein and 640 calories per serving in 30 minutes. Same orange, glossy sauce, same comfort — numbers you do not have to apologise for.",
+  tips="Even a 10-minute yogurt marinade makes the chicken noticeably more tender, so coat it before you chop the onion. Sear the chicken until golden but let it finish cooking in the sauce, and stir the remaining yogurt in off the boil on low heat — a rolling boil can split it. A teaspoon of honey and the lemon juice at the end balance the tomato acidity.",
+  storage="This one actually improves overnight as the spices settle into the sauce. Keep chicken, sauce and rice together or separate in the fridge for up to 3 days, and reheat gently on the stove or in the microwave at medium power so the yogurt sauce stays smooth. Freeze the chicken and sauce without rice for up to 2 months; cook fresh basmati when you thaw it."),
+ "high-protein-taco-salad-bowl": dict(
+  why="Taco flavour usually arrives with a shell that shatters and a salad that is mostly decoration. This bowl flips it: 120g taco-seasoned chicken, black beans, sweet corn, avocado, cheddar and crushed tortilla chips over crisp romaine, finished with a yogurt-lime drizzle instead of ranch. That is 50g protein and 600 calories in 20 minutes, with crunch in every forkful.",
+  tips="Dice the chicken small so the taco seasoning coats more surface and it cooks golden in 5 to 6 minutes. Build the bowl in sections over the romaine rather than tossing everything, so the lettuce stays crisp and each bite tastes different. Crush the tortilla chips and add the avocado and drizzle at the very end — they are the crunch and cream, and both fade if they sit.",
+  storage="For meal prep, keep the cooked chicken, beans and corn in one box and the romaine, tomatoes, cheddar and yogurt-lime drizzle in separate containers for up to 3 days. Reheat only the chicken mixture, then build the bowl over the cold salad. Add avocado and tortilla chips fresh at serving; both go soft and brown in storage."),
+ "miso-salmon-rice-bowl": dict(
+  why="Miso is the cheat code for salmon that tastes like a restaurant made it. A thick glaze of white miso, honey, soy and sesame caramelises on a 160g salmon fillet, and a jammy egg plus edamame push the bowl to 46g protein and 700 calories in 25 minutes. Sweet, savoury, rich and fresh at once — this is the bowl that makes a plain rice dinner feel like a treat.",
+  tips="Cook the egg for exactly 6 and a half minutes, then straight into cold water; one minute more and the jammy yolk turns chalky. Cook the salmon skin-side down in a dry non-stick pan and brush the second half of the glaze on while it rests, so the sugars shine instead of burning. Warm the edamame only in the last minute so it stays bright green.",
+  storage="Salmon is best fresh, but leftovers keep in the fridge for up to 2 days with the rice and edamame; keep spring onions, sesame seeds and pickled ginger separate and add them at serving. Reheat gently in a covered pan on low heat with a spoon of water, or eat the salmon cold flaked over warm rice. Do not freeze the cooked egg — boil a fresh one instead."),
 }
 
 
@@ -957,7 +982,7 @@ def recipe_body(r):
 <p class="disclosure">This post may contain affiliate links. As an Amazon Associate, HealthyBiteHub earns from qualifying purchases — at no extra cost to you.</p>
 <img class="hero-img" width="1200" height="675" fetchpriority="high" decoding="async" src="/assets/images/hero-{r['slug']}.jpg?v=2" alt="{html.escape(r['hero'].capitalize())} - {html.escape(r['title'])}">
 <div class="facts"><div><strong>{r['prep']} min</strong><span>Prep</span></div><div><strong>{r['cook']} min</strong><span>Cook</span></div><div><strong>{total(r)} min</strong><span>Total</span></div><div><strong>{r['servings']}</strong><span>Servings</span></div><div><strong>{r['protein']}g</strong><span>Protein</span></div><div><strong>{r['cal']}</strong><span>Calories</span></div></div>
-<p><a class="btn" href="https://www.pinterest.com/pin/create/button/?url={url}&media={BASE}/assets/images/{r['img']}&description={html.escape(r['desc'])}" target="_blank" rel="noopener">📌 Save on Pinterest</a></p>
+<p><a class="btn" href="https://www.pinterest.com/pin/create/button/?url={urllib.parse.quote(url, safe='')}&amp;media={urllib.parse.quote(BASE + '/assets/images/' + r['img'], safe='')}&amp;description={urllib.parse.quote(r['desc'])}" target="_blank" rel="noopener">📌 Save on Pinterest</a></p>
 {article_features(r)}
 <h2 id="why">Why this recipe works for gym guys</h2>
 {why_html}
