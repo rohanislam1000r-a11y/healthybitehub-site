@@ -393,6 +393,15 @@ dict(slug="ground-beef-taco-bowl-high-protein", title="Ground Beef Taco Bowl - 5
       ingredients=["180g lean ground beef (90% lean)","1 cup cooked white rice","1/2 cup canned black beans, drained and rinsed","1/2 cup sweetcorn kernels","1/2 avocado, sliced","1 tomato, finely diced","1/4 red onion, finely diced","60g Greek yogurt","15g cheddar, grated","1 cup chopped romaine lettuce","1 lime, half juiced and half cut into wedges","2 tbsp chopped fresh coriander","1 tsp smoked paprika","1 tsp ground cumin","1/2 tsp garlic powder","1/2 tsp chilli powder","1 tsp olive oil","Salt and black pepper"],
       steps=["Heat the olive oil in a wide pan over high heat and add the ground beef in one flat layer. Leave it completely alone for 3 to 4 minutes so a dark, crispy crust forms on the underside. That crust is the difference between taco-shop beef and grey steamed mince, and it carries the whole bowl.","Break the beef into crumbles and season with the smoked paprika, cumin, garlic powder, chilli powder, salt and pepper. Cook for 3 to 4 more minutes until browned all over, then squeeze over the lime juice. Seasoning after the crust forms keeps the spices from burning on the hot pan.","While the beef cooks, warm the black beans and sweetcorn together in a small pan with a pinch of cumin and salt for 3 minutes. Stir the diced tomato and red onion with a pinch of salt and chopped coriander for a quick fresh salsa - two minutes of chopping that makes the bowl taste like takeout.","Whisk the Greek yogurt with a squeeze of lime juice, a pinch of salt and a splash of water until it drizzles like crema. It gives you the cool, tangy taco topping with protein instead of the sour cream most taco bowls hide under.","Build the bowl in sections: rice first, then the crispy beef in the centre, black beans, sweetcorn, romaine, tomato salsa and avocado around it. Scatter the cheddar over the warm beef so it melts slightly, drizzle the yogurt crema over everything and finish with coriander and a lime wedge - 54g protein in 25 minutes, all the taco flavour, no shell required."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="buffalo-chicken-mac-and-cheese", title="Buffalo Chicken Mac & Cheese - 58g Protein, 30 Minutes",
+      cat="30 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-buffalo-chicken-mac-and-cheese.jpg",
+      prep=10, cook=20, servings=2, protein=58, cal=640, carbs=52, fat=22,
+      desc="Buffalo chicken mac and cheese with cottage cheese sauce, cheddar and celery crunch — 58g protein in 30 minutes, creamy gym dinner.",
+      hero="creamy elbow macaroni cheese topped with buffalo-sauced chicken strips, crispy turkey bacon bits and chopped parsley in a skillet",
+      main="chicken breast and cottage cheese", base="elbow macaroni",
+      ingredients=["300g chicken breast, cut into thick strips","160g elbow macaroni (dry weight)","150g cottage cheese","60g Greek yogurt","40ml hot sauce (buffalo style), plus extra to serve","15g butter","40g cheddar, grated","30g turkey bacon, diced","2 celery sticks, finely diced","2 spring onions, sliced","2 tbsp chopped fresh parsley","1 tsp smoked paprika","1/2 tsp garlic powder","1 tsp olive oil","Salt and black pepper"],
+      steps=["Cook the macaroni in well-salted water until just al dente, then save a mug of the pasta water before draining. That starchy water is what turns the cottage cheese blend into a glossy cheese sauce that coats every elbow instead of pooling at the bottom of the skillet.","Crisp the turkey bacon in a dry pan for 3 to 4 minutes and set it aside. Season the chicken strips with the smoked paprika, garlic powder, salt and pepper, then sear them in the olive oil over medium-high heat for 4 to 5 minutes per side until golden and cooked through. Rest them while you make the sauce.","Blend the cottage cheese and Greek yogurt until completely smooth. This is the high-protein mac and cheese trick: blended cottage cheese gives the sauce its creamy, tangy body with far more protein than a butter-and-cream base, and once the cheddar and hot sauce go in, nobody tastes cottage cheese.","Melt the butter in the pasta pan over low heat, stir in half the hot sauce, then take the pan off the heat and whisk in the cottage cheese blend, the grated cheddar and a splash of pasta water until the sauce turns silky and orange. Boiling it hard will split the sauce, so gentle heat only from here.","Fold the macaroni through the cheese sauce until every piece is coated, loosening with pasta water a spoon at a time. Toss the chicken strips in the remaining hot sauce with a knob of the butter from the pan, lay them over the mac and cheese, and finish with the crispy turkey bacon bits, celery, spring onions and parsley - 58g protein per serving in 30 minutes, with the second portion already handled."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Personal Blender","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -574,6 +583,7 @@ HERO_SRC = {
  "chicken-burrito-bowl-high-protein": "burrito-photo-day19-framed.jpg",
  "ground-turkey-sweet-potato-skillet": "turkeyskillet-photo-day19-framed.jpg",
  "ground-beef-taco-bowl-high-protein": "taco-photo-day20-framed.jpg",
+ "buffalo-chicken-mac-and-cheese": "buffalomac-photo-day20-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -611,6 +621,7 @@ PUBLISHED = {
  "chicken-burrito-bowl-high-protein": "2026-12-22",
  "ground-turkey-sweet-potato-skillet": "2026-12-22",
  "ground-beef-taco-bowl-high-protein": "2026-12-23",
+ "buffalo-chicken-mac-and-cheese": "2026-12-23",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -638,7 +649,7 @@ PROD_DESC = {
  "Non-Stick Frying Pan": "A 28 cm pan that sears chicken evenly without sticking, so you get a golden crust instead of a torn one.",
  "Large Non-Stick Pan": "A wide pan that fits a full batch of chicken and broccoli at once, so nothing has to cook in two rounds.",
  "Digital Kitchen Scale": "Weighs chicken and rice in grams, so the protein number in this recipe is real and not a guess.",
- "Cast Iron Skillet": "Holds high heat for a proper sear and keeps salmon skin crisp — the pan this recipe was written for.",
+ "Cast Iron Skillet": "Holds high heat for a proper sear and browns food evenly — the pan this recipe was written for.",
  "Baking Sheet Tray": "A heavy tray that roasts sweet potato evenly at 200°C without warping in the oven.",
  "Fish Spatula": "Thin and flexible, so it slides under a salmon fillet without breaking the skin or the fish.",
  "Rice Cooker": "Set it once and the rice is ready when the chicken is — no watching the pot and no burnt bottom.",
@@ -961,6 +972,10 @@ UNIQUE_CONTENT = {
   why="The ground beef taco bowl is one of the top ground beef bowl pins on Pinterest right now, because it is taco night rebuilt for people who train. A takeaway taco bowl usually means a mountain of rice, a sprinkle of beef and sour cream doing the heavy lifting. This version flips the ratio: 180g of crispy seasoned lean beef, black beans, Greek yogurt crema instead of sour cream and proper sections of corn, salsa, romaine and avocado, reaching 54g protein in 25 minutes while tasting exactly like the original.",
   tips="Do not stir the beef for the first 3 to 4 minutes, because the browned crust is where taco flavour actually lives and lean beef needs that help. Rinse the black beans well or the canning liquid turns the rice grey. Salt the tomato salsa a few minutes before serving so it releases its juice, then spoon it over with that juice - it seasons the rice underneath better than any sauce. Keep the romaine and avocado cold until the last second for the warm-cool contrast.",
   storage="Meal prep the seasoned beef, rice, black beans and sweetcorn together for up to 3 days in the fridge, and keep the romaine, tomato salsa, cheddar and yogurt crema in a separate box. Cut the avocado fresh when you eat, because it browns within hours. Reheat the beef and rice until steaming, ideally crisping the beef edges in a dry pan for two minutes, then build the bowl with the cold toppings. The beef, rice and bean base freezes well for up to 2 months."),
+"buffalo-chicken-mac-and-cheese": dict(
+  why="High protein mac and cheese and buffalo chicken pasta are both all over the protein pasta search on Pinterest right now, and this skillet combines the two ideas that actually work. Regular mac and cheese is a side dish pretending to be dinner. Here 300g of buffalo-sauced chicken strips sit on top of a cottage cheese and cheddar sauce that coats every elbow, with crispy turkey bacon bits and celery crunch for the full wings-and-ranch experience, reaching 58g protein per serving in 30 minutes across two portions.",
+  tips="Blend the cottage cheese until it is completely smooth before it meets the pan, because any remaining curds stay visible in the finished sauce. Keep the sauce off a hard boil once the cheese blend goes in or it splits and turns grainy. Save more pasta water than you think you need: mac and cheese sauce thickens as it sits, and a splash of hot pasta water brings it back to glossy in seconds, especially when you reheat the second portion.",
+  storage="This mac and cheese meal preps well for up to 3 days in the fridge, and the buffalo flavour deepens overnight. Reheat it gently with a splash of milk or water, stirring halfway, so the cottage cheese sauce loosens instead of clumping, and add a fresh drizzle of hot sauce after reheating because the heat mellows in the fridge. Keep the celery and spring onions separate and scatter them on fresh for crunch. Freezing is not ideal because the creamy sauce can split when thawed."),
 }
 
 
