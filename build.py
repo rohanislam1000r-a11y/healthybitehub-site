@@ -384,6 +384,15 @@ dict(slug="ground-turkey-sweet-potato-skillet", title="Turkey Sweet Potato Skill
       ingredients=["300g lean ground turkey","2 medium sweet potatoes, cut into small cubes","1 cup canned black beans, drained and rinsed","2 cups baby spinach","1 red pepper, diced","1 small onion, finely diced","2 garlic cloves, minced","30g cheddar, grated","100g Greek yogurt","1 tbsp olive oil","1 tsp smoked paprika","1 tsp ground cumin","1/2 tsp chilli flakes","Salt and black pepper"],
       steps=["Heat the olive oil in a large deep pan over medium-high heat. Add the sweet potato cubes with salt, pepper and half the smoked paprika, spread them in one layer and cook for 10 to 12 minutes, turning every few minutes, until golden at the edges and tender in the middle. Small cubes are the trick - big chunks take forever and the turkey would be waiting on them.","Push the sweet potato to the edges of the pan, add the ground turkey in the middle and leave it alone for 3 to 4 minutes. That undisturbed contact is what browns turkey properly; stir it too early and it steams grey in its own juice. Break it into crumbles once a crust forms.","Add the onion, red pepper, garlic, cumin, chilli flakes and the rest of the paprika. Cook for 4 to 5 minutes until the pepper softens and the spices coat everything - the pan should smell smoky and warm, not raw.","Stir in the black beans and cook for 2 minutes to heat them through, then fold in the baby spinach a handful at a time until it just wilts. The beans are doing quiet protein work here, and the spinach cooks in the residual heat so it stays green instead of turning to mush.","Take the pan off the heat, scatter the cheddar over the top and cover for 2 minutes so it melts into the turkey and sweet potato. Serve with a big dollop of Greek yogurt on each portion - cool and tangy against the smoky skillet - for 54g protein per serving in 30 minutes, with the second portion already handled."],
       products=[("Large Non-Stick Pan","large non stick frying pan"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="ground-beef-taco-bowl-high-protein", title="Ground Beef Taco Bowl - 54g Protein, 25 Minutes",
+      cat="30 Min", board="High Protein Meals for Gym Guys", img="HealthyBiteHub-pin-ground-beef-taco-bowl.jpg",
+      prep=10, cook=15, servings=1, protein=54, cal=680, carbs=58, fat=26,
+      desc="Ground beef taco bowl with seasoned lean beef, rice, black beans, corn and avocado — 54g protein in 25 minutes, easy gym dinner.",
+      hero="seasoned ground beef in the centre of a bowl with white rice, sweetcorn, diced tomato salsa, black beans, avocado and Greek yogurt",
+      main="lean ground beef and black beans", base="rice",
+      ingredients=["180g lean ground beef (90% lean)","1 cup cooked white rice","1/2 cup canned black beans, drained and rinsed","1/2 cup sweetcorn kernels","1/2 avocado, sliced","1 tomato, finely diced","1/4 red onion, finely diced","60g Greek yogurt","15g cheddar, grated","1 cup chopped romaine lettuce","1 lime, half juiced and half cut into wedges","2 tbsp chopped fresh coriander","1 tsp smoked paprika","1 tsp ground cumin","1/2 tsp garlic powder","1/2 tsp chilli powder","1 tsp olive oil","Salt and black pepper"],
+      steps=["Heat the olive oil in a wide pan over high heat and add the ground beef in one flat layer. Leave it completely alone for 3 to 4 minutes so a dark, crispy crust forms on the underside. That crust is the difference between taco-shop beef and grey steamed mince, and it carries the whole bowl.","Break the beef into crumbles and season with the smoked paprika, cumin, garlic powder, chilli powder, salt and pepper. Cook for 3 to 4 more minutes until browned all over, then squeeze over the lime juice. Seasoning after the crust forms keeps the spices from burning on the hot pan.","While the beef cooks, warm the black beans and sweetcorn together in a small pan with a pinch of cumin and salt for 3 minutes. Stir the diced tomato and red onion with a pinch of salt and chopped coriander for a quick fresh salsa - two minutes of chopping that makes the bowl taste like takeout.","Whisk the Greek yogurt with a squeeze of lime juice, a pinch of salt and a splash of water until it drizzles like crema. It gives you the cool, tangy taco topping with protein instead of the sour cream most taco bowls hide under.","Build the bowl in sections: rice first, then the crispy beef in the centre, black beans, sweetcorn, romaine, tomato salsa and avocado around it. Scatter the cheddar over the warm beef so it melts slightly, drizzle the yogurt crema over everything and finish with coriander and a lime wedge - 54g protein in 25 minutes, all the taco flavour, no shell required."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -564,6 +573,7 @@ HERO_SRC = {
  "high-protein-pasta-salad": "pastasalad-photo-day18-framed.jpg",
  "chicken-burrito-bowl-high-protein": "burrito-photo-day19-framed.jpg",
  "ground-turkey-sweet-potato-skillet": "turkeyskillet-photo-day19-framed.jpg",
+ "ground-beef-taco-bowl-high-protein": "taco-photo-day20-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -576,6 +586,8 @@ HERO_CROP = {
  "budget-gym-food": (0.205, 0.90),
  "15-minute-egg-breakfast": (0.40, 0.92),
  "high-protein-overnight-oats-with-chia": (0.30, 0.90),
+ "ground-beef-taco-bowl-high-protein": (0.0, 1.0),
+ "buffalo-chicken-mac-and-cheese": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -598,6 +610,7 @@ PUBLISHED = {
  "high-protein-pasta-salad": "2026-12-21",
  "chicken-burrito-bowl-high-protein": "2026-12-22",
  "ground-turkey-sweet-potato-skillet": "2026-12-22",
+ "ground-beef-taco-bowl-high-protein": "2026-12-23",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -944,6 +957,10 @@ UNIQUE_CONTENT = {
   why="Miso is the cheat code for salmon that tastes like a restaurant made it. A thick glaze of white miso, honey, soy and sesame caramelises on a 160g salmon fillet, and a jammy egg plus edamame push the bowl to 46g protein and 700 calories in 25 minutes. Sweet, savoury, rich and fresh at once — this is the bowl that makes a plain rice dinner feel like a treat.",
   tips="Cook the egg for exactly 6 and a half minutes, then straight into cold water; one minute more and the jammy yolk turns chalky. Cook the salmon skin-side down in a dry non-stick pan and brush the second half of the glaze on while it rests, so the sugars shine instead of burning. Warm the edamame only in the last minute so it stays bright green.",
   storage="Salmon is best fresh, but leftovers keep in the fridge for up to 2 days with the rice and edamame; keep spring onions, sesame seeds and pickled ginger separate and add them at serving. Reheat gently in a covered pan on low heat with a spoon of water, or eat the salmon cold flaked over warm rice. Do not freeze the cooked egg — boil a fresh one instead."),
+"ground-beef-taco-bowl-high-protein": dict(
+  why="The ground beef taco bowl is one of the top ground beef bowl pins on Pinterest right now, because it is taco night rebuilt for people who train. A takeaway taco bowl usually means a mountain of rice, a sprinkle of beef and sour cream doing the heavy lifting. This version flips the ratio: 180g of crispy seasoned lean beef, black beans, Greek yogurt crema instead of sour cream and proper sections of corn, salsa, romaine and avocado, reaching 54g protein in 25 minutes while tasting exactly like the original.",
+  tips="Do not stir the beef for the first 3 to 4 minutes, because the browned crust is where taco flavour actually lives and lean beef needs that help. Rinse the black beans well or the canning liquid turns the rice grey. Salt the tomato salsa a few minutes before serving so it releases its juice, then spoon it over with that juice - it seasons the rice underneath better than any sauce. Keep the romaine and avocado cold until the last second for the warm-cool contrast.",
+  storage="Meal prep the seasoned beef, rice, black beans and sweetcorn together for up to 3 days in the fridge, and keep the romaine, tomato salsa, cheddar and yogurt crema in a separate box. Cut the avocado fresh when you eat, because it browns within hours. Reheat the beef and rice until steaming, ideally crisping the beef edges in a dry pan for two minutes, then build the bowl with the cold toppings. The beef, rice and bean base freezes well for up to 2 months."),
 }
 
 
