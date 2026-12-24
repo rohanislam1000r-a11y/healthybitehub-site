@@ -402,6 +402,15 @@ dict(slug="buffalo-chicken-mac-and-cheese", title="Buffalo Chicken Mac & Cheese 
       ingredients=["300g chicken breast, cut into thick strips","160g elbow macaroni (dry weight)","150g cottage cheese","60g Greek yogurt","40ml hot sauce (buffalo style), plus extra to serve","15g butter","40g cheddar, grated","30g turkey bacon, diced","2 celery sticks, finely diced","2 spring onions, sliced","2 tbsp chopped fresh parsley","1 tsp smoked paprika","1/2 tsp garlic powder","1 tsp olive oil","Salt and black pepper"],
       steps=["Cook the macaroni in well-salted water until just al dente, then save a mug of the pasta water before draining. That starchy water is what turns the cottage cheese blend into a glossy cheese sauce that coats every elbow instead of pooling at the bottom of the skillet.","Crisp the turkey bacon in a dry pan for 3 to 4 minutes and set it aside. Season the chicken strips with the smoked paprika, garlic powder, salt and pepper, then sear them in the olive oil over medium-high heat for 4 to 5 minutes per side until golden and cooked through. Rest them while you make the sauce.","Blend the cottage cheese and Greek yogurt until completely smooth. This is the high-protein mac and cheese trick: blended cottage cheese gives the sauce its creamy, tangy body with far more protein than a butter-and-cream base, and once the cheddar and hot sauce go in, nobody tastes cottage cheese.","Melt the butter in the pasta pan over low heat, stir in half the hot sauce, then take the pan off the heat and whisk in the cottage cheese blend, the grated cheddar and a splash of pasta water until the sauce turns silky and orange. Boiling it hard will split the sauce, so gentle heat only from here.","Fold the macaroni through the cheese sauce until every piece is coated, loosening with pasta water a spoon at a time. Toss the chicken strips in the remaining hot sauce with a knob of the butter from the pan, lay them over the mac and cheese, and finish with the crispy turkey bacon bits, celery, spring onions and parsley - 58g protein per serving in 30 minutes, with the second portion already handled."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Personal Blender","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+ dict(slug="sheet-pan-chicken-fajitas", title="Sheet Pan Chicken Fajitas - 54g Protein, 30 Minutes",
+      cat="30 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-sheet-pan-chicken-fajitas.jpg",
+      prep=10, cook=20, servings=2, protein=54, cal=620, carbs=54, fat=20,
+      desc="Sheet pan chicken fajitas with peppers, onion, black beans and Greek yogurt — 54g protein in 30 minutes, easy high-protein gym dinner.",
+      hero="sliced grilled chicken breast over roasted red and green peppers and onion on a dark sheet pan",
+      main="chicken breast and black beans", base="warm flour tortillas",
+      ingredients=["340g chicken breast","2 bell peppers (1 red, 1 green), sliced into strips","1 large onion, sliced into wedges","1 cup canned black beans, drained and rinsed","4 small flour tortillas","100g Greek yogurt","1 lime, half juiced and half cut into wedges","2 tbsp chopped fresh coriander","1 tbsp olive oil","2 tsp smoked paprika","1 tsp ground cumin","1 tsp garlic powder","1/2 tsp chilli powder","1/2 tsp dried oregano","Salt and black pepper"],
+      steps=["Heat the oven to 220C (200C fan) and line a large sheet pan. Toss the pepper strips and onion wedges with half the olive oil, half the spices, salt and pepper, then spread them in one layer with space between the pieces. Crowding is the enemy here: vegetables packed tight steam in their own juice instead of charring at the edges, and those charred edges are the fajita flavour.","Rub the chicken breasts with the remaining olive oil and spices until every side is coated. Lay them on top of the vegetables and roast for 18 to 20 minutes, until the chicken is cooked through and the peppers have blistered, blackened tips. One pan, no flipping, no standing over a stove - that is why sheet pan fajitas are all over Pinterest right now.","While the pan roasts, warm the black beans in a small pan with a pinch of cumin and salt for 3 minutes, and whisk the Greek yogurt with the lime juice and a pinch of salt until it drizzles. The beans quietly add protein and fibre to every tortilla, and the yogurt gives you the cool, tangy topping sour cream usually provides, with protein instead of just fat.","Rest the chicken for 5 minutes on a board, then slice it thickly against the grain. Resting keeps the juices in the meat, and slicing after resting means the strips stay juicy instead of leaking onto the pan. Tip any board juices back over the peppers - that is free flavour.","Warm the tortillas in a dry pan for 20 seconds per side, then build: black beans first, then peppers and onion, then the sliced chicken, a drizzle of lime yogurt and fresh coriander. Two tortillas per serving gives you 54g protein in 30 minutes, with the second portion already handled for tomorrow."],
+      products=[("Baking Sheet Tray","rimmed baking sheet tray"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -584,6 +593,7 @@ HERO_SRC = {
  "ground-turkey-sweet-potato-skillet": "turkeyskillet-photo-day19-framed.jpg",
  "ground-beef-taco-bowl-high-protein": "taco-photo-day20-framed.jpg",
  "buffalo-chicken-mac-and-cheese": "buffalomac-photo-day20-framed.jpg",
+ "sheet-pan-chicken-fajitas": "fajitas-photo-day21-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -598,6 +608,7 @@ HERO_CROP = {
  "high-protein-overnight-oats-with-chia": (0.30, 0.90),
  "ground-beef-taco-bowl-high-protein": (0.0, 1.0),
  "buffalo-chicken-mac-and-cheese": (0.0, 1.0),
+ "sheet-pan-chicken-fajitas": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -622,6 +633,7 @@ PUBLISHED = {
  "ground-turkey-sweet-potato-skillet": "2026-12-22",
  "ground-beef-taco-bowl-high-protein": "2026-12-23",
  "buffalo-chicken-mac-and-cheese": "2026-12-23",
+ "sheet-pan-chicken-fajitas": "2026-12-24",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -976,6 +988,10 @@ UNIQUE_CONTENT = {
   why="High protein mac and cheese and buffalo chicken pasta are both all over the protein pasta search on Pinterest right now, and this skillet combines the two ideas that actually work. Regular mac and cheese is a side dish pretending to be dinner. Here 300g of buffalo-sauced chicken strips sit on top of a cottage cheese and cheddar sauce that coats every elbow, with crispy turkey bacon bits and celery crunch for the full wings-and-ranch experience, reaching 58g protein per serving in 30 minutes across two portions.",
   tips="Blend the cottage cheese until it is completely smooth before it meets the pan, because any remaining curds stay visible in the finished sauce. Keep the sauce off a hard boil once the cheese blend goes in or it splits and turns grainy. Save more pasta water than you think you need: mac and cheese sauce thickens as it sits, and a splash of hot pasta water brings it back to glossy in seconds, especially when you reheat the second portion.",
   storage="This mac and cheese meal preps well for up to 3 days in the fridge, and the buffalo flavour deepens overnight. Reheat it gently with a splash of milk or water, stirring halfway, so the cottage cheese sauce loosens instead of clumping, and add a fresh drizzle of hot sauce after reheating because the heat mellows in the fridge. Keep the celery and spring onions separate and scatter them on fresh for crunch. Freezing is not ideal because the creamy sauce can split when thawed."),
+ "sheet-pan-chicken-fajitas": dict(
+  why="Sheet pan chicken fajitas keep trending on Pinterest because they solve the weeknight problem gym guys actually have: a high-protein dinner with almost no washing up. Restaurant fajitas hide a lot of oil and a small amount of chicken under a mountain of peppers. This version uses 340g of chicken breast across two servings, adds black beans to every tortilla and swaps sour cream for lime Greek yogurt, reaching 54g protein per serving in 30 minutes while the oven does the work.",
+  tips="Spread the peppers and onion in one layer with gaps between the pieces, because crowded vegetables steam instead of charring and you lose the blistered edges that make fajitas taste like fajitas. Slice the chicken only after a 5-minute rest, and cut it thick so the strips stay juicy. Warm the tortillas properly - a cold tortilla cracks and makes the whole meal feel like a compromise.",
+  storage="Store the sliced chicken, peppers, onion and black beans together in the fridge for up to 3 days, and keep the tortillas and lime yogurt separate. Reheat the chicken and vegetables in a hot pan for 3 to 4 minutes so the pepper edges crisp again instead of going soft in the microwave. The chicken, pepper and bean mixture freezes well for up to 2 months; warm fresh tortillas and make the yogurt drizzle when you serve."),
 }
 
 
