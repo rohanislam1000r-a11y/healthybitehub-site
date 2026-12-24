@@ -411,6 +411,15 @@ dict(slug="buffalo-chicken-mac-and-cheese", title="Buffalo Chicken Mac & Cheese 
       ingredients=["340g chicken breast","2 bell peppers (1 red, 1 green), sliced into strips","1 large onion, sliced into wedges","1 cup canned black beans, drained and rinsed","4 small flour tortillas","100g Greek yogurt","1 lime, half juiced and half cut into wedges","2 tbsp chopped fresh coriander","1 tbsp olive oil","2 tsp smoked paprika","1 tsp ground cumin","1 tsp garlic powder","1/2 tsp chilli powder","1/2 tsp dried oregano","Salt and black pepper"],
       steps=["Heat the oven to 220C (200C fan) and line a large sheet pan. Toss the pepper strips and onion wedges with half the olive oil, half the spices, salt and pepper, then spread them in one layer with space between the pieces. Crowding is the enemy here: vegetables packed tight steam in their own juice instead of charring at the edges, and those charred edges are the fajita flavour.","Rub the chicken breasts with the remaining olive oil and spices until every side is coated. Lay them on top of the vegetables and roast for 18 to 20 minutes, until the chicken is cooked through and the peppers have blistered, blackened tips. One pan, no flipping, no standing over a stove - that is why sheet pan fajitas are all over Pinterest right now.","While the pan roasts, warm the black beans in a small pan with a pinch of cumin and salt for 3 minutes, and whisk the Greek yogurt with the lime juice and a pinch of salt until it drizzles. The beans quietly add protein and fibre to every tortilla, and the yogurt gives you the cool, tangy topping sour cream usually provides, with protein instead of just fat.","Rest the chicken for 5 minutes on a board, then slice it thickly against the grain. Resting keeps the juices in the meat, and slicing after resting means the strips stay juicy instead of leaking onto the pan. Tip any board juices back over the peppers - that is free flavour.","Warm the tortillas in a dry pan for 20 seconds per side, then build: black beans first, then peppers and onion, then the sliced chicken, a drizzle of lime yogurt and fresh coriander. Two tortillas per serving gives you 54g protein in 30 minutes, with the second portion already handled for tomorrow."],
       products=[("Baking Sheet Tray","rimmed baking sheet tray"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="garlic-butter-chicken-bites-bowl", title="Garlic Butter Chicken Bites - 54g Protein, 20 Minutes",
+      cat="20 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-garlic-butter-chicken-bites.jpg",
+      prep=8, cook=12, servings=1, protein=54, cal=640, carbs=58, fat=20,
+      desc="Garlic butter chicken bites bowl with jasmine rice and broccoli — 54g protein in 20 minutes, easy high-protein gym dinner for busy nights.",
+      hero="garlic butter chicken bites beside white jasmine rice and broccoli florets on a grey plate",
+      main="chicken breast", base="jasmine rice",
+      ingredients=["170g chicken breast, cut into bite-size cubes","1 cup cooked jasmine rice","1 1/2 cups broccoli florets","15g butter","4 garlic cloves, finely minced","1 tbsp soy sauce","1 tsp honey","1/2 tsp smoked paprika","1/2 tsp garlic powder","1 tsp olive oil","2 spring onions, sliced","1 tsp sesame seeds","Salt and black pepper"],
+      steps=["Pat the chicken cubes dry with kitchen paper and season with the smoked paprika, garlic powder, salt and pepper. Dry chicken is the whole secret to garlic butter chicken bites: wet chicken steams in the pan and never gets the golden crust that holds the sauce.","Heat the olive oil in a wide pan over medium-high heat and add the chicken in one layer. Leave it completely alone for 3 to 4 minutes until the underside is deep golden, then turn and cook for 3 to 4 more minutes until cooked through. Bite-size pieces mean more crust per bite, which is why this format beats a plain chicken breast every time.","While the chicken sears, steam or microwave the broccoli for 3 minutes until bright green and just tender. Broccoli that still has bite is what makes this bowl feel fresh next to the rich garlic butter, so stop before it goes soft and dull.","Turn the heat down to low, push the chicken to one side and melt the butter in the empty space. Add the minced garlic and cook for 30 seconds until fragrant but not brown - burnt garlic turns bitter and ruins the sauce. Stir in the soy sauce and honey, then toss everything together for 1 minute until the bites look glossy and coated.","Serve the garlic butter chicken bites over the jasmine rice with the broccoli alongside, spooning every drop of pan sauce over the rice. Finish with spring onions and sesame seeds - 54g protein in 20 minutes, with a sauce you will want to put on everything."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -594,6 +603,7 @@ HERO_SRC = {
  "ground-beef-taco-bowl-high-protein": "taco-photo-day20-framed.jpg",
  "buffalo-chicken-mac-and-cheese": "buffalomac-photo-day20-framed.jpg",
  "sheet-pan-chicken-fajitas": "fajitas-photo-day21-framed.jpg",
+ "garlic-butter-chicken-bites-bowl": "garlicchicken-photo-day21-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -609,6 +619,7 @@ HERO_CROP = {
  "ground-beef-taco-bowl-high-protein": (0.0, 1.0),
  "buffalo-chicken-mac-and-cheese": (0.0, 1.0),
  "sheet-pan-chicken-fajitas": (0.0, 1.0),
+ "garlic-butter-chicken-bites-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -634,6 +645,7 @@ PUBLISHED = {
  "ground-beef-taco-bowl-high-protein": "2026-12-23",
  "buffalo-chicken-mac-and-cheese": "2026-12-23",
  "sheet-pan-chicken-fajitas": "2026-12-24",
+ "garlic-butter-chicken-bites-bowl": "2026-12-24",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -992,6 +1004,10 @@ UNIQUE_CONTENT = {
   why="Sheet pan chicken fajitas keep trending on Pinterest because they solve the weeknight problem gym guys actually have: a high-protein dinner with almost no washing up. Restaurant fajitas hide a lot of oil and a small amount of chicken under a mountain of peppers. This version uses 340g of chicken breast across two servings, adds black beans to every tortilla and swaps sour cream for lime Greek yogurt, reaching 54g protein per serving in 30 minutes while the oven does the work.",
   tips="Spread the peppers and onion in one layer with gaps between the pieces, because crowded vegetables steam instead of charring and you lose the blistered edges that make fajitas taste like fajitas. Slice the chicken only after a 5-minute rest, and cut it thick so the strips stay juicy. Warm the tortillas properly - a cold tortilla cracks and makes the whole meal feel like a compromise.",
   storage="Store the sliced chicken, peppers, onion and black beans together in the fridge for up to 3 days, and keep the tortillas and lime yogurt separate. Reheat the chicken and vegetables in a hot pan for 3 to 4 minutes so the pepper edges crisp again instead of going soft in the microwave. The chicken, pepper and bean mixture freezes well for up to 2 months; warm fresh tortillas and make the yogurt drizzle when you serve."),
+"garlic-butter-chicken-bites-bowl": dict(
+  why="Garlic butter chicken bites are one of the most saved chicken ideas on Pinterest right now, and for good reason: bite-size chicken means more golden crust in every mouthful than a whole breast ever gives you. This bowl keeps the butter honest at 15g, adds soy and honey for a glossy savoury-sweet glaze, and pairs 170g of chicken with jasmine rice and broccoli to reach 54g protein in 20 minutes - a proper gym dinner that tastes like takeout.",
+  tips="Pat the chicken cubes completely dry before they hit the pan, because surface moisture is what stops the crust forming. Do not move the pieces for the first 3 to 4 minutes. Add the garlic only after the heat drops and give it 30 seconds - garlic cooked hard in butter goes bitter fast. Spoon the pan sauce over the rice, not just the chicken, so none of the flavour is left behind.",
+  storage="This bowl meal preps well for up to 3 days in the fridge with the chicken, rice and broccoli together. Reheat it covered with a splash of water so the rice steams and the garlic butter sauce loosens instead of clumping. The chicken bites and rice freeze well for up to 2 months, but add fresh broccoli when you serve because frozen-then-reheated broccoli goes soft and dull."),
 }
 
 
