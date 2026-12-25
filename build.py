@@ -420,6 +420,15 @@ dict(slug="garlic-butter-chicken-bites-bowl", title="Garlic Butter Chicken Bites
       ingredients=["170g chicken breast, cut into bite-size cubes","1 cup cooked jasmine rice","1 1/2 cups broccoli florets","15g butter","4 garlic cloves, finely minced","1 tbsp soy sauce","1 tsp honey","1/2 tsp smoked paprika","1/2 tsp garlic powder","1 tsp olive oil","2 spring onions, sliced","1 tsp sesame seeds","Salt and black pepper"],
       steps=["Pat the chicken cubes dry with kitchen paper and season with the smoked paprika, garlic powder, salt and pepper. Dry chicken is the whole secret to garlic butter chicken bites: wet chicken steams in the pan and never gets the golden crust that holds the sauce.","Heat the olive oil in a wide pan over medium-high heat and add the chicken in one layer. Leave it completely alone for 3 to 4 minutes until the underside is deep golden, then turn and cook for 3 to 4 more minutes until cooked through. Bite-size pieces mean more crust per bite, which is why this format beats a plain chicken breast every time.","While the chicken sears, steam or microwave the broccoli for 3 minutes until bright green and just tender. Broccoli that still has bite is what makes this bowl feel fresh next to the rich garlic butter, so stop before it goes soft and dull.","Turn the heat down to low, push the chicken to one side and melt the butter in the empty space. Add the minced garlic and cook for 30 seconds until fragrant but not brown - burnt garlic turns bitter and ruins the sauce. Stir in the soy sauce and honey, then toss everything together for 1 minute until the bites look glossy and coated.","Serve the garlic butter chicken bites over the jasmine rice with the broccoli alongside, spooning every drop of pan sauce over the rice. Finish with spring onions and sesame seeds - 54g protein in 20 minutes, with a sauce you will want to put on everything."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="leftover-turkey-fried-rice", title="Leftover Turkey Fried Rice - 50g Protein, 15 Minutes",
+      cat="15 Min", board="15 Minute Easy Protein Recipes", img="HealthyBiteHub-pin-leftover-turkey-fried-rice.jpg",
+      prep=5, cook=10, servings=1, protein=50, cal=570, carbs=52, fat=16,
+      desc="Leftover turkey fried rice with egg, peas and spring onion — 50g protein in 15 minutes, easy high-protein gym dinner from Christmas leftovers.",
+      hero="golden fried rice with turkey pieces, scrambled egg, peas and spring onion in a bowl",
+      main="leftover turkey and egg", base="cooked rice",
+      ingredients=["120g leftover cooked turkey, shredded or diced","1 cup cold cooked rice","1 large egg, beaten","80g frozen peas","1/2 red bell pepper, sliced","1/2 yellow bell pepper, sliced","2 spring onions, sliced","2 garlic cloves, finely minced","1 tsp fresh ginger, grated (optional)","1 tbsp soy sauce","1 tsp sesame oil","1 tsp olive oil","Chilli sauce, to serve (optional)","Black pepper"],
+      steps=["Break up the cold cooked rice with wet fingers so there are no hard clumps. Cold, day-old rice is the whole secret of leftover turkey fried rice: fresh warm rice steams and turns sticky in the pan, while cold grains stay separate and fry properly, which is exactly why Christmas leftovers make better fried rice than rice cooked today.","Heat the olive oil in a wide pan or wok over medium-high heat. Pour in the beaten egg, let it set for 20 seconds, then scramble it into soft ribbons and push it to one side. Cooking the egg first keeps it fluffy instead of coating every grain of rice in a thin, rubbery layer.","Add the garlic, ginger and the white parts of the spring onions to the empty side of the pan and cook for 30 seconds until fragrant. Add the shredded turkey and frozen peas and stir-fry for 2 to 3 minutes, just until the turkey is hot through and starting to catch golden edges - leftover turkey is already cooked, so you are crisping it, not cooking it again.","Tip in the rice and spread it across the pan in one layer. Leave it completely alone for 2 minutes so the bottom grains toast, then toss everything together with the egg. That quiet 2 minutes is where fried rice gets its flavour, and stirring too early is why homemade versions taste steamed instead of fried.","Pour the soy sauce around the hot edge of the pan, not over the rice, so it sizzles and seasons evenly. Toss for 1 more minute, turn off the heat, then stir in the sesame oil, spring onion greens, black pepper, with chilli sauce on the side. Sesame oil goes in off the heat because its flavour burns away in a hot pan. Serve straight away - 50g protein in 15 minutes from food that was already in your fridge."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -604,6 +613,7 @@ HERO_SRC = {
  "buffalo-chicken-mac-and-cheese": "buffalomac-photo-day20-framed.jpg",
  "sheet-pan-chicken-fajitas": "fajitas-photo-day21-framed.jpg",
  "garlic-butter-chicken-bites-bowl": "garlicchicken-photo-day21-framed.jpg",
+ "leftover-turkey-fried-rice": "turkeyrice-photo-day22-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -620,6 +630,7 @@ HERO_CROP = {
  "buffalo-chicken-mac-and-cheese": (0.0, 1.0),
  "sheet-pan-chicken-fajitas": (0.0, 1.0),
  "garlic-butter-chicken-bites-bowl": (0.0, 1.0),
+ "leftover-turkey-fried-rice": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -646,6 +657,7 @@ PUBLISHED = {
  "buffalo-chicken-mac-and-cheese": "2026-12-23",
  "sheet-pan-chicken-fajitas": "2026-12-24",
  "garlic-butter-chicken-bites-bowl": "2026-12-24",
+ "leftover-turkey-fried-rice": "2026-12-25",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1008,6 +1020,10 @@ UNIQUE_CONTENT = {
   why="Garlic butter chicken bites are one of the most saved chicken ideas on Pinterest right now, and for good reason: bite-size chicken means more golden crust in every mouthful than a whole breast ever gives you. This bowl keeps the butter honest at 15g, adds soy and honey for a glossy savoury-sweet glaze, and pairs 170g of chicken with jasmine rice and broccoli to reach 54g protein in 20 minutes - a proper gym dinner that tastes like takeout.",
   tips="Pat the chicken cubes completely dry before they hit the pan, because surface moisture is what stops the crust forming. Do not move the pieces for the first 3 to 4 minutes. Add the garlic only after the heat drops and give it 30 seconds - garlic cooked hard in butter goes bitter fast. Spoon the pan sauce over the rice, not just the chicken, so none of the flavour is left behind.",
   storage="This bowl meal preps well for up to 3 days in the fridge with the chicken, rice and broccoli together. Reheat it covered with a splash of water so the rice steams and the garlic butter sauce loosens instead of clumping. The chicken bites and rice freeze well for up to 2 months, but add fresh broccoli when you serve because frozen-then-reheated broccoli goes soft and dull."),
+"leftover-turkey-fried-rice": dict(
+  why="Every Christmas fridge has the same two things on December 25: a plate of leftover turkey and a box of cold rice nobody knows what to do with. Together they are the best high-protein meal of the whole holiday. Cold rice fries better than fresh rice, shredded turkey crisps at the edges in minutes, and one egg plus peas take the bowl to 50g protein in 15 minutes. It tastes like takeaway fried rice, costs almost nothing, and saves the most expensive leftovers of the year from the bin.",
+  tips="Use rice that is properly cold and break up every clump before it hits the pan, because clumps steam instead of frying. Do not stir the rice for the first 2 minutes - the toasted bottom layer is the flavour. Add the soy sauce around the hot edge of the pan so it sizzles instead of soaking one spot, and keep the sesame oil for off the heat or its flavour disappears. If your turkey is dry breast meat, add a splash of water with the peas so it steams back to juicy.",
+  storage="Eat it fresh if you can, because fried rice is at its best straight from the pan. Leftovers keep in the fridge for up to 2 days - remember the turkey was already cooked once, so do not stretch it further. Reheat in a hot pan with a splash of water until steaming hot all the way through, and only reheat it once. Do not freeze this one; the egg and peas lose their texture and the turkey dries out."),
 }
 
 
