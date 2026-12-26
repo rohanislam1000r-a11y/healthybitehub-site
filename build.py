@@ -848,8 +848,10 @@ def page(path, title, desc, body, extra_head="", og_image="/assets/images/logo.j
 <meta name="description" content="{html.escape(meta_desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1f4224">
-<link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg">
-<link rel="apple-touch-icon" href="/assets/images/logo.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="p:domain_verify" content="1d8aa158fc91bae6f0dda218a36611f9"/>
 <meta name="google-site-verification" content="7f_o4Ci0hw1gh9tDPbGRPa3aGHLdk3hFtviq-uJJCII"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script>
@@ -1220,6 +1222,11 @@ def main():
         if im.size[0] > max_w: im = im.resize((max_w, int(im.size[1]*max_w/im.size[0])), PILImage.LANCZOS)
         im.save(dst, quality=q, optimize=True)
     opt_jpg(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg"), os.path.join(SITE, "assets/images/logo.jpg"), 400, 82)
+    # favicons (Google needs /favicon.ico + a square png multiple of 48px to show the logo in search)
+    _logo = PILImage.open(os.path.join(IMG_SRC, "HealthyBiteHub-profile-pic.jpg")).convert("RGB")
+    _logo.save(os.path.join(SITE, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    for _sz, _name in ((48, "favicon-48.png"), (192, "favicon-192.png"), (180, "apple-touch-icon.png")):
+        _logo.resize((_sz, _sz), PILImage.LANCZOS).save(os.path.join(SITE, _name), optimize=True)
     # recipe hero images: 16:9, whole dish always visible. A plain 16:9 crop of a tall
     # portrait food photo cuts the top and bottom of the bowl, so instead: take the food
     # region (below any baked-in headline, above any brand line), put the whole region
@@ -1354,7 +1361,7 @@ def main():
 
 def page404():
     newest = "".join(f'<li><a href="/recipes/{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in reversed(RECIPES[-3:]))
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all our high protein recipes, protein bowls and easy gym meals instead."><meta name="robots" content="noindex, follow"><link rel="icon" type="image/jpeg" href="/assets/images/logo.jpg"><script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=9"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all high protein recipes</a>, or try one of the newest:</p><ul>{newest}</ul></section></main>{FOOTER}</body></html>"""
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Page not found | HealthyBiteHub</title><meta name="description" content="This page could not be found on HealthyBiteHub. Browse all our high protein recipes, protein bowls and easy gym meals instead."><meta name="robots" content="noindex, follow"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-G1Q9DS3TP7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G1Q9DS3TP7');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/style.css?v=9"></head><body>{header()}<main><section class="wrap prose"><h1>Page not found</h1><p>That recipe has left the kitchen. <a href="/recipes/">Browse all high protein recipes</a>, or try one of the newest:</p><ul>{newest}</ul></section></main>{FOOTER}</body></html>"""
 
 CSS = """:root{--cream:#f7f2e3;--cream-soft:#fbf7ec;--deep:#1f4224;--green:#2f5d33;--terra:#c85a1e;--terra-dark:#a94a15;--ink:#2c332a;--muted:#5f6a5c;--line:#e6dec8;--tint:#e9efdf;--card:#fffdf7}
 *{box-sizing:border-box}body{margin:0;font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
