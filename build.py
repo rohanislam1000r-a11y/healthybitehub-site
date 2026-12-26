@@ -451,6 +451,19 @@ dict(slug="honey-garlic-chicken-bowl", title="Honey Garlic Chicken Bowl - 56g Pr
              "Turn the heat down to low and add the minced garlic to the pan for 30 seconds until fragrant but not brown. Pour in the honey, soy sauce and rice vinegar and let it bubble for 1 minute, then stir in the cornflour slurry. The sauce will turn glossy and thick enough to coat the back of a spoon almost immediately - that shine is the whole look of a honey garlic chicken bowl, and it comes from the cornflour, not from extra honey.",
              "Toss the chicken through the glaze for 1 minute until every piece looks lacquered, then serve it beside the jasmine rice dome. Spoon any extra sauce over the chicken, finish with fresh parsley and the chilli flakes if you like heat, and eat it while the glaze is still sticky - 56g protein in 25 minutes, sweet, salty and garlicky in every bite."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="creamy-cajun-chicken-pasta", title="Creamy Cajun Chicken Pasta - 62g Protein, 30 Minutes",
+      cat="30 Min", board="45 Minute Meal Prep Recipes", img="HealthyBiteHub-pin-creamy-cajun-chicken-pasta.jpg",
+      prep=10, cook=20, servings=2, protein=62, cal=690, carbs=64, fat=20,
+      desc="Creamy Cajun chicken pasta with peppers and cottage cheese sauce — 62g protein in 30 minutes, easy high-protein meal prep dinner.",
+      hero="creamy Cajun penne pasta topped with sliced spiced chicken, paprika and parsley in a bowl",
+      main="chicken breast and cottage cheese", base="penne pasta",
+      ingredients=["300g chicken breast, cut into bite-size pieces","140g penne pasta (dry weight)","150g cottage cheese","60g Greek yogurt","1 red bell pepper, sliced","1 green bell pepper, sliced","1 small onion, finely diced","3 garlic cloves, minced","2 tsp Cajun seasoning, divided","30g parmesan, finely grated","1 tsp olive oil","2 tbsp chopped fresh parsley","Salt and black pepper"],
+      steps=["Cook the penne in well-salted water until just al dente, then save a mug of the pasta water before draining. Creamy Cajun chicken pasta is one of the most saved meal prep bowls on Pinterest right now because it eats like restaurant pasta but portions like gym food. That starchy pasta water is the quiet ingredient: it turns the blended cottage cheese into a sauce that clings to every tube instead of sitting thin at the bottom of the pan.",
+             "Toss the chicken pieces with half the Cajun seasoning, salt and pepper. Sear them in the olive oil over medium-high heat for 4 to 5 minutes until deeply golden with darkened spice edges, then set them aside. Cajun seasoning needs direct contact with a hot pan to bloom - the paprika and herbs toast in the oil and that toasted crust is where the smoky flavour of the whole dish comes from.",
+             "In the same pan, cook the onion and bell peppers for 4 minutes until softened with charred edges, then add the garlic and the remaining Cajun seasoning for 30 seconds. The peppers are the classic Cajun trinity partner here: sweet, soft and colourful against the creamy sauce, and cooking them in the chicken pan picks up every browned spice bit left behind.",
+             "Blend the cottage cheese and Greek yogurt until completely smooth. Take the pan off the heat, pour the blend over the peppers with a splash of hot pasta water, and stir until it turns into a glossy, pale-orange sauce. This is the high-protein trick: blended cottage cheese gives you a creamy pasta sauce with far more protein than double cream, and the Cajun spices mean nobody tastes cottage cheese at all. Keep it off a hard boil or the sauce can split.",
+             "Fold the penne and chicken through the sauce, loosening with pasta water a spoon at a time until every piece shines. Stir in half the parmesan, then serve with the rest on top and plenty of fresh parsley - 62g protein per serving in 30 minutes, spicy and creamy, with the second portion already boxed for tomorrow."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Personal Blender","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -636,6 +649,7 @@ HERO_SRC = {
  "sheet-pan-chicken-fajitas": "fajitas-photo-day21-framed.jpg",
  "garlic-butter-chicken-bites-bowl": "garlicchicken-photo-day21-framed.jpg",
  "mediterranean-chicken-rice-bowl": "mediterranean-photo-day22-framed.jpg",
+ "creamy-cajun-chicken-pasta": "cajun-photo-day23-framed.jpg",
  "honey-garlic-chicken-bowl": "honeygarlic-photo-day23-framed.jpg",
  "leftover-turkey-fried-rice": "turkeyrice-photo-day22-framed.jpg",
 }
@@ -655,6 +669,7 @@ HERO_CROP = {
  "sheet-pan-chicken-fajitas": (0.0, 1.0),
  "garlic-butter-chicken-bites-bowl": (0.0, 1.0),
  "mediterranean-chicken-rice-bowl": (0.0, 1.0),
+ "creamy-cajun-chicken-pasta": (0.0, 1.0),
  "honey-garlic-chicken-bowl": (0.0, 1.0),
  "leftover-turkey-fried-rice": (0.0, 1.0),
 }
@@ -684,6 +699,7 @@ PUBLISHED = {
  "sheet-pan-chicken-fajitas": "2026-12-24",
  "garlic-butter-chicken-bites-bowl": "2026-12-24",
  "mediterranean-chicken-rice-bowl": "2026-12-25",
+ "creamy-cajun-chicken-pasta": "2026-12-26",
  "honey-garlic-chicken-bowl": "2026-12-26",
  "leftover-turkey-fried-rice": "2026-12-25",
 }
@@ -1088,6 +1104,10 @@ UNIQUE_CONTENT = {
   why="Honey garlic chicken keeps showing up at the top of the high-protein dinner search because it solves the oldest gym-food problem: plain chicken breast is boring. A two-tablespoon honey and soy glaze, thickened until it shines, turns the same chicken into something sticky and takeaway-like, while jasmine rice and fresh parsley keep the bowl balanced. With 170g of chicken breast doing the heavy lifting, it reaches 56g protein in 25 minutes without a single strange ingredient.",
   tips="Keep the heat low once the honey goes in, because honey scorches fast and burnt honey turns bitter and dark. Add the cornflour slurry a little at a time - the sauce thickens in seconds and you can always add more, but you cannot thin it back without diluting the flavour. If you like heat, a pinch of chilli flakes in the glaze turns this into a hot honey garlic bowl without changing the protein numbers at all.",
   storage="This bowl meal preps well for up to 3 days in the fridge, and the glaze keeps the chicken moist when reheated. Store the rice and chicken together, but keep the parsley separate to add fresh. Reheat in a pan or microwave with a splash of water until steaming hot, which loosens the glaze back to glossy. The cooked chicken and rice freeze well for up to 2 months; add fresh parsley after reheating so it still looks and tastes fresh."),
+"creamy-cajun-chicken-pasta": dict(
+  why="Creamy Cajun chicken pasta is the meal prep answer for people who are tired of chicken and rice. The Cajun spice crust on the chicken, sweet peppers and a sauce that actually coats the penne make it taste like a restaurant plate, while 300g of chicken breast and a blended cottage cheese sauce quietly take each serving to 62g protein in 30 minutes. It reheats better than most pasta, which is exactly why it keeps getting saved as a weekly meal prep bowl.",
+  tips="Blend the cottage cheese until it is completely smooth before it meets the pan, because any lumps stay lumpy in the finished sauce. Keep the sauce off a hard boil once the dairy goes in - gentle heat and hot pasta water are enough, and boiling is what makes yogurt-based sauces split. Taste your Cajun seasoning first: blends vary a lot in salt and heat, so adjust the extra salt at the end rather than at the start.",
+  storage="This pasta meal preps for up to 3 days in the fridge, and the Cajun flavour settles into the sauce overnight. The penne will drink up some sauce as it sits, so reheat each portion with a splash of milk or water, covered, until steaming hot, then stir well to bring the creaminess back. Add the parsley fresh after reheating. It can be frozen for up to 2 months, but the peppers soften a lot, so fridge meal prep is where this one shines."),
 }
 
 
