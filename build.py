@@ -438,6 +438,19 @@ dict(slug="mediterranean-chicken-rice-bowl", title="Mediterranean Chicken Bowl -
       ingredients=["170g chicken breast, cut into strips","1 cup cooked turmeric rice","150g potato, cut into wedges","100g Greek yogurt","1 garlic clove, finely grated","1/2 lemon, juiced, plus a wedge to serve","1/2 cucumber, diced","1 tomato, diced","1/4 red onion, thinly sliced","2 tsp shawarma spice mix (or paprika, cumin, turmeric and cinnamon)","1 tsp olive oil","2 tbsp chopped fresh parsley","Salt and black pepper"],
       steps=["Toss the potato wedges with half the olive oil, salt, pepper and a pinch of the shawarma spice, then air-fry or roast at 220C (200C fan) for 18 to 20 minutes until crisp at the edges. Mediterranean chicken rice bowls are one of the most saved meal prep ideas on Pinterest right now, and the crispy potato wedges are what make this version feel like a proper plate instead of plain chicken and rice.","While the potatoes cook, rub the chicken strips with the remaining olive oil and shawarma spice until every piece is coated. The spice mix does the heavy lifting here: paprika and turmeric give the colour, cumin gives the warmth, and a little cinnamon is the background note that makes shawarma taste like shawarma instead of generic spiced chicken.","Sear the chicken in a hot pan for 4 to 5 minutes per side until deeply golden with charred edges and cooked through. Do not move the strips for the first few minutes - that contact with the hot pan is where the flavour crust forms. Rest the chicken for 3 minutes, then slice it thickly so the juices stay in the meat.","Whisk the Greek yogurt with the grated garlic, lemon juice and a pinch of salt until it drizzles. This garlic yogurt sauce replaces the usual mayo-based white sauce and quietly adds about 10g protein to the bowl. Toss the cucumber, tomato and red onion with a squeeze of lemon and a pinch of salt - that sharp, crunchy salad is what cuts through the warm spices.","Build the bowl with turmeric rice first, then the sliced shawarma chicken, potato wedges and cucumber tomato salad in sections. Drizzle the garlic yogurt over everything, finish with parsley and a lemon wedge, and eat it while the potatoes are still crisp - 55g protein in 30 minutes, with every part of the bowl tasting different."],
       products=[("Air Fryer","air fryer"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="honey-garlic-chicken-bowl", title="Honey Garlic Chicken Bowl - 56g Protein, 25 Minutes",
+      cat="25 Min", board="Post Workout Meals", img="HealthyBiteHub-pin-honey-garlic-chicken-bowl.jpg",
+      prep=10, cook=15, servings=1, protein=56, cal=640, carbs=66, fat=16,
+      desc="Honey garlic chicken bowl with jasmine rice, parsley and black sesame — 56g protein in 25 minutes, easy high-protein gym dinner.",
+      hero="glossy honey garlic chicken pieces beside jasmine rice with parsley and black sesame seeds on a white plate",
+      main="chicken breast", base="jasmine rice",
+      ingredients=["170g chicken breast, cut into bite-size pieces","1 cup cooked jasmine rice","1/2 tsp chilli flakes (optional)","3 garlic cloves, finely minced","2 tbsp honey","2 tbsp soy sauce","1 tbsp rice vinegar or lemon juice","1 tsp cornflour mixed with 2 tbsp cold water","1 tsp olive oil","1 tsp black sesame seeds","2 tbsp chopped fresh parsley","1/2 tsp smoked paprika","Salt and black pepper"],
+      steps=["Pat the chicken pieces dry with kitchen paper and season with the smoked paprika, salt and pepper. Honey garlic chicken bowls are one of the most saved high-protein dinners on Pinterest right now, and the reason they work is contrast: sticky, sweet-salty chicken beside plain rice with fresh parsley. Dry chicken is where it starts, because wet chicken steams in the pan and the glaze slides straight off instead of clinging to a golden crust.",
+             "Heat the olive oil in a wide pan over medium-high heat and add the chicken in one layer with space between the pieces. Leave it alone for 4 minutes until the underside is deep golden, then turn and cook for 3 to 4 more minutes until cooked through. Bite-size pieces give you more crust per bite than a whole breast, and that crust is what the honey garlic sauce grabs onto.",
+             "While the chicken sears, fluff the jasmine rice and press it into a small bowl, then turn it out as a neat dome. It sounds like a small thing, but that dome is what makes a honey garlic chicken bowl look like the saved Pinterest version instead of a plain plate of chicken and rice. Sprinkle the black sesame over the rice now, while it is warm, so the seeds stick instead of rolling off.",
+             "Turn the heat down to low and add the minced garlic to the pan for 30 seconds until fragrant but not brown. Pour in the honey, soy sauce and rice vinegar and let it bubble for 1 minute, then stir in the cornflour slurry. The sauce will turn glossy and thick enough to coat the back of a spoon almost immediately - that shine is the whole look of a honey garlic chicken bowl, and it comes from the cornflour, not from extra honey.",
+             "Toss the chicken through the glaze for 1 minute until every piece looks lacquered, then serve it beside the jasmine rice dome. Spoon any extra sauce over the chicken, finish with fresh parsley and the chilli flakes if you like heat, and eat it while the glaze is still sticky - 56g protein in 25 minutes, sweet, salty and garlicky in every bite."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -623,6 +636,7 @@ HERO_SRC = {
  "sheet-pan-chicken-fajitas": "fajitas-photo-day21-framed.jpg",
  "garlic-butter-chicken-bites-bowl": "garlicchicken-photo-day21-framed.jpg",
  "mediterranean-chicken-rice-bowl": "mediterranean-photo-day22-framed.jpg",
+ "honey-garlic-chicken-bowl": "honeygarlic-photo-day23-framed.jpg",
  "leftover-turkey-fried-rice": "turkeyrice-photo-day22-framed.jpg",
 }
 
@@ -641,6 +655,7 @@ HERO_CROP = {
  "sheet-pan-chicken-fajitas": (0.0, 1.0),
  "garlic-butter-chicken-bites-bowl": (0.0, 1.0),
  "mediterranean-chicken-rice-bowl": (0.0, 1.0),
+ "honey-garlic-chicken-bowl": (0.0, 1.0),
  "leftover-turkey-fried-rice": (0.0, 1.0),
 }
 
@@ -669,6 +684,7 @@ PUBLISHED = {
  "sheet-pan-chicken-fajitas": "2026-12-24",
  "garlic-butter-chicken-bites-bowl": "2026-12-24",
  "mediterranean-chicken-rice-bowl": "2026-12-25",
+ "honey-garlic-chicken-bowl": "2026-12-26",
  "leftover-turkey-fried-rice": "2026-12-25",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
@@ -1066,6 +1082,10 @@ UNIQUE_CONTENT = {
   why="The chipotle chicken rice bowl is the burrito-shop order rebuilt at home: smoky chipotle-marinated chicken over cilantro-lime rice with black beans, sweet corn, avocado, tomatoes, lettuce and a cool Greek yogurt drizzle. With 190g of chicken breast it reaches 52g protein and 640 calories in 30 minutes, and every bite gets smoky, fresh and creamy at once - which is exactly why this bowl never feels like diet food.",
   tips="Even 10 minutes in the chipotle and adobo marinade while you prep gives the chicken its deep-red smoky flavour, so coat it first. Rest the chicken 3 minutes before slicing, and warm the beans and corn in the same pan to scrape up the chipotle bits left behind - that residue is free flavour. Stir the lime and coriander through the rice while it is warm so it absorbs instead of sitting on top.",
   storage="Meal prep the sliced chicken, cilantro-lime rice, black beans and corn together for up to 3 days in the fridge, and keep the lettuce, tomatoes and yogurt drizzle in a separate box. Cut the avocado fresh when you eat, because it browns within hours. Reheat the chicken and rice until steaming, then build the bowl with the cold toppings. The chicken, rice and beans freeze well for up to 2 months."),
+"honey-garlic-chicken-bowl": dict(
+  why="Honey garlic chicken keeps showing up at the top of the high-protein dinner search because it solves the oldest gym-food problem: plain chicken breast is boring. A two-tablespoon honey and soy glaze, thickened until it shines, turns the same chicken into something sticky and takeaway-like, while jasmine rice and fresh parsley keep the bowl balanced. With 170g of chicken breast doing the heavy lifting, it reaches 56g protein in 25 minutes without a single strange ingredient.",
+  tips="Keep the heat low once the honey goes in, because honey scorches fast and burnt honey turns bitter and dark. Add the cornflour slurry a little at a time - the sauce thickens in seconds and you can always add more, but you cannot thin it back without diluting the flavour. If you like heat, a pinch of chilli flakes in the glaze turns this into a hot honey garlic bowl without changing the protein numbers at all.",
+  storage="This bowl meal preps well for up to 3 days in the fridge, and the glaze keeps the chicken moist when reheated. Store the rice and chicken together, but keep the parsley separate to add fresh. Reheat in a pan or microwave with a splash of water until steaming hot, which loosens the glaze back to glossy. The cooked chicken and rice freeze well for up to 2 months; add fresh parsley after reheating so it still looks and tastes fresh."),
 }
 
 
