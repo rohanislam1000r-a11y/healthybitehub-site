@@ -477,6 +477,19 @@ dict(slug="coconut-chicken-rice-bowl", title="Coconut Chicken Rice Bowl - 54g Pr
              "Pour in the light coconut milk with a splash of water, season well, and simmer for 6 to 8 minutes until the potato and carrot are tender and the sauce thickens enough to coat a spoon. Light coconut milk keeps this gym-friendly: you still get the creamy coconut flavour, but the protein stays the headline at 54g instead of the fat quietly taking over the bowl.",
              "Spoon the jasmine rice into one side of a wide bowl and the coconut curry sauce and vegetables into the other. Slice the crispy chicken into strips and lay it across the middle, then finish with black and white sesame seeds and sliced spring onion. Serve it straight away while the crumb is still crunchy - 54g protein in 30 minutes, creamy, golden and properly satisfying after training."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="garlic-parmesan-chicken-pasta", title="Garlic Parmesan Chicken Pasta - 60g Protein, 30 Minutes",
+      cat="30 Min", board="High Protein Meals for Gym Guys", img="HealthyBiteHub-pin-garlic-parmesan-chicken-pasta.jpg",
+      prep=10, cook=20, servings=2, protein=60, cal=670, carbs=62, fat=19,
+      desc="Garlic parmesan chicken pasta with cottage cheese sauce, grilled chicken and chives — 60g protein in 30 minutes, easy meal prep.",
+      hero="creamy garlic parmesan pasta in a white bowl topped with grilled chicken, parmesan shavings and chopped chives",
+      main="chicken breast and cottage cheese", base="casarecce pasta",
+      ingredients=["300g chicken breast","140g casarecce or penne pasta (dry weight)","150g cottage cheese","60g Greek yogurt","4 garlic cloves, finely minced","40g parmesan, finely grated, plus shavings to serve","1 tsp Italian seasoning","1/2 tsp smoked paprika","1 tsp olive oil","2 tbsp chopped fresh chives or parsley","Salt and black pepper"],
+      steps=["Cook the pasta in well-salted water until just al dente, then save a mug of the pasta water before draining. Garlic parmesan chicken pasta is sitting near the top of the high-protein meal prep search right now because it eats like a restaurant plate but portions like gym food. That starchy pasta water is the quiet ingredient: it turns blended cottage cheese into a glossy sauce that clings to every twist of pasta instead of pooling at the bottom of the bowl.",
+             "Season the chicken breast with the Italian seasoning, smoked paprika, salt and pepper, then sear it in the olive oil over medium-high heat for 5 to 6 minutes per side until golden with clear grill-style marks and cooked through. Rest it for 3 minutes, then slice it thickly. Slicing the chicken and laying it over the pasta, rather than mixing it in, is what makes a garlic parmesan chicken pasta bowl look generous and keeps the chicken juicy.",
+             "Blend the cottage cheese and Greek yogurt until completely smooth. In the same pan over low heat, cook the minced garlic for 30 seconds until fragrant but not brown - garlic is the headline flavour here, and browned garlic turns bitter fast. Four cloves sounds like a lot, but parmesan and cottage cheese are rich enough to carry it.",
+             "Take the pan off the heat and stir in the blended cottage cheese with a splash of hot pasta water until it turns into a silky, pale sauce. This is the high-protein trick: blended cottage cheese gives you a creamy garlic parmesan sauce with far more protein than double cream, and the garlic and parmesan mean nobody tastes cottage cheese at all. Keep it off a hard boil or the sauce can split.",
+             "Fold the pasta through the sauce, loosening with pasta water a spoon at a time until every piece shines, then stir in most of the grated parmesan. Serve in wide bowls with the sliced grilled chicken on top, parmesan shavings and chopped chives - 60g protein per serving in 30 minutes, garlicky and creamy, with the second portion already boxed for tomorrow."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Personal Blender","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -666,6 +679,7 @@ HERO_SRC = {
  "honey-garlic-chicken-bowl": "honeygarlic-photo-day23-framed.jpg",
  "leftover-turkey-fried-rice": "turkeyrice-photo-day22-framed.jpg",
  "coconut-chicken-rice-bowl": "coconut-photo-day24-framed.jpg",
+ "garlic-parmesan-chicken-pasta": "garlicparm-photo-day24-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -687,6 +701,7 @@ HERO_CROP = {
  "honey-garlic-chicken-bowl": (0.0, 1.0),
  "leftover-turkey-fried-rice": (0.0, 1.0),
  "coconut-chicken-rice-bowl": (0.0, 1.0),
+ "garlic-parmesan-chicken-pasta": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -718,6 +733,7 @@ PUBLISHED = {
  "honey-garlic-chicken-bowl": "2026-12-26",
  "leftover-turkey-fried-rice": "2026-12-25",
  "coconut-chicken-rice-bowl": "2026-12-27",
+ "garlic-parmesan-chicken-pasta": "2026-12-27",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1128,6 +1144,10 @@ UNIQUE_CONTENT = {
   why="Coconut chicken keeps ranking in the high-protein dinner search because it tastes like a takeaway curry while still portioning like gym food. This bowl pairs a crispy panko chicken cutlet with a light coconut curry sauce, carrot, potato and yellow pepper over jasmine rice, so every bite has crunch, creaminess and sweetness together. With 170g of chicken breast at the centre, it reaches 54g protein in 30 minutes without needing a long ingredient list.",
   tips="Keep the sauce beside the chicken, not over it, until the moment you eat - pouring coconut curry over the panko early turns the crisp crust soft. Press the panko on firmly and let the coated chicken sit for 2 minutes before it hits the pan, which helps the crumb stay attached when you turn it. If your curry powder is mild, a pinch of chilli flakes in the sauce lifts the whole bowl without changing the protein numbers.",
   storage="For meal prep, store the rice and coconut curry sauce together but keep the crispy chicken in a separate container for up to 3 days in the fridge. Reheat the sauce and rice until steaming hot, and re-crisp the chicken in a hot dry pan or air fryer for 3 to 4 minutes so the crumb comes back. Add the sesame seeds and spring onion fresh after reheating. The sauce and rice freeze well for up to 2 months; freeze the cooked chicken separately and re-crisp it from thawed."),
+"garlic-parmesan-chicken-pasta": dict(
+  why="Garlic parmesan chicken pasta is the meal prep bowl for people who are tired of chicken and rice. The garlicky, cheesy sauce coats every piece of pasta, the sliced grilled chicken on top makes it feel like a restaurant plate, and 300g of chicken breast with a blended cottage cheese sauce quietly takes each serving to 60g protein in 30 minutes. It reheats better than most creamy pasta, which is exactly why it keeps getting saved as a weekly meal prep dinner.",
+  tips="Blend the cottage cheese until it is completely smooth before it meets the pan, because any lumps stay lumpy in the finished sauce. Cook the garlic low and brief - 30 seconds is enough, and browned garlic will make the whole sauce taste bitter. Grate the parmesan finely so it melts into the sauce instead of clumping, and save the shavings for the top where they stay visible.",
+  storage="This pasta meal preps for up to 3 days in the fridge, and the garlic parmesan flavour settles into the sauce overnight. The pasta will drink up some sauce as it sits, so reheat each portion with a splash of milk or water, covered, until steaming hot, then stir well to bring the creaminess back. Add the chives and parmesan shavings fresh after reheating. It can be frozen for up to 2 months, but the sauce is at its silkiest from fridge meal prep."),
 }
 
 
