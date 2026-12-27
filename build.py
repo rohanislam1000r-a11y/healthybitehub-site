@@ -464,6 +464,19 @@ dict(slug="creamy-cajun-chicken-pasta", title="Creamy Cajun Chicken Pasta - 62g 
              "Blend the cottage cheese and Greek yogurt until completely smooth. Take the pan off the heat, pour the blend over the peppers with a splash of hot pasta water, and stir until it turns into a glossy, pale-orange sauce. This is the high-protein trick: blended cottage cheese gives you a creamy pasta sauce with far more protein than double cream, and the Cajun spices mean nobody tastes cottage cheese at all. Keep it off a hard boil or the sauce can split.",
              "Fold the penne and chicken through the sauce, loosening with pasta water a spoon at a time until every piece shines. Stir in half the parmesan, then serve with the rest on top and plenty of fresh parsley - 62g protein per serving in 30 minutes, spicy and creamy, with the second portion already boxed for tomorrow."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Personal Blender","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="coconut-chicken-rice-bowl", title="Coconut Chicken Rice Bowl - 54g Protein, 30 Minutes",
+      cat="30 Min", board="Chicken Protein Bowls & Gym Meals", img="HealthyBiteHub-pin-coconut-chicken-rice-bowl.jpg",
+      prep=12, cook=18, servings=1, protein=54, cal=680, carbs=68, fat=22,
+      desc="Coconut chicken rice bowl with crispy chicken, carrot, potato and spring onion — 54g protein in 30 minutes, a creamy high-protein gym dinner.",
+      hero="crispy sliced chicken over jasmine rice with golden coconut curry sauce, carrot, potato, sesame seeds and spring onion in a green bowl",
+      main="chicken breast", base="jasmine rice",
+      ingredients=["170g chicken breast, butterflied and flattened","1 cup cooked jasmine rice","120ml light coconut milk","1 small carrot, cut into chunks","1 small potato, cut into chunks","1/2 yellow bell pepper, cut into chunks","1/2 small onion, finely diced","2 garlic cloves, minced","1 tsp curry powder","1/2 tsp turmeric","30g panko breadcrumbs","1 egg, beaten","2 tbsp plain flour","1 tsp olive oil, plus spray oil for the crumb","1 tsp black and white sesame seeds","1 spring onion, finely sliced","Salt and black pepper"],
+      steps=["Flatten the chicken breast to an even thickness, season it, then coat it in flour, beaten egg and panko, pressing the crumbs on firmly. Coconut chicken rice bowls are all over the high-protein dinner search right now, and this version keeps the part people actually crave: a crispy chicken cutlet sliced over rice, with a golden coconut curry sauce pooling beside it instead of soaking the crumb soft. An even thickness means the chicken cooks in minutes and stays juicy inside the crust.",
+             "Cook the crumbed chicken in a hot non-stick pan with the olive oil and a light spray of oil for 4 to 5 minutes per side until deep golden and crisp. Rest it on a rack or kitchen paper while you make the sauce. Resting matters here: slice too soon and the juices run into the crumb, and the whole point of a coconut chicken rice bowl like this is crisp chicken against a creamy sauce.",
+             "In the same pan, soften the onion, carrot, potato and yellow pepper for 5 minutes, then add the garlic, curry powder and turmeric for 30 seconds until fragrant. Those chunky vegetables are what make the sauce look and eat like a proper curry rather than a thin flavoured milk, and the turmeric is where the deep golden colour comes from.",
+             "Pour in the light coconut milk with a splash of water, season well, and simmer for 6 to 8 minutes until the potato and carrot are tender and the sauce thickens enough to coat a spoon. Light coconut milk keeps this gym-friendly: you still get the creamy coconut flavour, but the protein stays the headline at 54g instead of the fat quietly taking over the bowl.",
+             "Spoon the jasmine rice into one side of a wide bowl and the coconut curry sauce and vegetables into the other. Slice the crispy chicken into strips and lay it across the middle, then finish with black and white sesame seeds and sliced spring onion. Serve it straight away while the crumb is still crunchy - 54g protein in 30 minutes, creamy, golden and properly satisfying after training."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -652,6 +665,7 @@ HERO_SRC = {
  "creamy-cajun-chicken-pasta": "cajun-photo-day23-framed.jpg",
  "honey-garlic-chicken-bowl": "honeygarlic-photo-day23-framed.jpg",
  "leftover-turkey-fried-rice": "turkeyrice-photo-day22-framed.jpg",
+ "coconut-chicken-rice-bowl": "coconut-photo-day24-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -672,6 +686,7 @@ HERO_CROP = {
  "creamy-cajun-chicken-pasta": (0.0, 1.0),
  "honey-garlic-chicken-bowl": (0.0, 1.0),
  "leftover-turkey-fried-rice": (0.0, 1.0),
+ "coconut-chicken-rice-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -702,6 +717,7 @@ PUBLISHED = {
  "creamy-cajun-chicken-pasta": "2026-12-26",
  "honey-garlic-chicken-bowl": "2026-12-26",
  "leftover-turkey-fried-rice": "2026-12-25",
+ "coconut-chicken-rice-bowl": "2026-12-27",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1108,6 +1124,10 @@ UNIQUE_CONTENT = {
   why="Creamy Cajun chicken pasta is the meal prep answer for people who are tired of chicken and rice. The Cajun spice crust on the chicken, sweet peppers and a sauce that actually coats the penne make it taste like a restaurant plate, while 300g of chicken breast and a blended cottage cheese sauce quietly take each serving to 62g protein in 30 minutes. It reheats better than most pasta, which is exactly why it keeps getting saved as a weekly meal prep bowl.",
   tips="Blend the cottage cheese until it is completely smooth before it meets the pan, because any lumps stay lumpy in the finished sauce. Keep the sauce off a hard boil once the dairy goes in - gentle heat and hot pasta water are enough, and boiling is what makes yogurt-based sauces split. Taste your Cajun seasoning first: blends vary a lot in salt and heat, so adjust the extra salt at the end rather than at the start.",
   storage="This pasta meal preps for up to 3 days in the fridge, and the Cajun flavour settles into the sauce overnight. The penne will drink up some sauce as it sits, so reheat each portion with a splash of milk or water, covered, until steaming hot, then stir well to bring the creaminess back. Add the parsley fresh after reheating. It can be frozen for up to 2 months, but the peppers soften a lot, so fridge meal prep is where this one shines."),
+"coconut-chicken-rice-bowl": dict(
+  why="Coconut chicken keeps ranking in the high-protein dinner search because it tastes like a takeaway curry while still portioning like gym food. This bowl pairs a crispy panko chicken cutlet with a light coconut curry sauce, carrot, potato and yellow pepper over jasmine rice, so every bite has crunch, creaminess and sweetness together. With 170g of chicken breast at the centre, it reaches 54g protein in 30 minutes without needing a long ingredient list.",
+  tips="Keep the sauce beside the chicken, not over it, until the moment you eat - pouring coconut curry over the panko early turns the crisp crust soft. Press the panko on firmly and let the coated chicken sit for 2 minutes before it hits the pan, which helps the crumb stay attached when you turn it. If your curry powder is mild, a pinch of chilli flakes in the sauce lifts the whole bowl without changing the protein numbers.",
+  storage="For meal prep, store the rice and coconut curry sauce together but keep the crispy chicken in a separate container for up to 3 days in the fridge. Reheat the sauce and rice until steaming hot, and re-crisp the chicken in a hot dry pan or air fryer for 3 to 4 minutes so the crumb comes back. Add the sesame seeds and spring onion fresh after reheating. The sauce and rice freeze well for up to 2 months; freeze the cooked chicken separately and re-crisp it from thawed."),
 }
 
 
