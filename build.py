@@ -503,6 +503,19 @@ dict(slug="chicken-shawarma-bowl", title="Chicken Shawarma Bowl - 56g Protein, 3
              "Warm the cooked basmati rice with a pinch of turmeric and a pinch of salt until it turns pale gold. Turmeric rice is the classic shawarma bowl base: the colour makes the whole plate look like the saved Pinterest version, and the mild earthy flavour sits under the spiced chicken without fighting it. Fluff it with a fork so the grains stay separate instead of clumping under the sauce.",
              "Build the bowl in sections: turmeric rice first, then the charred chicken shawarma strips, then piles of diced cucumber, tomato and red onion. Drizzle the cold garlic yogurt generously over the chicken, scatter the parsley and flaxseeds over the sliced chicken, and serve straight away - 56g protein in 30 minutes, warm spices, cold sauce and crunchy salad in every forkful."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="egg-roll-in-a-bowl", title="Egg Roll in a Bowl - 50g Protein, 20 Minutes",
+      cat="20 Min", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-egg-roll-in-a-bowl.jpg",
+      prep=8, cook=12, servings=2, protein=50, cal=480, carbs=24, fat=19,
+      desc="Egg roll in a bowl with lean ground turkey, cabbage, carrot and sesame — 50g protein in 20 minutes, easy high-protein meal prep.",
+      hero="ground turkey egg roll in a bowl with shredded cabbage, carrot strips, spring onion and sesame seeds",
+      main="lean ground turkey", base="shredded cabbage and carrot",
+      ingredients=["500g lean ground turkey","400g shredded green cabbage","2 carrots, cut into thin strips","3 spring onions, sliced","3 garlic cloves, minced","1 tbsp fresh ginger, grated","3 tbsp low-sodium soy sauce","1 tbsp rice vinegar","2 tsp sesame oil","1 tsp olive oil","1 tsp sesame seeds","1/2 tsp chilli flakes (optional)","Salt and black pepper"],
+      steps=["Heat the olive oil in a large pan or wok over high heat and add the ground turkey in an even layer. Leave it alone for 3 minutes before you start breaking it up. Egg roll in a bowl is sitting at the top of the high-protein meal prep search right now because it tastes like the inside of a takeaway egg roll with none of the wrapping or frying - and that flavour starts with turkey that actually browns instead of steaming grey in its own juices.",
+             "Break the turkey into crumbles and cook for 4 to 5 more minutes until the edges are dark golden and no pink remains. Season with black pepper and the chilli flakes if you like heat. Those browned, slightly crisp crumbles are what make an egg roll bowl eat like a proper filling rather than plain mince, so give them time in the hot pan before anything wet goes in.",
+             "Add the garlic and ginger and stir for 30 seconds until the pan smells like a takeaway kitchen. Garlic and ginger are the two flavours your brain reads as egg roll, and cooking them briefly in the turkey fat spreads them through the whole bowl. Do not let them brown - burnt garlic turns bitter and will sit on top of every other flavour.",
+             "Add the shredded cabbage and carrot strips with the soy sauce and rice vinegar, then toss over high heat for 3 to 4 minutes. You want the cabbage wilted and glossy but still with bite, and the carrot strips bright orange against the green. Cook it longer and the cabbage goes soft and watery; egg roll filling is supposed to have crunch, and that crunch is what keeps a 50g protein bowl feeling like food, not diet food.",
+             "Take the pan off the heat and stir through the sesame oil, then serve in wide bowls topped with sliced spring onion and sesame seeds. The sesame oil goes in last so its nutty flavour stays on top instead of cooking off - 50g protein per serving in 20 minutes, savoury, gingery and crunchy, with the second portion already boxed for tomorrow."],
+      products=[("Large Non-Stick Pan","large non stick frying pan"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -694,6 +707,7 @@ HERO_SRC = {
  "coconut-chicken-rice-bowl": "coconut-photo-day24-framed.jpg",
  "garlic-parmesan-chicken-pasta": "garlicparm-photo-day24-framed.jpg",
  "chicken-shawarma-bowl": "shawarma-photo-day25-framed.jpg",
+ "egg-roll-in-a-bowl": "eggroll-photo-day25-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -717,6 +731,7 @@ HERO_CROP = {
  "coconut-chicken-rice-bowl": (0.0, 1.0),
  "garlic-parmesan-chicken-pasta": (0.0, 1.0),
  "chicken-shawarma-bowl": (0.0, 1.0),
+ "egg-roll-in-a-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -750,6 +765,7 @@ PUBLISHED = {
  "coconut-chicken-rice-bowl": "2026-12-27",
  "garlic-parmesan-chicken-pasta": "2026-12-27",
  "chicken-shawarma-bowl": "2026-12-28",
+ "egg-roll-in-a-bowl": "2026-12-28",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1168,6 +1184,10 @@ UNIQUE_CONTENT = {
   why="A chicken shawarma bowl gives you the wrap-shop flavours - warm cumin, paprika and cinnamon on charred chicken, cold garlic yogurt, crunchy cucumber and tomato - in a bowl that portions like gym food. With 170g of chicken breast plus Greek yogurt in the sauce, it reaches 56g protein in 30 minutes, and the turmeric rice underneath soaks up every bit of spiced pan juice. It is the bowl to make when plain chicken and rice has started to feel like a punishment.",
   tips="Slice the chicken into strips before it meets the spices, not after cooking, so every strip gets coated and chars on more sides. Keep the pan hot and the chicken in one layer; crowded strips steam and the spices turn muddy instead of toasting. If your cinnamon is fresh and strong, use a scant quarter teaspoon - it should sit in the background as warmth, never taste like dessert.",
   storage="This bowl meal preps well for up to 3 days if you keep the parts separate: chicken and turmeric rice in one container, cucumber, tomato and red onion in another, and the garlic yogurt in a small pot. Reheat the chicken and rice until steaming hot, then add the cold salad and sauce fresh so the crunch and contrast survive. The cooked chicken also freezes for up to 2 months; thaw it in the fridge and reheat it in a hot pan to bring back the charred edges."),
+"egg-roll-in-a-bowl": dict(
+  why="Egg roll in a bowl is the meal prep answer for people who love takeaway flavours but not takeaway macros. You get the savoury turkey, cabbage, carrot, ginger and sesame of an egg roll filling, cooked in one pan in 20 minutes, with 500g of lean ground turkey taking each of the two servings to 50g protein. There is no wrapper, no deep frying and almost no chopping if you buy the cabbage pre-shredded, which is exactly why it keeps getting saved.",
+  tips="Use the widest pan you have, because cabbage needs room to wilt in the heat instead of steaming in a pile. Add the soy sauce around the edges of the hot pan rather than straight onto the cabbage, so it sizzles and coats everything instead of pooling at the bottom. If your turkey is very lean, the teaspoon of olive oil at the start is what lets it brown properly instead of sticking and tearing.",
+  storage="This is one of the best fridge meal preps on the site: it keeps for up to 3 days and the ginger and sesame flavour settles into the cabbage overnight. The cabbage softens a little more each day, so if crunch matters to you, cook it for 3 minutes instead of 4 when you know it is for meal prep. Reheat until steaming hot and add fresh spring onion and sesame seeds after reheating. It freezes for up to 2 months, though the cabbage will be softer after thawing."),
 }
 
 
