@@ -490,6 +490,19 @@ dict(slug="garlic-parmesan-chicken-pasta", title="Garlic Parmesan Chicken Pasta 
              "Take the pan off the heat and stir in the blended cottage cheese with a splash of hot pasta water until it turns into a silky, pale sauce. This is the high-protein trick: blended cottage cheese gives you a creamy garlic parmesan sauce with far more protein than double cream, and the garlic and parmesan mean nobody tastes cottage cheese at all. Keep it off a hard boil or the sauce can split.",
              "Fold the pasta through the sauce, loosening with pasta water a spoon at a time until every piece shines, then stir in most of the grated parmesan. Serve in wide bowls with the sliced grilled chicken on top, parmesan shavings and chopped chives - 60g protein per serving in 30 minutes, garlicky and creamy, with the second portion already boxed for tomorrow."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Personal Blender","personal blender for protein shakes"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="chicken-shawarma-bowl", title="Chicken Shawarma Bowl - 56g Protein, 30 Minutes",
+      cat="30 Min", board="High Protein Meals for Gym Guys", img="HealthyBiteHub-pin-chicken-shawarma-bowl.jpg",
+      prep=12, cook=18, servings=1, protein=56, cal=660, carbs=62, fat=18,
+      desc="Chicken shawarma bowl with spiced chicken, turmeric rice, cucumber, tomato and garlic yogurt — 56g protein in 30 minutes, easy gym dinner.",
+      hero="sliced spiced chicken shawarma over turmeric rice with flaxseeds, cucumber tomato salad and garlic yogurt sauce beside the bowl",
+      main="chicken breast and Greek yogurt", base="turmeric rice",
+      ingredients=["170g chicken breast, sliced into strips","1 cup cooked basmati rice","80g Greek yogurt","1/2 cucumber, diced","1 tomato, diced","1/4 red onion, thinly sliced","2 garlic cloves, finely grated","1 tsp ground cumin","1 tsp smoked paprika","1/2 tsp ground turmeric, plus a pinch for the rice","1/2 tsp ground coriander","1/4 tsp ground cinnamon","Juice of 1/2 lemon","1 tsp olive oil","2 tbsp chopped fresh parsley","1 tsp flaxseeds, to finish","Salt and black pepper"],
+      steps=["Toss the chicken strips with the cumin, smoked paprika, turmeric, coriander, cinnamon, half the garlic, half the lemon juice, the olive oil, salt and pepper, then leave them while you chop the salad. Chicken shawarma bowls are showing up in both the high-protein dinner and the meal prep search on Pinterest right now, and the spice mix is the whole point: warm, earthy and slightly sweet from the cinnamon, nothing like plain grilled chicken. Even 10 minutes in the spices while you prep everything else makes a real difference.",
+             "Stir the Greek yogurt with the remaining garlic, the rest of the lemon juice and a pinch of salt, then loosen it with a teaspoon of water until it drizzles. This garlic yogurt sauce is doing two jobs in a chicken shawarma bowl: it cools the warm spices, and the Greek yogurt quietly adds extra protein on top of the chicken. Keep it cold in the fridge until the moment you serve, because cold sauce over hot chicken is the contrast that makes the bowl.",
+             "Cook the chicken strips in a hot non-stick pan in one layer for 4 to 5 minutes, turning once, until the edges char and darken. Do not stir constantly - shawarma chicken needs contact with the hot pan so the spices toast and the edges crisp, the way the meat does on a vertical spit. Thin strips cook fast, so watch the last minute and pull them while they are still juicy inside.",
+             "Warm the cooked basmati rice with a pinch of turmeric and a pinch of salt until it turns pale gold. Turmeric rice is the classic shawarma bowl base: the colour makes the whole plate look like the saved Pinterest version, and the mild earthy flavour sits under the spiced chicken without fighting it. Fluff it with a fork so the grains stay separate instead of clumping under the sauce.",
+             "Build the bowl in sections: turmeric rice first, then the charred chicken shawarma strips, then piles of diced cucumber, tomato and red onion. Drizzle the cold garlic yogurt generously over the chicken, scatter the parsley and flaxseeds over the sliced chicken, and serve straight away - 56g protein in 30 minutes, warm spices, cold sauce and crunchy salad in every forkful."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -680,6 +693,7 @@ HERO_SRC = {
  "leftover-turkey-fried-rice": "turkeyrice-photo-day22-framed.jpg",
  "coconut-chicken-rice-bowl": "coconut-photo-day24-framed.jpg",
  "garlic-parmesan-chicken-pasta": "garlicparm-photo-day24-framed.jpg",
+ "chicken-shawarma-bowl": "shawarma-photo-day25-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -702,6 +716,7 @@ HERO_CROP = {
  "leftover-turkey-fried-rice": (0.0, 1.0),
  "coconut-chicken-rice-bowl": (0.0, 1.0),
  "garlic-parmesan-chicken-pasta": (0.0, 1.0),
+ "chicken-shawarma-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -734,6 +749,7 @@ PUBLISHED = {
  "leftover-turkey-fried-rice": "2026-12-25",
  "coconut-chicken-rice-bowl": "2026-12-27",
  "garlic-parmesan-chicken-pasta": "2026-12-27",
+ "chicken-shawarma-bowl": "2026-12-28",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1148,6 +1164,10 @@ UNIQUE_CONTENT = {
   why="Garlic parmesan chicken pasta is the meal prep bowl for people who are tired of chicken and rice. The garlicky, cheesy sauce coats every piece of pasta, the sliced grilled chicken on top makes it feel like a restaurant plate, and 300g of chicken breast with a blended cottage cheese sauce quietly takes each serving to 60g protein in 30 minutes. It reheats better than most creamy pasta, which is exactly why it keeps getting saved as a weekly meal prep dinner.",
   tips="Blend the cottage cheese until it is completely smooth before it meets the pan, because any lumps stay lumpy in the finished sauce. Cook the garlic low and brief - 30 seconds is enough, and browned garlic will make the whole sauce taste bitter. Grate the parmesan finely so it melts into the sauce instead of clumping, and save the shavings for the top where they stay visible.",
   storage="This pasta meal preps for up to 3 days in the fridge, and the garlic parmesan flavour settles into the sauce overnight. The pasta will drink up some sauce as it sits, so reheat each portion with a splash of milk or water, covered, until steaming hot, then stir well to bring the creaminess back. Add the chives and parmesan shavings fresh after reheating. It can be frozen for up to 2 months, but the sauce is at its silkiest from fridge meal prep."),
+"chicken-shawarma-bowl": dict(
+  why="A chicken shawarma bowl gives you the wrap-shop flavours - warm cumin, paprika and cinnamon on charred chicken, cold garlic yogurt, crunchy cucumber and tomato - in a bowl that portions like gym food. With 170g of chicken breast plus Greek yogurt in the sauce, it reaches 56g protein in 30 minutes, and the turmeric rice underneath soaks up every bit of spiced pan juice. It is the bowl to make when plain chicken and rice has started to feel like a punishment.",
+  tips="Slice the chicken into strips before it meets the spices, not after cooking, so every strip gets coated and chars on more sides. Keep the pan hot and the chicken in one layer; crowded strips steam and the spices turn muddy instead of toasting. If your cinnamon is fresh and strong, use a scant quarter teaspoon - it should sit in the background as warmth, never taste like dessert.",
+  storage="This bowl meal preps well for up to 3 days if you keep the parts separate: chicken and turmeric rice in one container, cucumber, tomato and red onion in another, and the garlic yogurt in a small pot. Reheat the chicken and rice until steaming hot, then add the cold salad and sauce fresh so the crunch and contrast survive. The cooked chicken also freezes for up to 2 months; thaw it in the fridge and reheat it in a hot pan to bring back the charred edges."),
 }
 
 
