@@ -529,6 +529,19 @@ dict(slug="crispy-chicken-sweet-potato-bowl", title="Crispy Chicken Sweet Potato
              "Put the leafy greens and halved cherry tomatoes in a wide bowl and squeeze the lemon juice over them with a pinch of salt. The sharp lemon and fresh greens are not decoration in a crispy chicken sweet potato bowl: they cut through the rich crust and the sweet roasted potato so the last bite tastes as good as the first. Toss them just before serving so the leaves stay crisp.",
              "Pile the roasted sweet potato over the greens, lay the crispy chicken strips on top and scatter the cherry tomatoes around and spoon the beetroot relish in small piles at the edges. Serve straight away while the crust is still crunchy against the soft sweet potato - 54g protein in 30 minutes, crispy, sweet, fresh and filling enough that nobody misses a takeaway."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="steak-fajita-rice-bowl", title="Steak Fajita Rice Bowl - 56g Protein, 30 Minutes",
+      cat="30 Min", board="High Protein Meals for Gym Guys", img="HealthyBiteHub-pin-steak-fajita-rice-bowl.jpg",
+      prep=12, cook=18, servings=2, protein=56, cal=680, carbs=64, fat=21,
+      desc="Steak fajita rice bowl with seared beef strips, peppers, onion and rice — 56g protein in 30 minutes, easy meal prep for gym guys.",
+      hero="sliced steak fajita strips with red and orange peppers and onion beside white rice with sesame seeds in a bowl",
+      main="lean beef steak", base="white rice",
+      ingredients=["400g lean beef steak (sirloin or flank), cut into strips","2 bell peppers (red and orange), sliced","1 onion, sliced","300g cooked white rice","2 garlic cloves, minced","1 tsp smoked paprika","1 tsp ground cumin","1/2 tsp chilli powder","Juice of 1 lime","2 tsp olive oil, divided","2 tbsp chopped fresh coriander or parsley","1 tsp black sesame seeds","Salt and black pepper"],
+      steps=["Toss the beef strips with the smoked paprika, cumin, chilli powder, half the lime juice, salt and pepper, then leave them while you slice the peppers and onion. Steak fajita bowls are ranking in the protein bowl search on Pinterest right now because they eat like a restaurant fajita platter but portion like meal prep. Even 10 minutes in the spices while you prep makes the beef taste seasoned all the way through, not just on the surface.",
+             "Heat half the olive oil in a large pan over high heat until it shimmers, then add the beef strips in one layer. Leave them completely alone for 2 minutes so a dark crust forms, then toss and cook for 2 to 3 more minutes until browned at the edges and still juicy inside. Crowding the pan or stirring constantly steams the steak grey, and grey steak is where fajita bowls go wrong.",
+             "Lift the beef out to a plate and add the remaining olive oil, peppers and onion to the same hot pan. Cook for 5 to 6 minutes, stirring now and then, until the peppers soften with charred edges and the onion turns sweet and golden in the beef juices left behind. Those browned pan juices are free flavour - scrape them up as the vegetables cook.",
+             "Add the garlic for the last 30 seconds, then return the beef and any resting juices to the pan with the rest of the lime juice. Toss everything together for 1 minute so the lime lifts the spices and the beef warms back through without overcooking. Steak fajita strips should still be tender when you bite them, so this final toss is a warm-through, not a second cook.",
+             "Divide the warm white rice between two bowls, pile the steak, peppers and onion beside it, and finish with chopped coriander or parsley and black sesame seeds over the rice. Serve straight away - 56g protein per serving in 30 minutes, smoky, limey and charred at the edges, with the second bowl already boxed for tomorrow."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -722,6 +735,7 @@ HERO_SRC = {
  "chicken-shawarma-bowl": "shawarma-photo-day25-framed.jpg",
  "egg-roll-in-a-bowl": "eggroll-photo-day25-framed.jpg",
  "crispy-chicken-sweet-potato-bowl": "crispy-photo-day26-framed.jpg",
+ "steak-fajita-rice-bowl": "steak-photo-day26-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -747,6 +761,7 @@ HERO_CROP = {
  "chicken-shawarma-bowl": (0.0, 1.0),
  "egg-roll-in-a-bowl": (0.0, 1.0),
  "crispy-chicken-sweet-potato-bowl": (0.0, 1.0),
+ "steak-fajita-rice-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -782,6 +797,7 @@ PUBLISHED = {
  "chicken-shawarma-bowl": "2026-12-28",
  "egg-roll-in-a-bowl": "2026-12-28",
  "crispy-chicken-sweet-potato-bowl": "2026-12-29",
+ "steak-fajita-rice-bowl": "2026-12-29",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1311,6 +1327,10 @@ UNIQUE_CONTENT = {
   why="A crispy chicken sweet potato bowl is the answer when grilled chicken and rice has gone flat but you still need real numbers. Panko gives the chicken a proper crunch without deep frying, roasted sweet potato brings caramelised sweetness and slow carbs, and 170g of chicken breast takes the bowl to 54g protein in 30 minutes. The lemony greens and cherry tomatoes keep it tasting fresh instead of heavy, which is why this combination keeps getting saved.",
   tips="Cut the chicken into thick strips, not thin ones - thin strips dry out before the panko browns. Press the crumbs on with your palm so they stick, and let the coated strips sit for 5 minutes while the sweet potato roasts; that short rest helps the crust set. Spread the sweet potato in one layer with space between the chunks, because crowded sweet potato steams and goes soft instead of caramelising at the edges.",
   storage="The sweet potato and greens keep well, but crispy chicken is best eaten fresh. For meal prep up to 2 days, store the roasted sweet potato and chicken in one container and the greens and tomatoes separately, then reheat the chicken and sweet potato in a hot oven or air fryer for 6 to 8 minutes to bring the crunch back - a microwave will make the crust soft. Add the lemon juice to the greens only when you serve. The cooked chicken freezes for up to 2 months; reheat it from thawed in a hot oven so the panko crisps again."),
+"steak-fajita-rice-bowl": dict(
+  why="A steak fajita rice bowl gives you the sizzling fajita flavours - charred beef strips, sweet peppers, onion, smoked paprika, cumin and lime - in a bowl that portions cleanly for training days. With 400g of lean steak across two servings it reaches 56g protein in 30 minutes, and the white rice underneath catches every bit of spiced pan juice. It is the bowl to make when chicken has started to feel like homework and you want dinner to taste like a treat.",
+  tips="Slice the steak into strips before it meets the pan, and pat them dry first - wet beef steams instead of searing. Get the pan properly hot and cook the strips in one layer; if your pan is small, do the beef in two batches rather than crowding it. Add the lime juice in two stages, half in the marinade and half at the end, so you get both depth and a fresh, bright finish.",
+  storage="This bowl meal preps well for up to 3 days: keep the steak, peppers and onion in one container and the rice in another, or side by side in the same box like the photo. Reheat until steaming hot, ideally in a hot pan for 2 to 3 minutes so the beef edges crisp again instead of going rubbery in a microwave. Add the coriander, sesame seeds and a fresh squeeze of lime after reheating. The cooked steak and peppers freeze for up to 2 months; thaw in the fridge and reheat in a hot pan."),
 }
 
 
