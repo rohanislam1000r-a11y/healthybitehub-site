@@ -789,6 +789,11 @@ PAGE_UPDATED = {
  "korean-ground-beef-rice-bowl": "2026-12-26",
  "sesame-chicken-rice-bowl": "2026-12-26",
  "chipotle-chicken-rice-bowl": "2026-12-26",
+ "15-minute-high-protein-chicken-bowl": "2026-12-29",
+ "30-minute-salmon-protein-bowl": "2026-12-29",
+ "45-minute-meal-prep-for-muscle-gain": "2026-12-29",
+ "15-minute-egg-breakfast": "2026-12-29",
+ "post-workout-protein-meal": "2026-12-29",
 }
 def mod_date(r): return max(pub_date(r), SITE_UPDATED, PAGE_UPDATED.get(r["slug"], ""))
 
@@ -834,7 +839,105 @@ def article_features(r):
 <li><a href="#sources">Sources</a></li>
 </ul></div>"""
 
+# UNIQUE FAQ (user approved 2026-12-26): dish-specific FAQ per recipe, added
+# 5 per audit run. Slug not in dict falls back to the shared pattern below.
+# Progress: ~/workspace/seo/unique-content-progress.md (FAQ section).
+UNIQUE_FAQS = {
+ "15-minute-high-protein-chicken-bowl": [
+  ("How much protein is in the 15 Minute High Protein Chicken Bowl?",
+   "52g per bowl, from 200g of chicken breast plus a boiled egg. That is more than most guys get from a full lunch, and it comes with only 540 calories, so it fits a muscle-gain day and a fat-loss day alike."),
+  ("Can I really make this chicken bowl in 15 minutes?",
+   "Yes, if the quinoa is already cooked. The chicken needs 5 minutes of prep and about 10 minutes in the pan, and everything else is assembly. No cooked quinoa? Microwave a pouch while the chicken sears, or swap in leftover rice from yesterday."),
+  ("Is quinoa better than rice in this bowl?",
+   "Quinoa adds a little extra protein and fibre and has a nutty bite that suits the lemon and paprika. Rice works perfectly well too &mdash; the protein number barely moves, because the chicken and egg do the heavy lifting."),
+  ("Can I meal prep the 15 minute chicken bowl?",
+   "Yes. Cook the chicken and quinoa in a batch and keep them together for up to 3 days; keep the egg unpeeled and the spinach, tomatoes and avocado separate. Cut the avocado fresh when you eat, because it browns in the fridge."),
+  ("How do I stop the chicken in this bowl going dry?",
+   "Three things: pat it dry before seasoning, use a properly hot pan so it browns in 4 to 5 minutes a side instead of steaming, and rest it 2 minutes before slicing against the grain. Dry chicken is almost always overcooked chicken."),
+  ("What can I swap for the avocado in this chicken bowl?",
+   "A spoon of Greek yogurt with lemon gives you the same creamy contrast with extra protein, and hummus works if you want something thicker. You lose the healthy fats, so add a drizzle of olive oil if calories are not a worry."),
+  ("Is this chicken bowl good after a workout?",
+   "It is built for it: 52g of fast, complete protein from chicken and egg, 38g of carbs from the quinoa to refill energy, and it is on the table 15 minutes after you walk in. Eat it within an hour or two of training."),
+  ("Can I freeze this chicken bowl?",
+   "Freeze the cooked chicken and quinoa portions for up to 2 months, but not the spinach, tomatoes, avocado or egg &mdash; they come back watery and sad. Thaw overnight, reheat with a spoon of water, and rebuild with fresh toppings."),
+ ],
+ "30-minute-salmon-protein-bowl": [
+  ("How much protein is in the 30 Minute Salmon Protein Bowl?",
+   "46g per bowl. The 180g salmon fillet provides most of it, and the pumpkin seeds on top add a few extra grams along with crunch. At 610 calories it is a filling main meal, not a light lunch."),
+  ("How do I get crispy salmon skin every time?",
+   "Pat the fillet very dry, put it skin-side down in a cold non-stick pan, then turn the heat to medium and press gently for 10 seconds. Cook it mostly on the skin side for 6 to 7 minutes and flip for just 30 seconds. Wet skin or a ripping-hot pan is what ruins it."),
+  ("Can I use frozen salmon for this bowl?",
+   "Yes. Thaw it overnight in the fridge, then pat it extra dry &mdash; frozen fillets release more water, and water is the enemy of crispy skin. The cooking time stays the same once the fish is fully thawed."),
+  ("Is the sweet potato in this salmon bowl a good carb?",
+   "Yes. One medium sweet potato gives you about 42g of carbs in this bowl, plus fibre and potassium, and it roasts in the same 30 minutes the salmon needs. It is slower, steadier energy than white rice, which suits an evening meal."),
+  ("Why does the kale in this salmon bowl need massaging?",
+   "Raw kale is tough and bitter. Thirty seconds of massaging with olive oil, lemon juice and salt breaks the leaves down until they turn dark and soft, and the lemon cuts the bitterness. Skip it and the bowl eats like a chore."),
+  ("Can I meal prep the salmon bowl ahead?",
+   "For up to 2 days, yes &mdash; store the salmon and sweet potato together and keep the kale and pumpkin seeds separate. Be honest with yourself though: the skin will not stay crispy, so this bowl is at its best cooked fresh."),
+  ("What can I use instead of kale in the salmon bowl?",
+   "Baby spinach needs no massaging and wilts nicely under the warm sweet potato. Rocket (arugula) gives a peppery bite. Either swap keeps the protein and timing exactly the same."),
+  ("Is this salmon bowl good for fat loss?",
+   "It can be. Keep the salmon and kale as written and use half a sweet potato instead of a whole one; you keep 46g of protein and the healthy fats that keep you full, and drop roughly 100 calories."),
+ ],
+ "45-minute-meal-prep-for-muscle-gain": [
+  ("How much protein is in each meal prep box?",
+   "48g per box, from 200g of chicken breast and one boiled egg in every portion. Four boxes from one 45-minute session means four lunches or dinners where the protein target is already handled."),
+  ("How long do the meal prep boxes keep in the fridge?",
+   "Up to 4 days, sealed and refrigerated. Cool everything fully before closing the lids &mdash; sealing warm food traps condensation and makes the rice soggy. Eat one box a day and the batch is finished inside the safe window."),
+  ("Can I freeze the 45 minute meal prep boxes?",
+   "Freeze the chicken and rice portions for up to 2 months, but leave out the egg and broccoli: boiled egg white goes rubbery and broccoli turns mushy after thawing. Add a fresh egg and some frozen veg when you reheat."),
+  ("Why is there an egg in every meal prep box?",
+   "One egg adds about 6g of protein and makes the box feel like a complete meal instead of plain chicken and rice. Boil them a full 9 minutes so the yolks stay firm and slice cleanly over four days."),
+  ("How do I stop meal prep chicken tasting boring by Wednesday?",
+   "The lemon wedge and chilli flakes in each box are there for exactly that &mdash; acid and heat added fresh at eating time wake the whole box up. Rotating a sauce (hot sauce one day, yogurt and lime the next) changes the meal without changing the prep."),
+  ("What if I do not have a rice cooker for this meal prep?",
+   "A pot with a tight lid works fine: rinse the rice, use 1 part rice to 1.5 parts water, simmer on the lowest heat for 12 minutes, then leave it covered off the heat for 10 minutes to steam. Start it first and it is done while you cook the chicken."),
+  ("Can I swap the broccoli in this meal prep for another vegetable?",
+   "Yes. Green beans, carrots or frozen peas all survive 4 days in the fridge and reheat well. Char them briefly like the broccoli so they keep some bite instead of steaming soft."),
+  ("Is this meal prep good for fat loss too?",
+   "Yes. Keep the chicken and egg, and pack a smaller scoop of rice per box. You keep the 48g of protein that protects muscle while cutting the calories that decide fat loss."),
+ ],
+ "15-minute-egg-breakfast": [
+  ("How much protein is in the 15 Minute Egg Breakfast?",
+   "32g, from two eggs plus 100g of cooked chicken breast. That is a proper gym breakfast &mdash; far more than toast or cereal &mdash; in only 430 calories and 15 minutes."),
+  ("How long should I boil the eggs for this breakfast?",
+   "Six and a half minutes in boiling water, then straight into cold water to stop the cooking. If you prefer firm yolks for meal prep, go to 9 minutes. The yolk is the sauce in this bowl, so jammy is worth it."),
+  ("Can I make this egg breakfast without leftover chicken?",
+   "Yes. Swap the chicken for 100g of Greek yogurt on the side, a small tin of tuna, or two extra eggs. Each swap keeps you close to the 32g protein mark; plain eggs alone would leave you short."),
+  ("Is this egg breakfast good before an early workout?",
+   "It works well 60 to 90 minutes before training: solid protein, only 12g of carbs, and nothing heavy sitting in your stomach. If you train within 30 minutes of waking, eat half before and half after."),
+  ("Can I meal prep this egg breakfast?",
+   "Prep the parts, not the bowl. Boiled eggs, cooked chicken and washed spinach and tomatoes keep separately for up to 3 days; assemble in the morning and cut the avocado fresh so it does not brown."),
+  ("What can I use instead of avocado at breakfast?",
+   "A spoon of hummus or Greek yogurt with lemon gives the same creamy contrast. You will lose some healthy fats, so the seeds on top become more important for keeping you full until lunch."),
+  ("Why are there oats in this egg breakfast?",
+   "Just 2 tablespoons &mdash; enough slow carbs and fibre to stop the bowl feeling like a snack, without turning breakfast into porridge. Cooked leftover grains work the same way if you have them."),
+  ("Is the 15 minute egg breakfast good for fat loss?",
+   "Yes. At 430 calories with 32g of protein and healthy fats from the avocado and yolks, it keeps most guys full for 3 to 4 hours, which is what actually protects a calorie deficit."),
+ ],
+ "post-workout-protein-meal": [
+  ("How much protein is in the Post-Workout Protein Meal?",
+   "45g in the bowl itself &mdash; 200g of chicken breast plus a boiled egg &mdash; and the chocolate shake alongside adds roughly another 24g from the protein powder and milk. Together they cover the post-training window properly."),
+  ("How soon after training should I eat this post-workout meal?",
+   "Within an hour or so is ideal, but do not panic about a magic 30-minute window. What matters most is hitting your total protein for the day; this meal simply makes the biggest chunk of it easy."),
+  ("Do I need the protein shake as well as the post-workout bowl?",
+   "No. The bowl alone gives you 45g of protein, which is plenty for one meal. The shake is there for guys who struggle to eat enough overall &mdash; it adds calories and protein without another plate of food."),
+  ("Why microwave the sweet potato in this post-workout meal?",
+   "Speed. A whole sweet potato microwaves soft in 6 to 8 minutes; roasting takes 35 to 40. After training you are tired and hungry, and the faster option is the one that actually gets cooked."),
+  ("Can I swap the chicken in this post-workout meal?",
+   "Turkey breast, lean beef or a salmon fillet all work with the same rice, broccoli and sweet potato base. Keep the portion around 200g and the protein number stays close to 45g."),
+  ("Can I meal prep the post-workout meal?",
+   "Yes &mdash; cook double chicken and rice and the bowl keeps 3 days in the fridge, broccoli included. Keep the egg unpeeled until you eat, and always blend the shake fresh, because it separates and turns chalky in storage."),
+  ("Is this post-workout meal good for fat loss?",
+   "Yes, with two tweaks: skip the shake and halve the rice. The chicken, egg, broccoli and sweet potato still give you 45g of protein and a full plate, at far fewer calories."),
+  ("Can I eat this post-workout meal late in the evening?",
+   "This meal suits late training well: it is ready in 30 minutes, easy to digest, and the carbs from rice and sweet potato help you sleep and refill energy for tomorrow. Just keep the chilli and heavy sauces light if they keep you awake."),
+ ],
+}
+
 def recipe_faqs(r):
+    if r["slug"] in UNIQUE_FAQS:
+        return UNIQUE_FAQS[r["slug"]]
     dish = r["title"].split(" - ")[0]
     faqs = [
         (f"How much protein is in {dish}?",
