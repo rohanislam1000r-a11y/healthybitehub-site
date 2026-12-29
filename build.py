@@ -516,6 +516,19 @@ dict(slug="egg-roll-in-a-bowl", title="Egg Roll in a Bowl - 50g Protein, 20 Minu
              "Add the shredded cabbage and carrot strips with the soy sauce and rice vinegar, then toss over high heat for 3 to 4 minutes. You want the cabbage wilted and glossy but still with bite, and the carrot strips bright orange against the green. Cook it longer and the cabbage goes soft and watery; egg roll filling is supposed to have crunch, and that crunch is what keeps a 50g protein bowl feeling like food, not diet food.",
              "Take the pan off the heat and stir through the sesame oil, then serve in wide bowls topped with sliced spring onion and sesame seeds. The sesame oil goes in last so its nutty flavour stays on top instead of cooking off - 50g protein per serving in 20 minutes, savoury, gingery and crunchy, with the second portion already boxed for tomorrow."],
       products=[("Large Non-Stick Pan","large non stick frying pan"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="crispy-chicken-sweet-potato-bowl", title="Crispy Chicken Sweet Potato - 54g Protein, 30 Minutes",
+      cat="30 Min", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-crispy-chicken-sweet-potato-bowl.jpg",
+      prep=12, cook=18, servings=1, protein=54, cal=640, carbs=58, fat=19,
+      desc="Crispy chicken sweet potato bowl with panko chicken, roasted sweet potato and greens — 54g protein in 30 minutes, easy gym dinner.",
+      hero="crispy panko chicken strips over roasted sweet potato chunks with leafy greens and cherry tomatoes on a plate",
+      main="chicken breast", base="roasted sweet potato",
+      ingredients=["170g chicken breast, cut into thick strips","35g panko breadcrumbs","1 egg, beaten","250g sweet potato, cut into chunks","60g mixed leafy greens","6 cherry tomatoes, halved","1 tsp smoked paprika","1 tsp garlic powder","1/2 tsp dried oregano","2 tsp olive oil, divided","Juice of 1/2 lemon","2 tbsp beetroot relish, to serve","Salt and black pepper"],
+      steps=["Heat the oven to 220C and toss the sweet potato chunks with half the olive oil, half the smoked paprika, salt and pepper on a baking tray. Crispy chicken sweet potato bowls are showing up in the protein bowl search on Pinterest right now because they give you crunch, sweetness and a proper 54g of protein in one plate. Roast the sweet potato for 18 minutes, turning once, until the edges caramelise and darken - those sticky edges are the flavour, so do not pull them early.",
+             "While the sweet potato roasts, season the chicken strips with the garlic powder, oregano, the rest of the paprika, salt and pepper. Dip each strip in the beaten egg, then press it firmly into the panko so the crumbs coat every side. Pressing, not just rolling, is what keeps the crust on the chicken instead of in the pan, and thick strips stay juicy inside while the outside turns crisp.",
+             "Heat the remaining olive oil in a non-stick pan over medium-high heat and cook the crumbed chicken strips for 3 to 4 minutes per side until deep golden and cooked through. Leave them alone for the first 2 minutes on each side - moving crispy chicken too early tears the crust off. You are looking for an even, crunchy shell you can hear when the tongs tap it.",
+             "Put the leafy greens and halved cherry tomatoes in a wide bowl and squeeze the lemon juice over them with a pinch of salt. The sharp lemon and fresh greens are not decoration in a crispy chicken sweet potato bowl: they cut through the rich crust and the sweet roasted potato so the last bite tastes as good as the first. Toss them just before serving so the leaves stay crisp.",
+             "Pile the roasted sweet potato over the greens, lay the crispy chicken strips on top and scatter the cherry tomatoes around and spoon the beetroot relish in small piles at the edges. Serve straight away while the crust is still crunchy against the soft sweet potato - 54g protein in 30 minutes, crispy, sweet, fresh and filling enough that nobody misses a takeaway."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -708,6 +721,7 @@ HERO_SRC = {
  "garlic-parmesan-chicken-pasta": "garlicparm-photo-day24-framed.jpg",
  "chicken-shawarma-bowl": "shawarma-photo-day25-framed.jpg",
  "egg-roll-in-a-bowl": "eggroll-photo-day25-framed.jpg",
+ "crispy-chicken-sweet-potato-bowl": "crispy-photo-day26-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -732,6 +746,7 @@ HERO_CROP = {
  "garlic-parmesan-chicken-pasta": (0.0, 1.0),
  "chicken-shawarma-bowl": (0.0, 1.0),
  "egg-roll-in-a-bowl": (0.0, 1.0),
+ "crispy-chicken-sweet-potato-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -766,6 +781,7 @@ PUBLISHED = {
  "garlic-parmesan-chicken-pasta": "2026-12-27",
  "chicken-shawarma-bowl": "2026-12-28",
  "egg-roll-in-a-bowl": "2026-12-28",
+ "crispy-chicken-sweet-potato-bowl": "2026-12-29",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1291,6 +1307,10 @@ UNIQUE_CONTENT = {
   why="Egg roll in a bowl is the meal prep answer for people who love takeaway flavours but not takeaway macros. You get the savoury turkey, cabbage, carrot, ginger and sesame of an egg roll filling, cooked in one pan in 20 minutes, with 500g of lean ground turkey taking each of the two servings to 50g protein. There is no wrapper, no deep frying and almost no chopping if you buy the cabbage pre-shredded, which is exactly why it keeps getting saved.",
   tips="Use the widest pan you have, because cabbage needs room to wilt in the heat instead of steaming in a pile. Add the soy sauce around the edges of the hot pan rather than straight onto the cabbage, so it sizzles and coats everything instead of pooling at the bottom. If your turkey is very lean, the teaspoon of olive oil at the start is what lets it brown properly instead of sticking and tearing.",
   storage="This is one of the best fridge meal preps on the site: it keeps for up to 3 days and the ginger and sesame flavour settles into the cabbage overnight. The cabbage softens a little more each day, so if crunch matters to you, cook it for 3 minutes instead of 4 when you know it is for meal prep. Reheat until steaming hot and add fresh spring onion and sesame seeds after reheating. It freezes for up to 2 months, though the cabbage will be softer after thawing."),
+"crispy-chicken-sweet-potato-bowl": dict(
+  why="A crispy chicken sweet potato bowl is the answer when grilled chicken and rice has gone flat but you still need real numbers. Panko gives the chicken a proper crunch without deep frying, roasted sweet potato brings caramelised sweetness and slow carbs, and 170g of chicken breast takes the bowl to 54g protein in 30 minutes. The lemony greens and cherry tomatoes keep it tasting fresh instead of heavy, which is why this combination keeps getting saved.",
+  tips="Cut the chicken into thick strips, not thin ones - thin strips dry out before the panko browns. Press the crumbs on with your palm so they stick, and let the coated strips sit for 5 minutes while the sweet potato roasts; that short rest helps the crust set. Spread the sweet potato in one layer with space between the chunks, because crowded sweet potato steams and goes soft instead of caramelising at the edges.",
+  storage="The sweet potato and greens keep well, but crispy chicken is best eaten fresh. For meal prep up to 2 days, store the roasted sweet potato and chicken in one container and the greens and tomatoes separately, then reheat the chicken and sweet potato in a hot oven or air fryer for 6 to 8 minutes to bring the crunch back - a microwave will make the crust soft. Add the lemon juice to the greens only when you serve. The cooked chicken freezes for up to 2 months; reheat it from thawed in a hot oven so the panko crisps again."),
 }
 
 
