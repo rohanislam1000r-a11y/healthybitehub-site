@@ -555,6 +555,19 @@ dict(slug="marry-me-salmon", title="Creamy Marry Me Salmon - 46g Protein, 25 Min
              "Pour in the stock and cream, stir in the Parmesan, and simmer for 2 to 3 minutes until the sauce thickens enough to coat the back of a spoon. Taste it before you add more salt - the sun-dried tomatoes and Parmesan are already salty. The sauce should be pale gold and glossy, exactly the kind you want to spoon over every bite of fish.",
              "Return the salmon to the pan and spoon the creamy sun-dried tomato sauce over the fillets. Simmer gently for 2 minutes, then pile the baby spinach leaves over the top, put a lid on for 30 seconds so they just soften, and serve straight away in wide bowls with plenty of sauce - 46g protein in 25 minutes, creamy, garlicky and rich enough to feel like a restaurant dinner."],
       products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="ground-turkey-teriyaki-bowl", title="Ground Turkey Teriyaki Bowl - 52g Protein, 25 Minutes",
+      cat="30 Min", board="45 Minute Meal Prep Recipes", img="HealthyBiteHub-pin-ground-turkey-teriyaki-bowl.jpg",
+      prep=10, cook=15, servings=2, protein=52, cal=650, carbs=62, fat=18,
+      desc="Ground turkey teriyaki bowl with grated carrot, spring onion and rice — 52g protein in 25 minutes, easy high-protein meal prep for gym guys.",
+      hero="ground turkey teriyaki crumbles with grated carrot and sliced spring onion over white rice in a white bowl",
+      main="lean ground turkey", base="white rice",
+      ingredients=["480g lean ground turkey","300g cooked white rice","1 large carrot, grated","3 spring onions, sliced","3 garlic cloves, minced","1 tbsp fresh ginger, grated","4 tbsp low-sodium soy sauce","2 tbsp honey","1 tbsp rice vinegar","1 tsp sesame oil","1 tsp cornflour mixed with 2 tbsp water","1 tsp olive oil","Salt and black pepper"],
+      steps=["Whisk the soy sauce, honey, rice vinegar, sesame oil, garlic and ginger together in a small bowl. Ground turkey teriyaki bowls are at the top of the high-protein meal prep search on Pinterest right now because they taste like takeaway, portion like meal prep, and hit 52g protein without any complicated cooking. Making the teriyaki sauce yourself takes one minute and keeps the sweetness under your control.",
+             "Heat the olive oil in a large pan over high heat and add the ground turkey in one even layer. Leave it alone for 3 minutes before breaking it up, so the underside browns properly. Lean turkey turns grey and watery if you stir it constantly; those dark, caramelised crumbles are what make a teriyaki bowl taste like the saved photo instead of plain mince.",
+             "Break the turkey into crumbles and cook for 4 to 5 more minutes until browned at the edges and cooked through, seasoning with black pepper. If the pan has a lot of liquid, let it cook off before the sauce goes in - teriyaki sauce poured into a watery pan will never turn glossy, and glossy is the whole point of this bowl.",
+             "Stir the grated carrot through the turkey for 1 minute so the orange shreds soften slightly but stay visible. Pour over the teriyaki sauce and the cornflour mixture and toss for 1 to 2 minutes until the sauce thickens, darkens and clings to every crumble and carrot shred. The carrot adds sweetness that balances the salty sauce, so do not cook it until it disappears.",
+             "Divide the warm white rice between two bowls, pile the glossy ground turkey teriyaki and carrot over the top so it covers the rice, and finish with a pile of sliced spring onion in the centre. Serve straight away - 52g protein per serving in 25 minutes, sweet, savoury and glossy, with the second bowl already boxed for tomorrow's lunch."],
+      products=[("Large Non-Stick Pan","large non stick frying pan"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -750,6 +763,7 @@ HERO_SRC = {
  "crispy-chicken-sweet-potato-bowl": "crispy-photo-day26-framed.jpg",
  "steak-fajita-rice-bowl": "steak-photo-day26-framed.jpg",
  "marry-me-salmon": "salmon-photo-day27-framed.jpg",
+ "ground-turkey-teriyaki-bowl": "turkey-photo-day27-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -777,6 +791,7 @@ HERO_CROP = {
  "crispy-chicken-sweet-potato-bowl": (0.0, 1.0),
  "steak-fajita-rice-bowl": (0.0, 1.0),
  "marry-me-salmon": (0.0, 1.0),
+ "ground-turkey-teriyaki-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -814,6 +829,7 @@ PUBLISHED = {
  "crispy-chicken-sweet-potato-bowl": "2026-12-29",
  "steak-fajita-rice-bowl": "2026-12-29",
  "marry-me-salmon": "2026-12-30",
+ "ground-turkey-teriyaki-bowl": "2026-12-30",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1351,6 +1367,10 @@ UNIQUE_CONTENT = {
   why="Marry me salmon works because salmon and a creamy sun-dried tomato sauce were made for each other: the fish is rich and flaky, the sauce is garlicky, sweet from the tomatoes and salty from Parmesan, and fresh spinach on top stops the whole bowl feeling heavy. Two 180g fillets give you 46g protein per serving in 25 minutes, with omega-3 fats chicken cannot offer. It is the high-protein dinner to cook when plain grilled fish sounds like a punishment.",
   tips="Buy fillets of even thickness so both finish at the same time, and sear them hard on the first side only - that golden crust is flavour, and the gentle simmer in sauce finishes the centre. Drain the sun-dried tomatoes well or the sauce turns oily. If the sauce thickens too much, loosen it with a splash of stock; if it is thin, simmer it one minute longer before the salmon goes back in. Add the spinach at the very end so it stays bright green.",
   storage="Marry me salmon is best eaten fresh, but leftovers keep for up to 2 days in the fridge in a sealed container with the sauce spooned over the fish. Reheat very gently in a covered pan over low heat with a splash of water or stock until just warm - boiling the sauce will split the cream and toughen the salmon. Do not freeze the finished dish, because cream sauces separate and the spinach goes limp; freeze raw salmon fillets instead and make the sauce fresh."),
+"ground-turkey-teriyaki-bowl": dict(
+  why="A ground turkey teriyaki bowl is meal prep that does not taste like meal prep. Lean turkey crumbles brown fast and soak up the sweet-savoury teriyaki glaze, grated carrot and spring onion keep the colour and freshness, and white rice underneath catches the extra sauce. With 480g of turkey across two bowls it reaches 52g protein in 25 minutes, and ground turkey is usually cheaper than chicken breast, which matters when you are eating for muscle every single day.",
+  tips="Do not use the leanest turkey you can find if you can avoid it - a little fat keeps the crumbles juicy and helps them brown. Get the pan hot and leave the turkey undisturbed for the first 3 minutes; that crust is where the flavour lives. Add the cornflour slurry only after the sauce is bubbling, and stop as soon as it turns glossy, because teriyaki sauce goes from shiny to sticky very quickly with honey in it.",
+  storage="This bowl was built for meal prep and keeps for up to 4 days in the fridge: rice on one side, turkey and carrot on the other, spring onion added after reheating so they stay fresh. Reheat until steaming hot, with a teaspoon of water over the rice so it softens again. The cooked turkey and vegetables freeze for up to 2 months; thaw overnight in the fridge and reheat in a hot pan so the glaze shines again."),
 }
 
 
