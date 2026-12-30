@@ -542,6 +542,19 @@ dict(slug="steak-fajita-rice-bowl", title="Steak Fajita Rice Bowl - 56g Protein,
              "Add the garlic for the last 30 seconds, then return the beef and any resting juices to the pan with the rest of the lime juice. Toss everything together for 1 minute so the lime lifts the spices and the beef warms back through without overcooking. Steak fajita strips should still be tender when you bite them, so this final toss is a warm-through, not a second cook.",
              "Divide the warm white rice between two bowls, pile the steak, peppers and onion beside it, and finish with chopped coriander or parsley and black sesame seeds over the rice. Serve straight away - 56g protein per serving in 30 minutes, smoky, limey and charred at the edges, with the second bowl already boxed for tomorrow."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="marry-me-salmon", title="Creamy Marry Me Salmon - 46g Protein, 25 Minutes",
+      cat="30 Min", board="Healthy Food Bowls for Muscle Gain", img="HealthyBiteHub-pin-marry-me-salmon.jpg",
+      prep=10, cook=15, servings=2, protein=46, cal=620, carbs=18, fat=38,
+      desc="Marry me salmon in creamy sun-dried tomato sauce with spinach — 46g protein in 25 minutes, an easy high-protein dinner that tastes fancy.",
+      hero="seared salmon fillet in creamy sun-dried tomato sauce with fresh spinach leaves and onion in a bowl",
+      main="salmon fillets", base="creamy sun-dried tomato sauce",
+      ingredients=["2 salmon fillets, about 180g each, skin removed","1 small onion, thinly sliced","3 garlic cloves, minced","60g sun-dried tomatoes in oil, drained and chopped","120ml double cream","100ml chicken or vegetable stock","40g Parmesan, finely grated","80g baby spinach leaves","1 tsp Italian seasoning","1/2 tsp chilli flakes","1 tsp olive oil (or oil from the sun-dried tomato jar)","Salt and black pepper"],
+      steps=["Pat the salmon fillets dry and season them well with salt, black pepper and half the Italian seasoning. Marry me salmon is showing up in the high-protein dinner search on Pinterest right now because it takes the viral creamy sun-dried tomato sauce and puts it over salmon instead of chicken - richer, faster, and still 46g protein. Dry fish is the whole secret to the golden crust in the photo, so do not skip the paper towel.",
+             "Heat the olive oil in a large non-stick pan over medium-high heat and sear the salmon for 3 minutes on the first side without moving it, then 1 minute on the second side. Lift the fillets onto a plate while they are still slightly soft in the centre. They will finish cooking gently in the sauce, and that two-stage cooking is what keeps marry me salmon flaky instead of dry.",
+             "Turn the heat down and cook the sliced onion in the same pan for 3 to 4 minutes until soft and sweet, scraping up the browned salmon bits as it cooks. Add the garlic, chopped sun-dried tomatoes, chilli flakes and the rest of the Italian seasoning for 30 seconds. This is where the sauce gets its colour and its sweet, concentrated tomato flavour.",
+             "Pour in the stock and cream, stir in the Parmesan, and simmer for 2 to 3 minutes until the sauce thickens enough to coat the back of a spoon. Taste it before you add more salt - the sun-dried tomatoes and Parmesan are already salty. The sauce should be pale gold and glossy, exactly the kind you want to spoon over every bite of fish.",
+             "Return the salmon to the pan and spoon the creamy sun-dried tomato sauce over the fillets. Simmer gently for 2 minutes, then pile the baby spinach leaves over the top, put a lid on for 30 seconds so they just soften, and serve straight away in wide bowls with plenty of sauce - 46g protein in 25 minutes, creamy, garlicky and rich enough to feel like a restaurant dinner."],
+      products=[("Non-Stick Frying Pan","non stick frying pan 28cm"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -736,6 +749,7 @@ HERO_SRC = {
  "egg-roll-in-a-bowl": "eggroll-photo-day25-framed.jpg",
  "crispy-chicken-sweet-potato-bowl": "crispy-photo-day26-framed.jpg",
  "steak-fajita-rice-bowl": "steak-photo-day26-framed.jpg",
+ "marry-me-salmon": "salmon-photo-day27-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -762,6 +776,7 @@ HERO_CROP = {
  "egg-roll-in-a-bowl": (0.0, 1.0),
  "crispy-chicken-sweet-potato-bowl": (0.0, 1.0),
  "steak-fajita-rice-bowl": (0.0, 1.0),
+ "marry-me-salmon": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -798,6 +813,7 @@ PUBLISHED = {
  "egg-roll-in-a-bowl": "2026-12-28",
  "crispy-chicken-sweet-potato-bowl": "2026-12-29",
  "steak-fajita-rice-bowl": "2026-12-29",
+ "marry-me-salmon": "2026-12-30",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1331,6 +1347,10 @@ UNIQUE_CONTENT = {
   why="A steak fajita rice bowl gives you the sizzling fajita flavours - charred beef strips, sweet peppers, onion, smoked paprika, cumin and lime - in a bowl that portions cleanly for training days. With 400g of lean steak across two servings it reaches 56g protein in 30 minutes, and the white rice underneath catches every bit of spiced pan juice. It is the bowl to make when chicken has started to feel like homework and you want dinner to taste like a treat.",
   tips="Slice the steak into strips before it meets the pan, and pat them dry first - wet beef steams instead of searing. Get the pan properly hot and cook the strips in one layer; if your pan is small, do the beef in two batches rather than crowding it. Add the lime juice in two stages, half in the marinade and half at the end, so you get both depth and a fresh, bright finish.",
   storage="This bowl meal preps well for up to 3 days: keep the steak, peppers and onion in one container and the rice in another, or side by side in the same box like the photo. Reheat until steaming hot, ideally in a hot pan for 2 to 3 minutes so the beef edges crisp again instead of going rubbery in a microwave. Add the coriander, sesame seeds and a fresh squeeze of lime after reheating. The cooked steak and peppers freeze for up to 2 months; thaw in the fridge and reheat in a hot pan."),
+"marry-me-salmon": dict(
+  why="Marry me salmon works because salmon and a creamy sun-dried tomato sauce were made for each other: the fish is rich and flaky, the sauce is garlicky, sweet from the tomatoes and salty from Parmesan, and fresh spinach on top stops the whole bowl feeling heavy. Two 180g fillets give you 46g protein per serving in 25 minutes, with omega-3 fats chicken cannot offer. It is the high-protein dinner to cook when plain grilled fish sounds like a punishment.",
+  tips="Buy fillets of even thickness so both finish at the same time, and sear them hard on the first side only - that golden crust is flavour, and the gentle simmer in sauce finishes the centre. Drain the sun-dried tomatoes well or the sauce turns oily. If the sauce thickens too much, loosen it with a splash of stock; if it is thin, simmer it one minute longer before the salmon goes back in. Add the spinach at the very end so it stays bright green.",
+  storage="Marry me salmon is best eaten fresh, but leftovers keep for up to 2 days in the fridge in a sealed container with the sauce spooned over the fish. Reheat very gently in a covered pan over low heat with a splash of water or stock until just warm - boiling the sauce will split the cream and toughen the salmon. Do not freeze the finished dish, because cream sauces separate and the spinach goes limp; freeze raw salmon fillets instead and make the sauce fresh."),
 }
 
 
