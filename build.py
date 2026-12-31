@@ -568,6 +568,19 @@ dict(slug="ground-turkey-teriyaki-bowl", title="Ground Turkey Teriyaki Bowl - 52
              "Stir the grated carrot through the turkey for 1 minute so the orange shreds soften slightly but stay visible. Pour over the teriyaki sauce and the cornflour mixture and toss for 1 to 2 minutes until the sauce thickens, darkens and clings to every crumble and carrot shred. The carrot adds sweetness that balances the salty sauce, so do not cook it until it disappears.",
              "Divide the warm white rice between two bowls, pile the glossy ground turkey teriyaki and carrot over the top so it covers the rice, and finish with a pile of sliced spring onion in the centre. Serve straight away - 52g protein per serving in 25 minutes, sweet, savoury and glossy, with the second bowl already boxed for tomorrow's lunch."],
       products=[("Large Non-Stick Pan","large non stick frying pan"),("Rice Cooker","electric rice cooker"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
+dict(slug="greek-yogurt-protein-bowl", title="Greek Yogurt Protein Bowl - 43g Protein, 10 Minutes",
+      cat="Smoothies & Snacks", board="Protein Snacks & Smoothies", img="HealthyBiteHub-pin-greek-yogurt-protein-bowl.jpg",
+      prep=10, cook=0, servings=1, protein=43, cal=520, carbs=58, fat=9,
+      desc="Greek yogurt protein bowl with strawberries, blackberries and granola — 43g protein in 10 minutes, a sweet no-cook high-protein breakfast.",
+      hero="thick Greek yogurt bowl topped with sliced strawberries, blackberries, blueberries, golden granola clusters and mint leaves",
+      main="0% Greek yogurt", base="mixed berries and granola",
+      ingredients=["400g 0% Greek yogurt","80g strawberries, sliced","70g blackberries","40g blueberries","40g crunchy granola","1 tsp honey","Fresh mint leaves, to garnish","1 tsp chia seeds (optional)"],
+      steps=["Spoon the Greek yogurt into a wide, shallow bowl and swirl the back of the spoon through it so the surface is thick and rippled, not flat. Greek yogurt protein bowls are all over the protein bowl search on Pinterest right now because they hit like dessert but eat like a proper high-protein breakfast - and with 400g of 0% Greek yogurt this one reaches 43g protein in 10 minutes with zero cooking. Cold yogurt straight from the fridge holds the toppings best.",
+             "Slice the strawberries and pile them in a loose cluster on one side of the yogurt, then scatter the blackberries and blueberries around them so the red and dark berries mix together. Berries are not just colour here: their juice bleeds into the yogurt in purple streaks and sweetens every spoonful, which is why this bowl needs only a teaspoon of honey instead of a heavy syrup drizzle.",
+             "Sprinkle the granola over the berries in small clusters rather than one solid layer, keeping some yogurt visible between the clusters. Granola is the crunch that stops a yogurt bowl feeling like baby food, but it also softens fast, so it goes on last and the bowl gets eaten straight away. If you meal prep this, keep the granola in a separate small pot until serving.",
+             "Drizzle the honey in a thin zigzag over the top and finish with a few fresh mint leaves torn over the berries. The mint sounds like a garnish for photos, but it genuinely lifts the whole bowl - cool against the sweet berries and tangy yogurt. A teaspoon of chia seeds over the top adds fibre if you want it to keep you full even longer.",
+             "Eat it immediately with a big spoon, digging down so every bite gets yogurt, berries and granola together - 43g protein in 10 minutes, sweet, creamy and crunchy, with no pan to wash. It works as breakfast before training, a post-workout snack, or the dessert that stops you raiding the fridge at night."],
+      products=[("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale"),("Meal Prep Bowls","meal prep bowls with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -764,6 +777,7 @@ HERO_SRC = {
  "steak-fajita-rice-bowl": "steak-photo-day26-framed.jpg",
  "marry-me-salmon": "salmon-photo-day27-framed.jpg",
  "ground-turkey-teriyaki-bowl": "turkey-photo-day27-framed.jpg",
+ "greek-yogurt-protein-bowl": "yogurt-photo-day28-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -792,6 +806,7 @@ HERO_CROP = {
  "steak-fajita-rice-bowl": (0.0, 1.0),
  "marry-me-salmon": (0.0, 1.0),
  "ground-turkey-teriyaki-bowl": (0.0, 1.0),
+ "greek-yogurt-protein-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -830,6 +845,7 @@ PUBLISHED = {
  "steak-fajita-rice-bowl": "2026-12-29",
  "marry-me-salmon": "2026-12-30",
  "ground-turkey-teriyaki-bowl": "2026-12-30",
+ "greek-yogurt-protein-bowl": "2026-12-31",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1371,6 +1387,10 @@ UNIQUE_CONTENT = {
   why="A ground turkey teriyaki bowl is meal prep that does not taste like meal prep. Lean turkey crumbles brown fast and soak up the sweet-savoury teriyaki glaze, grated carrot and spring onion keep the colour and freshness, and white rice underneath catches the extra sauce. With 480g of turkey across two bowls it reaches 52g protein in 25 minutes, and ground turkey is usually cheaper than chicken breast, which matters when you are eating for muscle every single day.",
   tips="Do not use the leanest turkey you can find if you can avoid it - a little fat keeps the crumbles juicy and helps them brown. Get the pan hot and leave the turkey undisturbed for the first 3 minutes; that crust is where the flavour lives. Add the cornflour slurry only after the sauce is bubbling, and stop as soon as it turns glossy, because teriyaki sauce goes from shiny to sticky very quickly with honey in it.",
   storage="This bowl was built for meal prep and keeps for up to 4 days in the fridge: rice on one side, turkey and carrot on the other, spring onion added after reheating so they stay fresh. Reheat until steaming hot, with a teaspoon of water over the rice so it softens again. The cooked turkey and vegetables freeze for up to 2 months; thaw overnight in the fridge and reheat in a hot pan so the glaze shines again."),
+"greek-yogurt-protein-bowl": dict(
+  why="A Greek yogurt protein bowl is the sweet breakfast that still respects your macros. Thick 0% Greek yogurt gives you 43g protein for very few calories, strawberries and blackberries bring real sweetness and fibre, and a measured 40g of granola adds the crunch that makes it feel like a treat instead of a diet. It takes 10 minutes, needs no cooking, and works before training, after training, or as a high-protein dessert that kills the evening sweet craving.",
+  tips="Use the thickest Greek yogurt you can find - if it pours like single cream it is not Greek yogurt and the protein will be far lower, so check the label for around 10g protein per 100g. Keep the granola measured, because an unmeasured handful can double the calories without adding much protein. Frozen berries work too: thaw them for 10 minutes and spoon the juice over the yogurt. Add the granola and honey only when you are about to eat.",
+  storage="Assemble this bowl fresh if you can, but you can prep the base ahead: yogurt and berries keep together in a sealed container in the fridge for up to 2 days, and the berry juice will marble the yogurt purple, which tastes great. Keep granola and mint separate and add them at serving so the crunch and colour survive. Do not freeze the finished bowl - thawed yogurt turns grainy and watery, and the granola goes soft."),
 }
 
 
