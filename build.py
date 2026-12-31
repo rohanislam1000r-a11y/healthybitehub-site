@@ -581,6 +581,19 @@ dict(slug="greek-yogurt-protein-bowl", title="Greek Yogurt Protein Bowl - 43g Pr
              "Drizzle the honey in a thin zigzag over the top and finish with a few fresh mint leaves torn over the berries. The mint sounds like a garnish for photos, but it genuinely lifts the whole bowl - cool against the sweet berries and tangy yogurt. A teaspoon of chia seeds over the top adds fibre if you want it to keep you full even longer.",
              "Eat it immediately with a big spoon, digging down so every bite gets yogurt, berries and granola together - 43g protein in 10 minutes, sweet, creamy and crunchy, with no pan to wash. It works as breakfast before training, a post-workout snack, or the dessert that stops you raiding the fridge at night."],
       products=[("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale"),("Meal Prep Bowls","meal prep bowls with lids")]),
+dict(slug="white-chicken-chili", title="Creamy White Chicken Chili - 54g Protein, 40 Minutes",
+      cat="45 Min", board="45 Minute Meal Prep Recipes", img="HealthyBiteHub-pin-white-chicken-chili.jpg",
+      prep=15, cook=25, servings=4, protein=54, cal=580, carbs=46, fat=14,
+      desc="Creamy white chicken chili with white beans, potato and corn — 54g protein in 40 minutes, easy high-protein meal prep for cold nights.",
+      hero="bowl of creamy white chicken chili with white beans, potato chunks and corn, topped with avocado slices, jalapeno, lime and cilantro",
+      main="chicken breast", base="white beans and potato",
+      ingredients=["600g chicken breast, cut into bite-size chunks","2 cans white beans (cannellini or Great Northern), drained and rinsed","2 medium potatoes, peeled and diced","150g sweetcorn kernels","1 onion, finely diced","3 garlic cloves, minced","1 jalapeno or 1 small can diced green chiles","750ml chicken stock","100g light cream cheese or 150g Greek yogurt","2 tsp ground cumin","1 tsp dried oregano","1 tsp olive oil","1 avocado, sliced, to serve","Lime wedges and fresh cilantro, to serve","Salt and black pepper"],
+      steps=["Heat the olive oil in a large pot over medium heat and cook the diced onion for 4 minutes until soft, then add the garlic, diced jalapeno, cumin and oregano for 30 seconds until the pot smells warm and earthy. White chicken chili is the crockpot-style dinner filling the high-protein dinner and meal prep searches on Pinterest right now - creamy, bean-loaded and built for cold nights. This stovetop version keeps the same comfort in 40 minutes, and the slow-cooker option is in the tips below.",
+             "Add the chicken chunks, diced potato and chicken stock, bring everything to a gentle boil, then turn the heat down and simmer for 12 minutes. The potato is doing two jobs here: it makes the chili a complete meal with no rice needed, and as its edges soften it thickens the broth naturally. Keep the simmer gentle - a hard boil toughens chicken breast and breaks the potato into mush.",
+             "Stir in the white beans and sweetcorn and simmer for 8 more minutes until the chicken is cooked through and the potato is tender. Mash a ladleful of beans against the side of the pot and stir them back in; that simple trick is what turns a thin soup into a creamy white chicken chili without a drop of heavy cream. The beans also push the protein up, which is how this bowl reaches 54g per serving.",
+             "Turn the heat to its lowest setting and stir in the light cream cheese (or Greek yogurt) until it melts into a pale, glossy broth. Never boil the chili after this point or the dairy can split. Taste and add salt, black pepper and a squeeze of lime juice - white chili tastes flat without acid, and the lime is what makes the cumin and green chile flavours wake up.",
+             "Ladle the creamy white chicken chili into wide bowls and top each one with avocado slices, a lime wedge, fresh cilantro and a few jalapeno rings, exactly like the photo. Serve straight away - 54g protein per serving in 40 minutes, creamy and gently spicy, with three more bowls already portioned for the week's meal prep."],
+      products=[("Meal Prep Bowls","meal prep bowls with lids"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -778,6 +791,7 @@ HERO_SRC = {
  "marry-me-salmon": "salmon-photo-day27-framed.jpg",
  "ground-turkey-teriyaki-bowl": "turkey-photo-day27-framed.jpg",
  "greek-yogurt-protein-bowl": "yogurt-photo-day28-framed.jpg",
+ "white-chicken-chili": "chili-photo-day28-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -807,6 +821,7 @@ HERO_CROP = {
  "marry-me-salmon": (0.0, 1.0),
  "ground-turkey-teriyaki-bowl": (0.0, 1.0),
  "greek-yogurt-protein-bowl": (0.0, 1.0),
+ "white-chicken-chili": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -846,6 +861,7 @@ PUBLISHED = {
  "marry-me-salmon": "2026-12-30",
  "ground-turkey-teriyaki-bowl": "2026-12-30",
  "greek-yogurt-protein-bowl": "2026-12-31",
+ "white-chicken-chili": "2026-12-31",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1391,6 +1407,10 @@ UNIQUE_CONTENT = {
   why="A Greek yogurt protein bowl is the sweet breakfast that still respects your macros. Thick 0% Greek yogurt gives you 43g protein for very few calories, strawberries and blackberries bring real sweetness and fibre, and a measured 40g of granola adds the crunch that makes it feel like a treat instead of a diet. It takes 10 minutes, needs no cooking, and works before training, after training, or as a high-protein dessert that kills the evening sweet craving.",
   tips="Use the thickest Greek yogurt you can find - if it pours like single cream it is not Greek yogurt and the protein will be far lower, so check the label for around 10g protein per 100g. Keep the granola measured, because an unmeasured handful can double the calories without adding much protein. Frozen berries work too: thaw them for 10 minutes and spoon the juice over the yogurt. Add the granola and honey only when you are about to eat.",
   storage="Assemble this bowl fresh if you can, but you can prep the base ahead: yogurt and berries keep together in a sealed container in the fridge for up to 2 days, and the berry juice will marble the yogurt purple, which tastes great. Keep granola and mint separate and add them at serving so the crunch and colour survive. Do not freeze the finished bowl - thawed yogurt turns grainy and watery, and the granola goes soft."),
+"white-chicken-chili": dict(
+  why="Creamy white chicken chili is the meal-prep dinner that eats like comfort food. Chicken breast and two cans of white beans stack the protein to 54g per serving, potato makes it a complete bowl with no rice to cook, and sweetcorn, lime and cilantro keep the creamy broth bright instead of heavy. It is the crockpot-style high-protein dinner everyone is saving on Pinterest this winter, made on the stovetop in 40 minutes so it fits a training day.",
+  tips="Slow-cooker version: add everything except the beans, corn, cream cheese and toppings to the slow cooker and cook on low for 4 to 5 hours, then stir in the beans, corn and cream cheese for the final 30 minutes. On the stovetop, mash some beans into the broth for creaminess and keep the dairy off the boil. If you use Greek yogurt instead of cream cheese, stir it in off the heat. Taste for lime and salt at the end - both make a bigger difference than extra spice.",
+  storage="White chicken chili is built for meal prep and keeps for up to 4 days in the fridge in sealed containers; the flavour honestly improves overnight as the cumin and lime settle into the beans. Reheat gently on the hob or in the microwave until steaming, adding a splash of stock if it has thickened. Freeze portions without the avocado for up to 2 months, thaw overnight in the fridge, and add fresh avocado, cilantro and lime when you serve."),
 }
 
 
