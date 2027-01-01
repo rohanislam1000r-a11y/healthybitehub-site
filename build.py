@@ -607,6 +607,19 @@ dict(slug="high-protein-breakfast-casserole", title="High-Protein Breakfast Cass
              "Sprinkle the grated cheddar over the top and bake for 28 to 30 minutes, until the centre is just set and the top is golden at the edges. A knife pushed into the middle should come out clean with no liquid egg on it. Do not overbake it - five extra minutes is the difference between a juicy slice and a dry, spongy one.",
              "Rest the casserole for 5 minutes before cutting it into 4 large slices; it firms up as it stands and slices cleanly instead of crumbling. Finish with chopped chives or spring onions and eat one slice hot - 47g protein, cheesy, filling and properly savoury - then box the other three for the next three mornings."],
       products=[("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale"),("Cast Iron Skillet","cast iron skillet")]),
+dict(slug="honey-garlic-beef-broccoli", title="Honey Garlic Beef & Broccoli - 52g Protein, 25 Minutes",
+      cat="Dinner", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-honey-garlic-beef-broccoli.jpg",
+      prep=10, cook=15, servings=2, protein=52, cal=560, carbs=52, fat=16,
+      desc="Honey garlic beef and broccoli bowl with rice — 52g protein in 25 minutes, an easy high-protein gym dinner that tastes like takeout.",
+      hero="glossy honey garlic beef slices and broccoli over white rice in a bowl, sesame seeds on top",
+      main="lean beef", base="jasmine rice",
+      ingredients=["340g lean beef steak (flank or sirloin), thinly sliced against the grain","2 cups cooked jasmine rice","300g broccoli florets","3 tbsp low-sodium soy sauce","1 1/2 tbsp honey","4 garlic cloves, minced","1 tsp grated fresh ginger","1 tsp cornflour (cornstarch)","1 tsp sesame oil","1 tsp olive oil","2 spring onions, sliced","1 tsp sesame seeds","Black pepper"],
+      steps=["Slice the beef thinly against the grain and toss it with the cornflour and a spoonful of the soy sauce, then leave it for 5 minutes while you mix the sauce. Honey garlic beef and broccoli is all over the high protein dinner search on Pinterest right now because it eats like takeout but cooks in one pan - this bowl keeps that glossy sauce and lands at 52g protein in 25 minutes.",
+             "Stir the remaining soy sauce with the honey, garlic, ginger, sesame oil and 3 tablespoons of water. This is the whole sauce, so taste it now: it should be salty first, sweet second, with the garlic clearly there. If your honey is very sweet, hold a little back - you can always drizzle more over the finished bowl.",
+             "Heat the olive oil in a large pan or wok over high heat until it shimmers. Add the beef in a single layer and leave it alone for 2 minutes so the edges brown and crisp, then stir-fry for 1 more minute until just cooked. Lift the beef out onto a plate - thin beef overcooks in seconds, and it finishes in the sauce later.",
+             "In the same pan, add the broccoli with a splash of water, cover and steam for 2 minutes, then uncover and stir-fry for 1 minute so the florets stay bright green with a little char. Return the beef and any juices, pour in the honey garlic sauce and toss for 60 to 90 seconds until every slice is glossy and the sauce clings instead of pooling.",
+             "Spoon the warm jasmine rice into two bowls and pile the honey garlic beef and broccoli over the top, spooning the extra sauce over the rice. Finish with spring onions, sesame seeds and black pepper, and eat it straight away - 52g protein per bowl, sweet, garlicky and faster than the takeout run it replaces."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -806,6 +819,7 @@ HERO_SRC = {
  "greek-yogurt-protein-bowl": "yogurt-photo-day28-framed.jpg",
  "white-chicken-chili": "chili-photo-day28-framed.jpg",
  "high-protein-breakfast-casserole": "casserole-photo-day29-framed.jpg",
+ "honey-garlic-beef-broccoli": "beef-photo-day29-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -837,6 +851,7 @@ HERO_CROP = {
  "greek-yogurt-protein-bowl": (0.0, 1.0),
  "white-chicken-chili": (0.0, 1.0),
  "high-protein-breakfast-casserole": (0.0, 1.0),
+ "honey-garlic-beef-broccoli": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -878,6 +893,7 @@ PUBLISHED = {
  "greek-yogurt-protein-bowl": "2026-12-31",
  "white-chicken-chili": "2026-12-31",
  "high-protein-breakfast-casserole": "2027-01-01",
+ "honey-garlic-beef-broccoli": "2027-01-01",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1522,6 +1538,10 @@ UNIQUE_CONTENT = {
   why="A high protein breakfast casserole solves the hardest meal of the day for gym guys: breakfast that is big, hot and high in protein without cooking every morning. Eggs and egg whites set the base, cottage cheese keeps the slices moist while pushing protein up, diced chicken makes it a real meal instead of a snack, and potato, pepper and spinach turn it into a complete plate. One 45-minute bake gives you 4 slices at 47g protein each, ready to reheat before training or work.",
   tips="Dice the potato small - 1cm cubes - so it cooks through in the same time as the eggs; big chunks stay hard in the middle. Leftover roast chicken or turkey works perfectly here and saves the cooking step. If you swap the chicken for cooked turkey sausage or ham, keep the total meat around 300g so the protein stays near 47g per slice. Let the dish rest 5 minutes before slicing, and reheat slices covered so the cheese softens instead of drying out.",
   storage="Cut the cooled casserole into 4 slices and store them in sealed containers in the fridge for up to 4 days; the flavour settles overnight and the slices reheat well. Microwave one slice for 90 seconds to 2 minutes until steaming hot in the centre, or warm it in a 170C (340F) oven for 10 minutes for crisper edges. Individual slices also freeze for up to 2 months - thaw overnight in the fridge before reheating so the eggs stay tender."),
+"honey-garlic-beef-broccoli": dict(
+  why="Honey garlic beef and broccoli is the takeout order gym guys actually crave, rebuilt as a proper high-protein dinner. Thin-sliced lean beef gives you 52g protein per bowl, broccoli adds volume and crunch for very few calories, and the honey, soy and garlic sauce delivers the glossy sweet-savoury flavour that makes plain beef and rice impossible to face. It cooks in one pan in 25 minutes, costs far less than ordering in, and the second bowl is tomorrow's lunch already made.",
+  tips="Slice the beef against the grain and as thin as you can - partly freezing the steak for 20 minutes makes thin slicing much easier. The cornflour coating is what helps the sauce cling to every slice instead of sliding off into the rice, so do not skip it. Keep the pan properly hot and cook the beef in one layer; a crowded pan steams the meat grey instead of browning it. Add chilli flakes or sriracha to the sauce if you like sweet heat.",
+  storage="Store the beef, broccoli and rice together in sealed containers in the fridge for up to 3 days; the sauce keeps the beef moist and the flavours deepen overnight. Reheat in the microwave for 2 minutes with a splash of water over the rice, or in a hot pan for 3 to 4 minutes until the sauce glosses up again. The beef and broccoli freeze well for up to 2 months without the rice - cook fresh rice when you serve for the best texture."),
 }
 
 
