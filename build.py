@@ -594,6 +594,19 @@ dict(slug="white-chicken-chili", title="Creamy White Chicken Chili - 54g Protein
              "Turn the heat to its lowest setting and stir in the light cream cheese (or Greek yogurt) until it melts into a pale, glossy broth. Never boil the chili after this point or the dairy can split. Taste and add salt, black pepper and a squeeze of lime juice - white chili tastes flat without acid, and the lime is what makes the cumin and green chile flavours wake up.",
              "Ladle the creamy white chicken chili into wide bowls and top each one with avocado slices, a lime wedge, fresh cilantro and a few jalapeno rings, exactly like the photo. Serve straight away - 54g protein per serving in 40 minutes, creamy and gently spicy, with three more bowls already portioned for the week's meal prep."],
       products=[("Meal Prep Bowls","meal prep bowls with lids"),("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="high-protein-breakfast-casserole", title="High-Protein Breakfast Casserole - 47g, 45 Minutes",
+      cat="Breakfast", board="High Protein Breakfast & Egg Recipes", img="HealthyBiteHub-pin-breakfast-casserole.jpg",
+      prep=15, cook=30, servings=4, protein=47, cal=490, carbs=28, fat=18,
+      desc="High protein breakfast casserole with eggs, cottage cheese and chicken — 47g protein in 45 minutes, easy meal prep breakfast for gym guys.",
+      hero="golden baked breakfast casserole in a dish with eggs, melted cheese, chicken, potato and vegetables",
+      main="eggs, cottage cheese and chicken", base="potato",
+      ingredients=["8 large eggs","250g liquid egg whites","250g low-fat cottage cheese","300g chicken breast, cooked and diced","500g potatoes, diced small","1 red bell pepper, diced","1 small onion, finely diced","100g baby spinach","60g grated cheddar cheese","2 garlic cloves, minced","1 tsp smoked paprika","1 tsp olive oil","Salt and black pepper","Chopped chives or spring onions, to serve"],
+      steps=["Heat the oven to 190C (375F) and lightly oil a medium baking dish. Toss the diced potato with the olive oil, smoked paprika, salt and pepper, spread it in the dish and bake for 12 minutes while you mix the eggs. High protein breakfast casserole is the one growing search in Pinterest Trends right now, and this version is built for meal prep: one dish, four big slices, 47g protein each in 45 minutes total.",
+             "Whisk the eggs and egg whites in a large bowl until no streaks remain, then stir in the cottage cheese. Cottage cheese is the quiet protein booster here - it melts into the eggs as they bake, keeps every slice moist instead of rubbery, and adds far more protein than milk or cream ever could. Season well with salt, black pepper and the minced garlic.",
+             "Scatter the diced cooked chicken, bell pepper and onion over the part-baked potato, then lay the spinach on top in an even layer. Pour the egg mixture over everything slowly so it sinks into every corner, and press the spinach down gently with a spoon so no dry leaves sit on the surface and scorch in the oven.",
+             "Sprinkle the grated cheddar over the top and bake for 28 to 30 minutes, until the centre is just set and the top is golden at the edges. A knife pushed into the middle should come out clean with no liquid egg on it. Do not overbake it - five extra minutes is the difference between a juicy slice and a dry, spongy one.",
+             "Rest the casserole for 5 minutes before cutting it into 4 large slices; it firms up as it stands and slices cleanly instead of crumbling. Finish with chopped chives or spring onions and eat one slice hot - 47g protein, cheesy, filling and properly savoury - then box the other three for the next three mornings."],
+      products=[("Glass Meal Prep Containers","glass meal prep containers with lids"),("Digital Kitchen Scale","digital kitchen food scale"),("Cast Iron Skillet","cast iron skillet")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -792,6 +805,7 @@ HERO_SRC = {
  "ground-turkey-teriyaki-bowl": "turkey-photo-day27-framed.jpg",
  "greek-yogurt-protein-bowl": "yogurt-photo-day28-framed.jpg",
  "white-chicken-chili": "chili-photo-day28-framed.jpg",
+ "high-protein-breakfast-casserole": "casserole-photo-day29-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -822,6 +836,7 @@ HERO_CROP = {
  "ground-turkey-teriyaki-bowl": (0.0, 1.0),
  "greek-yogurt-protein-bowl": (0.0, 1.0),
  "white-chicken-chili": (0.0, 1.0),
+ "high-protein-breakfast-casserole": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -862,6 +877,7 @@ PUBLISHED = {
  "ground-turkey-teriyaki-bowl": "2026-12-30",
  "greek-yogurt-protein-bowl": "2026-12-31",
  "white-chicken-chili": "2026-12-31",
+ "high-protein-breakfast-casserole": "2027-01-01",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1502,6 +1518,10 @@ UNIQUE_CONTENT = {
   why="Creamy white chicken chili is the meal-prep dinner that eats like comfort food. Chicken breast and two cans of white beans stack the protein to 54g per serving, potato makes it a complete bowl with no rice to cook, and sweetcorn, lime and cilantro keep the creamy broth bright instead of heavy. It is the crockpot-style high-protein dinner everyone is saving on Pinterest this winter, made on the stovetop in 40 minutes so it fits a training day.",
   tips="Slow-cooker version: add everything except the beans, corn, cream cheese and toppings to the slow cooker and cook on low for 4 to 5 hours, then stir in the beans, corn and cream cheese for the final 30 minutes. On the stovetop, mash some beans into the broth for creaminess and keep the dairy off the boil. If you use Greek yogurt instead of cream cheese, stir it in off the heat. Taste for lime and salt at the end - both make a bigger difference than extra spice.",
   storage="White chicken chili is built for meal prep and keeps for up to 4 days in the fridge in sealed containers; the flavour honestly improves overnight as the cumin and lime settle into the beans. Reheat gently on the hob or in the microwave until steaming, adding a splash of stock if it has thickened. Freeze portions without the avocado for up to 2 months, thaw overnight in the fridge, and add fresh avocado, cilantro and lime when you serve."),
+"high-protein-breakfast-casserole": dict(
+  why="A high protein breakfast casserole solves the hardest meal of the day for gym guys: breakfast that is big, hot and high in protein without cooking every morning. Eggs and egg whites set the base, cottage cheese keeps the slices moist while pushing protein up, diced chicken makes it a real meal instead of a snack, and potato, pepper and spinach turn it into a complete plate. One 45-minute bake gives you 4 slices at 47g protein each, ready to reheat before training or work.",
+  tips="Dice the potato small - 1cm cubes - so it cooks through in the same time as the eggs; big chunks stay hard in the middle. Leftover roast chicken or turkey works perfectly here and saves the cooking step. If you swap the chicken for cooked turkey sausage or ham, keep the total meat around 300g so the protein stays near 47g per slice. Let the dish rest 5 minutes before slicing, and reheat slices covered so the cheese softens instead of drying out.",
+  storage="Cut the cooled casserole into 4 slices and store them in sealed containers in the fridge for up to 4 days; the flavour settles overnight and the slices reheat well. Microwave one slice for 90 seconds to 2 minutes until steaming hot in the centre, or warm it in a 170C (340F) oven for 10 minutes for crisper edges. Individual slices also freeze for up to 2 months - thaw overnight in the fridge before reheating so the eggs stay tender."),
 }
 
 
