@@ -620,6 +620,19 @@ dict(slug="honey-garlic-beef-broccoli", title="Honey Garlic Beef & Broccoli - 52
              "In the same pan, add the broccoli with a splash of water, cover and steam for 2 minutes, then uncover and stir-fry for 1 minute so the florets stay bright green with a little char. Return the beef and any juices, pour in the honey garlic sauce and toss for 60 to 90 seconds until every slice is glossy and the sauce clings instead of pooling.",
              "Spoon the warm jasmine rice into two bowls and pile the honey garlic beef and broccoli over the top, spooning the extra sauce over the rice. Finish with spring onions, sesame seeds and black pepper, and eat it straight away - 52g protein per bowl, sweet, garlicky and faster than the takeout run it replaces."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="sticky-chicken-rice-bowl", title="Sticky Chicken Rice Bowl - 54g Protein, 25 Minutes",
+      cat="Dinner", board="30 Minute Protein Bowls", img="HealthyBiteHub-pin-sticky-chicken-rice-bowl.jpg",
+      prep=10, cook=15, servings=2, protein=54, cal=590, carbs=58, fat=15,
+      desc="Sticky chicken rice bowl with glossy honey-soy glaze, sesame and spring onions — 54g protein in 25 minutes, easy high-protein gym dinner.",
+      hero="glossy sticky glazed chicken pieces over white rice in a bowl with sesame seeds and spring onions",
+      main="chicken breast", base="jasmine rice",
+      ingredients=["340g chicken breast, cut into bite-size pieces","2 cups cooked jasmine rice","3 tbsp low-sodium soy sauce","1 1/2 tbsp honey","1 tbsp rice vinegar","4 garlic cloves, minced","1 tsp grated fresh ginger","1 tsp cornflour (cornstarch) mixed with 2 tbsp water","1 tsp sesame oil","1 tsp olive oil","2 spring onions, sliced","1 tsp sesame seeds","Black pepper and chilli flakes, to serve"],
+      steps=["Pat the chicken pieces dry with kitchen paper and season with black pepper. Dry chicken is the whole secret of a sticky chicken rice bowl that actually browns instead of steaming - this is the bowl showing up again and again in the high protein dinner and protein bowl searches on Pinterest right now, and this version lands at 54g protein in 25 minutes.",
+             "Stir the soy sauce, honey, rice vinegar, garlic, ginger and sesame oil together in a small bowl. Taste it before it goes near the pan: salty first, sweet second, with a sharp vinegar edge at the end. That balance is what makes the glaze taste sticky and savoury instead of like dessert sauce poured over chicken.",
+             "Heat the olive oil in a large non-stick pan over medium-high heat until it shimmers. Add the chicken in a single layer with space between the pieces and leave it completely alone for 3 minutes so a golden crust forms, then turn and cook 3 to 4 minutes more until cooked through with browned edges all over.",
+             "Pour in the sauce and let it bubble hard for 60 seconds, then stir in the cornflour mixture. Keep tossing the chicken through the sauce for 1 to 2 minutes as it thickens into a glossy glaze that clings to every piece and leaves a clean trail when you drag the spoon across the pan - that trail means the sticky stage is exactly right.",
+             "Spoon the warm jasmine rice into two bowls and pile the sticky chicken over the top, scraping every last spoonful of glaze from the pan over the rice. Finish with spring onions, sesame seeds and chilli flakes, and eat it while the glaze is still shining - 54g protein per bowl, sweet, salty and faster than ordering in."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -820,6 +833,7 @@ HERO_SRC = {
  "white-chicken-chili": "chili-photo-day28-framed.jpg",
  "high-protein-breakfast-casserole": "casserole-photo-day29-framed.jpg",
  "honey-garlic-beef-broccoli": "beef-photo-day29-framed.jpg",
+ "sticky-chicken-rice-bowl": "sticky-photo-day30-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -852,6 +866,7 @@ HERO_CROP = {
  "white-chicken-chili": (0.0, 1.0),
  "high-protein-breakfast-casserole": (0.0, 1.0),
  "honey-garlic-beef-broccoli": (0.0, 1.0),
+ "sticky-chicken-rice-bowl": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -894,6 +909,7 @@ PUBLISHED = {
  "white-chicken-chili": "2026-12-31",
  "high-protein-breakfast-casserole": "2027-01-01",
  "honey-garlic-beef-broccoli": "2027-01-01",
+ "sticky-chicken-rice-bowl": "2027-01-02",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1542,6 +1558,10 @@ UNIQUE_CONTENT = {
   why="Honey garlic beef and broccoli is the takeout order gym guys actually crave, rebuilt as a proper high-protein dinner. Thin-sliced lean beef gives you 52g protein per bowl, broccoli adds volume and crunch for very few calories, and the honey, soy and garlic sauce delivers the glossy sweet-savoury flavour that makes plain beef and rice impossible to face. It cooks in one pan in 25 minutes, costs far less than ordering in, and the second bowl is tomorrow's lunch already made.",
   tips="Slice the beef against the grain and as thin as you can - partly freezing the steak for 20 minutes makes thin slicing much easier. The cornflour coating is what helps the sauce cling to every slice instead of sliding off into the rice, so do not skip it. Keep the pan properly hot and cook the beef in one layer; a crowded pan steams the meat grey instead of browning it. Add chilli flakes or sriracha to the sauce if you like sweet heat.",
   storage="Store the beef, broccoli and rice together in sealed containers in the fridge for up to 3 days; the sauce keeps the beef moist and the flavours deepen overnight. Reheat in the microwave for 2 minutes with a splash of water over the rice, or in a hot pan for 3 to 4 minutes until the sauce glosses up again. The beef and broccoli freeze well for up to 2 months without the rice - cook fresh rice when you serve for the best texture."),
+"sticky-chicken-rice-bowl": dict(
+  why="A sticky chicken rice bowl gives gym guys the takeout flavour they actually crave with numbers that still work: 54g protein per bowl from lean chicken breast, jasmine rice to refill training energy, and a honey-soy glaze that makes plain chicken impossible to get bored of. It cooks in one pan in 25 minutes, the sauce uses pantry staples, and the second bowl is a ready-made lunch that reheats with the glaze still glossy.",
+  tips="Do not crowd the pan - chicken pieces touching each other steam grey instead of browning, so cook in two batches if your pan is small. The glaze thickens fast once the cornflour goes in, so have the rice bowls ready before that step. Swap honey for brown sugar if that is what you have, add sriracha for sweet heat, or stir frozen edamame through the rice for extra protein and colour without changing the cooking time.",
+  storage="Store the chicken and rice together in sealed containers in the fridge for up to 3 days; the glaze keeps the chicken moist and the flavours deepen overnight. Reheat in the microwave for 2 minutes with a splash of water over the rice, or in a hot pan for 3 to 4 minutes until the sauce shines again. The glazed chicken freezes well for up to 2 months without the rice - cook fresh rice when you serve for the best texture."),
 }
 
 
