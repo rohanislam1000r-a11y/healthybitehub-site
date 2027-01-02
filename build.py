@@ -633,6 +633,19 @@ dict(slug="sticky-chicken-rice-bowl", title="Sticky Chicken Rice Bowl - 54g Prot
              "Pour in the sauce and let it bubble hard for 60 seconds, then stir in the cornflour mixture. Keep tossing the chicken through the sauce for 1 to 2 minutes as it thickens into a glossy glaze that clings to every piece and leaves a clean trail when you drag the spoon across the pan - that trail means the sticky stage is exactly right.",
              "Spoon the warm jasmine rice into two bowls and pile the sticky chicken over the top, scraping every last spoonful of glaze from the pan over the rice. Finish with spring onions, sesame seeds and chilli flakes, and eat it while the glaze is still shining - 54g protein per bowl, sweet, salty and faster than ordering in."],
       products=[("Cast Iron Skillet","cast iron skillet"),("Rice Cooker","electric rice cooker"),("Digital Kitchen Scale","digital kitchen food scale")]),
+dict(slug="high-protein-taco-pasta", title="High Protein Taco Pasta - 56g Protein, 30 Minutes",
+      cat="Dinner", board="Easy Recipes for Busy Gym Guys", img="HealthyBiteHub-pin-high-protein-taco-pasta.jpg",
+      prep=10, cook=20, servings=2, protein=56, cal=680, carbs=64, fat=22,
+      desc="High protein taco pasta with lean ground beef, black beans, cheddar and taco spices — 56g protein in 30 minutes, one-pan gym comfort food.",
+      hero="penne pasta with seasoned ground beef, melted cheddar, tomato and black beans in a bowl",
+      main="lean ground beef", base="penne pasta",
+      ingredients=["300g lean ground beef (5% fat)","140g penne pasta (dry weight)","200g canned black beans, drained and rinsed","1 can (400g) chopped tomatoes","1 small onion, finely diced","1 red bell pepper, diced","2 garlic cloves, minced","2 tbsp taco seasoning","40g grated cheddar cheese","2 tbsp Greek yogurt, to serve","1 tsp olive oil","Fresh coriander or spring onions, chopped","Salt and black pepper"],
+      steps=["Cook the penne in well-salted boiling water until just al dente, then drain and save a mug of the pasta water. High protein taco pasta is the comfort dish surfacing in the high protein dinner search on Pinterest right now - taco-seasoned beef folded through pasta - and this one-pan version packs 56g protein into a 30-minute bowl.",
+             "While the pasta cooks, heat the olive oil in a large deep pan over medium-high heat and brown the ground beef hard for 5 to 6 minutes, breaking it into small crumbles and letting the edges catch and crisp. Those browned bits are where the taco flavour lives, so resist stirring constantly and let the meat actually fry.",
+             "Add the onion and bell pepper and cook for 3 minutes until softened, then stir in the garlic and taco seasoning and fry for 60 seconds until the spices smell toasted and coat every crumble of beef. Blooming the seasoning in the beef fat like this is what separates real taco pasta from pasta with powder sprinkled on top.",
+             "Pour in the chopped tomatoes and black beans, season with salt and pepper, and simmer for 5 minutes until the sauce thickens enough to coat a spoon. The beans quietly add protein, fibre and body, so the sauce clings to the penne instead of pooling at the bottom of the bowl.",
+             "Fold the drained penne through the beef sauce with a splash of pasta water and toss for 1 minute until every tube is glossy. Scatter the cheddar over the top, cover for 1 minute to melt, then serve in two big bowls with a spoonful of Greek yogurt and coriander - 56g protein each, cheesy, smoky and properly filling."],
+      products=[("Cast Iron Skillet","cast iron skillet"),("Digital Kitchen Scale","digital kitchen food scale"),("Glass Meal Prep Containers","glass meal prep containers with lids")]),
 ]
 
 def total(r): return r["prep"] + r["cook"]
@@ -834,6 +847,7 @@ HERO_SRC = {
  "high-protein-breakfast-casserole": "casserole-photo-day29-framed.jpg",
  "honey-garlic-beef-broccoli": "beef-photo-day29-framed.jpg",
  "sticky-chicken-rice-bowl": "sticky-photo-day30-framed.jpg",
+ "high-protein-taco-pasta": "taco-photo-day30-framed.jpg",
 }
 
 # per-recipe food-region overrides (y0, y1 as fractions of height): older pins frame
@@ -867,6 +881,7 @@ HERO_CROP = {
  "high-protein-breakfast-casserole": (0.0, 1.0),
  "honey-garlic-beef-broccoli": (0.0, 1.0),
  "sticky-chicken-rice-bowl": (0.0, 1.0),
+ "high-protein-taco-pasta": (0.0, 1.0),
 }
 
 # recipe publish dates (from git history) for schema datePublished + sitemap lastmod.
@@ -910,6 +925,7 @@ PUBLISHED = {
  "high-protein-breakfast-casserole": "2027-01-01",
  "honey-garlic-beef-broccoli": "2027-01-01",
  "sticky-chicken-rice-bowl": "2027-01-02",
+ "high-protein-taco-pasta": "2027-01-02",
 }
 def pub_date(r): return r.get("date") or PUBLISHED.get(r["slug"]) or date.today().isoformat()
 SITE_UPDATED = "2026-12-14"  # last site-wide SEO/content update; bump only on a real change
@@ -1562,6 +1578,10 @@ UNIQUE_CONTENT = {
   why="A sticky chicken rice bowl gives gym guys the takeout flavour they actually crave with numbers that still work: 54g protein per bowl from lean chicken breast, jasmine rice to refill training energy, and a honey-soy glaze that makes plain chicken impossible to get bored of. It cooks in one pan in 25 minutes, the sauce uses pantry staples, and the second bowl is a ready-made lunch that reheats with the glaze still glossy.",
   tips="Do not crowd the pan - chicken pieces touching each other steam grey instead of browning, so cook in two batches if your pan is small. The glaze thickens fast once the cornflour goes in, so have the rice bowls ready before that step. Swap honey for brown sugar if that is what you have, add sriracha for sweet heat, or stir frozen edamame through the rice for extra protein and colour without changing the cooking time.",
   storage="Store the chicken and rice together in sealed containers in the fridge for up to 3 days; the glaze keeps the chicken moist and the flavours deepen overnight. Reheat in the microwave for 2 minutes with a splash of water over the rice, or in a hot pan for 3 to 4 minutes until the sauce shines again. The glazed chicken freezes well for up to 2 months without the rice - cook fresh rice when you serve for the best texture."),
+"high-protein-taco-pasta": dict(
+  why="High protein taco pasta is comfort food rebuilt for training days: lean ground beef and black beans push each bowl to 56g protein, penne refills the carbs a hard session burns, and taco seasoning plus melted cheddar deliver the flavour that keeps a meal plan alive past week two. It cooks in 30 minutes with one pan and one pasta pot, costs little per serving, and the leftovers reheat like they were made fresh.",
+  tips="Brown the beef properly before the vegetables go in - grey steamed mince makes the whole dish taste flat, while crisped edges carry the taco spices. Keep a mug of pasta water; a splash loosens the sauce so it coats the penne instead of clumping. Swap beef for ground turkey or chicken mince for a leaner bowl, add sweetcorn or jalapenos for a street-taco twist, and use high-protein pasta if you want the grams even higher.",
+  storage="Store cooled taco pasta in sealed containers in the fridge for up to 3 days; the flavours meld overnight and it reheats beautifully. Microwave for 2 to 3 minutes with a splash of water stirred through, or warm in a covered pan over low heat for 5 minutes, adding the yogurt fresh after reheating. Portions freeze for up to 2 months - thaw overnight in the fridge and reheat until steaming hot throughout."),
 }
 
 
